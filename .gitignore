@@ -1,0 +1,23 @@
+# rahasia
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# web
+node_modules/
+dist/
+.astro/
+.vercel/
+
+# api
+/api/bin/
+*.exe
+*.test
+*.out
+coverage/
+
+# lain
+*.log
+.DS_Store
