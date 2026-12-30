@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+const site = Astro.site ?? new URL('https://naikcari.id');
+const jsonLd = breadcrumbJsonLd([
+  { name: 'Beranda', url: new URL('/', site).toString() },
+  { name: 'Kebijakan Privasi', url: new URL('/kebijakan-privasi/', site).toString() },
+]);
+---
+
+<BaseLayout
+  title="Kebijakan Privasi | NaikCari"
+  description="Draf kebijakan privasi NaikCari mengenai data yang dikumpulkan, tujuan penggunaan, masa simpan, dan hak Anda."
+  jsonLd={jsonLd}
+>
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+      <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Kebijakan Privasi' }]} />
+      <h1 class="mt-4 text-tinta">Kebijakan Privasi</h1>
+      <p class="mt-3 max-w-[65ch] rounded-[8px] border border-kuning bg-white px-4 py-2 text-sm font-semibold text-tinta">
+        Draf — perlu ditinjau dan dilengkapi pemilik sebelum situs diluncurkan secara komersial.
+      </p>
+    </div>
+  </section>
+
+  <article class="mx-auto max-w-[1120px] space-y-8 px-4 py-12 sm:px-6">
+    <div class="max-w-[70ch] space-y-3">
+      <h2>1. Data yang kami kumpulkan</h2>
+      <p class="text-redup">
+        Kami hanya mengumpulkan data yang Anda kirim secara sadar melalui formulir kontak, permintaan laporan lengkap audit, atau pemesanan layanan (seperti nama, nomor WhatsApp, email, nama usaha, dan alamat website).
+      </p>
+      <p class="text-redup">
+        Hasil ringkas Audit SEO Gratis dapat dilihat tanpa mengisi data kontak. Token akses hasil audit dan status order tidak dikirimkan ke layanan analitik.
+      </p>
+    </div>
+
+    <div class="max-w-[70ch] space-y-3">
+      <h2>2. Tujuan penggunaan</h2>
+      <ul class="list-disc space-y-1 pl-5 text-redup">
+        <li>Menjalankan pemeriksaan audit dan membalas pertanyaan yang Anda kirim.</li>
+        <li>Memproses pemesanan, pembayaran melalui Midtrans, dan pengiriman laporan layanan.</li>
+        <li>Mengukur peristiwa dasar penggunaan situs tanpa menyertakan data pribadi.</li>
+      </ul>
+    </div>
+
+    <div class="max-w-[70ch] space-y-3">
+      <h2>3. Masa simpan dan keamanan</h2>
+      <p class="text-redup">
+        Data disimpan selama diperlukan untuk layanan atau sesuai kewajiban hukum: [ISI: masa simpan data pribadi]. Kami menjaga data dengan akses terbatas, koneksi HTTPS, dan tidak mencatat data pribadi di log aplikasi.
+      </p>
+    </div>
+
+    <div class="max-w-[70ch] space-y-3">
+      <h2>4. Hak Anda dan kontak privasi</h2>
+      <p class="text-redup">
+        Sesuai ketentuan perlindungan data pribadi di Indonesia (UU PDP), Anda berhak meminta akses, perbaikan, atau penghapusan data pribadi Anda. Hubungi: [ISI: email privasi / kontak resmi].
+      </p>
+    </div>
+  </article>
+</BaseLayout>
