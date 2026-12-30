@@ -25,9 +25,9 @@
 
   --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  --shadow-card: 0 1px 2px rgba(7, 19, 11, 0.04), 0 18px 40px -24px rgba(7, 19, 11, 0.22);
-  --shadow-lift: 0 28px 70px -28px rgba(7, 19, 11, 0.38);
-  --shadow-float: 0 16px 36px -12px rgba(7, 19, 11, 0.38);
+  --shadow-card: 0 1px 2px rgba(7, 19, 11, 0.03), 0 14px 32px -22px rgba(7, 19, 11, 0.16);
+  --shadow-lift: 0 24px 56px -28px rgba(7, 19, 11, 0.26);
+  --shadow-float: 0 14px 30px -14px rgba(7, 19, 11, 0.28);
 }
 
 @layer base {
@@ -103,22 +103,28 @@
 }
 
 @layer utilities {
-  .bg-grid-dark {
+  /* Hero/section gelap: gradasi hijau gelap halus + cahaya lembut hijau di satu sudut.
+     Warna bawah tetap brand-ink agar menyatu dengan divider gelombang. */
+  .bg-deep {
+    background-color: var(--color-brand-ink);
     background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-    background-size: 56px 56px;
+      radial-gradient(ellipse 68% 64% at 86% 0%, rgba(67, 181, 81, 0.2), transparent 64%),
+      linear-gradient(180deg, #0b2113 0%, #08180e 46%, #07130b 100%);
   }
 
-  .bg-grid-light {
+  /* Section hijau tua (mis. paket harga): variasi halus, bawah tetap brand-forest. */
+  .bg-forest-soft {
+    background-color: var(--color-brand-forest);
     background-image:
-      linear-gradient(to right, rgba(7, 19, 11, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(7, 19, 11, 0.05) 1px, transparent 1px);
-    background-size: 48px 48px;
+      radial-gradient(ellipse 64% 70% at 88% 0%, rgba(67, 181, 81, 0.2), transparent 66%),
+      linear-gradient(180deg, #146320 0%, #11591b 100%);
   }
 
-  .mask-fade-b {
-    -webkit-mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
+  /* Hero halaman baca/formulir: krem lembut dengan cahaya hijau tipis di sudut. */
+  .bg-hero-cream {
+    background-color: var(--color-brand-cream);
+    background-image:
+      radial-gradient(ellipse 60% 60% at 100% 0%, rgba(67, 181, 81, 0.13), transparent 64%),
+      linear-gradient(180deg, #f7f4ec 0%, #f4f1e8 100%);
   }
 }

@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
+import WaveDivider from '../../components/WaveDivider.astro';
 import { breadcrumbJsonLd } from '../../lib/seo';
 
 const site = Astro.site ?? new URL('https://naikcari.id');
@@ -116,14 +117,7 @@ const quickPicks = [
   description="Pilih sesuai kebutuhan: SEO, website, Google Maps, artikel, landing page, chatbot WhatsApp, konten sosial, perawatan, marketplace."
   jsonLd={jsonLd}
 >
-  <section class="on-dark relative overflow-hidden bg-brand-ink text-white">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_80%_10%,rgba(67,181,81,0.18),transparent_60%)]"
-    >
-    </div>
-    <div aria-hidden="true" class="bg-grid-dark mask-fade-b pointer-events-none absolute inset-0 opacity-70"></div>
-
+  <section class="on-dark relative overflow-hidden bg-deep text-white">
     <div class="relative mx-auto max-w-[1180px] px-4 pt-10 pb-16 sm:px-6 md:pt-14 md:pb-24">
       <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Layanan' }]} tone="dark" />
 
@@ -169,61 +163,132 @@ const quickPicks = [
     </div>
   </section>
 
+  <WaveDivider from="ink" to="cream" />
+
   {groups.map((group, idx) => (
     <section class:list={['relative overflow-hidden', idx % 2 === 0 ? 'bg-brand-cream' : 'bg-white']}>
-      <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-20">
+      <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-24">
         <div data-reveal class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">
               {String(idx + 1).padStart(2, '0')} · Kelompok layanan
             </p>
-            <h2 class="mt-3 max-w-[24ch] text-brand-ink">{group.heading}</h2>
+            <h2 class="mt-3 max-w-[26ch] text-brand-ink">{group.heading}</h2>
           </div>
           <p class="max-w-[42ch] text-base leading-relaxed text-redup">{group.intro}</p>
         </div>
 
-        <div
-          class:list={[
-            'mt-10 grid gap-4 sm:grid-cols-2',
-            group.services.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3',
-          ]}
-        >
-          {group.services.map((service, i) => (
-            <article
-              data-reveal
-              data-reveal-delay={String(i * 0.06)}
-              class="group flex flex-col rounded-[16px] border border-brand-line/70 bg-white p-6 shadow-card transition-shadow duration-300 hover:shadow-lift"
-            >
-              <div class="flex items-center justify-between">
-                <span class="flex h-12 w-12 items-center justify-center rounded-[12px] bg-brand-leaf text-brand-forest transition-colors duration-300 group-hover:bg-brand-green group-hover:text-brand-ink">
-                  <Icon name={service.icon} class="h-6 w-6" />
-                </span>
-                <Icon
-                  name="arrow-up-right"
-                  class="h-5 w-5 text-brand-forest/35 transition-colors duration-300 group-hover:text-brand-forest"
-                />
-              </div>
-              <h3 class="mt-5 text-xl font-extrabold tracking-tight text-brand-ink">{service.title}</h3>
-              <p class="mt-2 flex-1 text-[0.95rem] leading-relaxed text-redup">{service.desc}</p>
-              <div class="mt-5">
-                <Button href={service.href} variant="text" class="-ml-2">
+        {idx === 0 && (
+          <div class="mt-10 grid gap-5 lg:grid-cols-2">
+            {group.services.map((service, i) => (
+              <article
+                data-reveal
+                data-reveal-delay={String(i * 0.06)}
+                class:list={[
+                  'group relative flex flex-col overflow-hidden rounded-[16px] p-6 transition-shadow duration-300 sm:p-7',
+                  i === 0
+                    ? 'bg-brand-forest text-white shadow-card hover:shadow-lift lg:col-span-2 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:p-8'
+                    : 'border border-brand-line/70 bg-white text-brand-ink shadow-card hover:shadow-lift',
+                ]}
+              >
+                {i === 0 ? (
+                  <>
+                    <div class="max-w-[46ch]">
+                      <span class="flex h-12 w-12 items-center justify-center rounded-[12px] bg-white/10 text-brand-green">
+                        <Icon name={service.icon} class="h-6 w-6" />
+                      </span>
+                      <h3 class="mt-5 text-2xl font-extrabold tracking-tight text-white sm:text-[1.75rem]">
+                        {service.title}
+                      </h3>
+                      <p class="mt-3 text-[0.98rem] leading-relaxed text-white/75">{service.desc}</p>
+                    </div>
+                    <div class="mt-6 shrink-0 lg:mt-0">
+                      <Button href={service.href} variant="primary" class="w-full sm:w-auto">
+                        Pelajari {service.title}
+                        <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+                      </Button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div class="flex items-center justify-between">
+                      <span class="flex h-12 w-12 items-center justify-center rounded-[12px] bg-brand-leaf text-brand-forest transition-colors duration-300 group-hover:bg-brand-green group-hover:text-brand-ink">
+                        <Icon name={service.icon} class="h-6 w-6" />
+                      </span>
+                      <Icon
+                        name="arrow-up-right"
+                        class="h-5 w-5 text-brand-forest/35 transition-colors duration-300 group-hover:text-brand-forest"
+                      />
+                    </div>
+                    <h3 class="mt-5 text-xl font-extrabold tracking-tight text-brand-ink">{service.title}</h3>
+                    <p class="mt-2 flex-1 text-[0.95rem] leading-relaxed text-redup">{service.desc}</p>
+                    <div class="mt-5">
+                      <Button href={service.href} variant="text" class="-ml-2">
+                        Pelajari {service.title}
+                        <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+                      </Button>
+                    </div>
+                  </>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
+
+        {idx === 1 && (
+          <ul class="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-3">
+            {group.services.map((service, i) => (
+              <li data-reveal data-reveal-delay={String(i * 0.06)} class="border-t-2 border-brand-line pt-5">
+                <div class="flex items-center gap-3">
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-brand-leaf text-brand-forest">
+                    <Icon name={service.icon} class="h-5 w-5" />
+                  </span>
+                  <h3 class="text-xl font-extrabold tracking-tight text-brand-ink">{service.title}</h3>
+                </div>
+                <p class="mt-3 text-[0.95rem] leading-relaxed text-redup">{service.desc}</p>
+                <a
+                  href={service.href}
+                  class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-forest underline-offset-4 hover:underline"
+                >
                   Pelajari {service.title}
                   <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
-                </Button>
-              </div>
-            </article>
-          ))}
-        </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {idx === 2 && (
+          <div class="mt-10 grid gap-4 sm:grid-cols-2">
+            {group.services.map((service, i) => (
+              <article
+                data-reveal
+                data-reveal-delay={String((i % 2) * 0.06)}
+                class="group flex items-start gap-4 rounded-[16px] border border-brand-line/70 bg-brand-cream/50 p-5 shadow-card transition-shadow duration-300 hover:shadow-lift sm:p-6"
+              >
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-white text-brand-forest transition-colors duration-300 group-hover:bg-brand-green group-hover:text-brand-ink">
+                  <Icon name={service.icon} class="h-6 w-6" />
+                </span>
+                <div class="min-w-0">
+                  <h3 class="text-lg font-extrabold tracking-tight text-brand-ink sm:text-xl">{service.title}</h3>
+                  <p class="mt-1.5 text-[0.95rem] leading-relaxed text-redup">{service.desc}</p>
+                  <a
+                    href={service.href}
+                    class="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-forest underline-offset-4 hover:underline"
+                  >
+                    Pelajari {service.title}
+                    <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   ))}
 
-  <section class="on-dark relative overflow-hidden bg-brand-ink py-16 text-white md:py-20">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-brand-green/20 blur-3xl"
-    >
-    </div>
+  <section class="on-dark relative overflow-hidden bg-deep py-16 text-white md:py-24">
     <div class="relative mx-auto max-w-[1180px] px-4 sm:px-6">
       <div
         data-reveal

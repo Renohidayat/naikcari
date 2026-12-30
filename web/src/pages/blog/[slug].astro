@@ -3,6 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
 import { blogPostingJsonLd, breadcrumbJsonLd } from '../../lib/seo';
 
 export async function getStaticPaths() {
@@ -37,6 +38,18 @@ const jsonLd = [
     authorUrl: new URL('/penulis/', site).toString(),
   }),
 ];
+
+const categoryIcons: Record<string, 'map-pin' | 'panels-top-left' | 'wallet' | 'message-circle' | 'book-open'> = {
+  'Google Maps': 'map-pin',
+  Website: 'panels-top-left',
+  'Biaya dan memilih jasa': 'wallet',
+  WhatsApp: 'message-circle',
+};
+const categoryIcon = categoryIcons[post.data.category] ?? 'book-open';
+const toc = post.data.sections.map((section, i) => ({
+  id: `bagian-${i + 1}`,
+  heading: section.heading.replace(/^\d+\.\s*/, ''),
+}));
 ---
 
 <BaseLayout
@@ -46,8 +59,8 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <article>
-    <header class="bg-kabut">
-      <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+    <header class="relative overflow-hidden bg-hero-cream">
+      <div class="relative mx-auto max-w-[1180px] px-4 pt-10 pb-16 sm:px-6 md:pt-14 md:pb-24">
         <Breadcrumb
           items={[
             { label: 'Beranda', href: '/' },
@@ -55,50 +68,142 @@ const jsonLd = [
             { label: post.data.title },
           ]}
         />
-        <p class="mt-4 text-sm font-semibold text-biru">{post.data.category}</p>
-        <h1 class="mt-2 max-w-[24ch] text-tinta">{post.data.title}</h1>
-        <p class="mt-3 text-sm text-redup">
-          Penulis: {post.data.author} · Tanggal: {post.data.publishedAt}
-        </p>
+
+        <div class="mt-8 grid items-end gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
+          <div data-reveal>
+            <p class="inline-flex items-center gap-2 rounded-full border border-brand-line bg-white px-3.5 py-1.5 text-xs font-extrabold tracking-wide text-brand-forest sm:text-sm">
+              <Icon name={categoryIcon} class="h-4 w-4" />
+              {post.data.category}
+            </p>
+            <h1 class="mt-5 max-w-[22ch] text-[clamp(2rem,3.4vw+0.9rem,3.4rem)] leading-[1.06] font-extrabold tracking-[-0.04em] text-brand-ink">
+              {post.data.title}
+            </h1>
+            <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-redup">
+              <span class="inline-flex items-center gap-1.5">
+                <Icon name="user" class="h-4 w-4 text-brand-forest" />
+                Penulis: {post.data.author}
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <Icon name="calendar-days" class="h-4 w-4 text-brand-forest" />
+                Tanggal: {post.data.publishedAt}
+              </span>
+            </div>
+          </div>
+
+          <aside
+            data-reveal
+            data-reveal-delay="0.08"
+            class="rounded-[16px] border border-brand-line/70 bg-white p-5 shadow-lift sm:p-6"
+          >
+            <p class="flex items-center gap-2 text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">
+              <Icon name="book-open" class="h-4 w-4" />
+              Ringkasan singkat
+            </p>
+            <p class="mt-3 text-[0.98rem] leading-relaxed text-brand-ink">{post.data.summary}</p>
+          </aside>
+        </div>
+
         {!post.data.reviewed && (
-          <p class="mt-4 max-w-[65ch] rounded-[8px] border border-kuning bg-white px-4 py-2 text-sm font-semibold text-tinta">
+          <p
+            data-reveal
+            data-reveal-delay="0.12"
+            class="mt-6 flex max-w-[68ch] items-start gap-3 border-l-2 border-brand-green bg-white/70 px-4 py-3 text-sm font-semibold text-brand-ink sm:px-5"
+          >
+            <Icon name="info" class="mt-0.5 h-4 w-4 shrink-0 text-brand-forest" />
             Draf awal — tambahkan tangkapan layar asli dan tinjau fakta sebelum rilis produksi.
           </p>
         )}
       </div>
     </header>
 
-    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-      <div class="max-w-[70ch] space-y-8">
-        <p class="rounded-[16px] border border-garis bg-kabut p-5 text-base font-medium text-tinta">
-          {post.data.summary}
-        </p>
-
-        {post.data.sections.map((section) => (
-          <section class="space-y-3">
-            <h2>{section.heading}</h2>
-            {section.paragraphs.map((p) => (
-              <p class="text-redup">{p}</p>
-            ))}
-            {section.items.length > 0 && (
-              <ul class="list-disc space-y-2 pl-5 text-tinta">
-                {section.items.map((item) => (
-                  <li>{item}</li>
+    <div class="bg-white">
+      <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-24">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-14">
+          <div class="max-w-[65ch] space-y-10">
+            {post.data.sections.map((section, i) => (
+              <section id={`bagian-${i + 1}`} data-reveal class="scroll-mt-28 space-y-4">
+                <h2 class="text-brand-ink">{section.heading}</h2>
+                {section.paragraphs.map((p) => (
+                  <p class="max-w-[65ch] text-[1.02rem] leading-relaxed text-redup">{p}</p>
                 ))}
-              </ul>
-            )}
-          </section>
-        ))}
+                {section.items.length > 0 && (
+                  <ul class="space-y-3 rounded-[16px] border border-brand-line/70 bg-brand-cream p-5 sm:p-6">
+                    {section.items.map((item) => (
+                      <li class="flex items-start gap-3 text-[0.98rem] leading-relaxed text-brand-ink">
+                        <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-leaf text-brand-forest">
+                          <Icon name="check" class="h-3.5 w-3.5" strokeWidth={2.5} />
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
 
-        <div class="rounded-[16px] border border-garis bg-kabut p-6">
-          <h2 class="text-xl font-bold">Langkah berikutnya</h2>
-          <p class="mt-2 text-redup">
-            Periksa kesiapan usaha Anda secara mandiri atau minta pengecekan website gratis.
-          </p>
-          <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Button href={post.data.ctaHref} variant="primary">{post.data.ctaLabel}</Button>
-            <Button href="/audit-seo-gratis/" variant="secondary">Audit SEO Gratis</Button>
+            <div
+              data-reveal
+              class="rounded-[16px] bg-brand-forest p-6 text-white shadow-lift sm:p-8"
+            >
+              <span class="flex h-11 w-11 items-center justify-center rounded-[12px] bg-white/10 text-brand-green">
+                <Icon name="sparkles" class="h-5 w-5" />
+              </span>
+              <h2 class="mt-4 text-2xl font-extrabold tracking-tight text-white">Langkah berikutnya</h2>
+              <p class="mt-2 text-base leading-relaxed text-white/75">
+                Periksa kesiapan usaha Anda secara mandiri atau minta pengecekan website gratis.
+              </p>
+              <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Button href={post.data.ctaHref} variant="primary">
+                  {post.data.ctaLabel}
+                  <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
+                </Button>
+                <Button href="/audit-seo-gratis/" variant="outline-light">Audit SEO Gratis</Button>
+              </div>
+            </div>
           </div>
+
+          <aside class="space-y-5 lg:sticky lg:top-24 lg:self-start">
+            <nav
+              data-reveal
+              aria-label="Daftar isi"
+              class="rounded-[16px] border border-brand-line/70 bg-brand-cream/70 p-5"
+            >
+              <p class="flex items-center gap-2 text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">
+                <Icon name="list-checks" class="h-4 w-4" />
+                Daftar isi
+              </p>
+              <ol class="mt-3 space-y-2 text-sm">
+                {toc.map((item, i) => (
+                  <li>
+                    <a
+                      href={`#${item.id}`}
+                      class="flex gap-2.5 py-1 leading-snug text-redup underline-offset-4 hover:text-brand-forest hover:underline"
+                    >
+                      <span class="font-extrabold text-brand-forest">{String(i + 1).padStart(2, '0')}</span>
+                      <span>{item.heading}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+
+            <div
+              data-reveal
+              data-reveal-delay="0.08"
+              class="rounded-[16px] border border-brand-line/70 bg-white p-5 shadow-card"
+            >
+              <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">Semua topik</p>
+              <p class="mt-2 text-sm leading-relaxed text-redup">
+                Baca panduan lain seputar Google Maps, website, dan WhatsApp untuk UMKM.
+              </p>
+              <div class="mt-3">
+                <Button href="/blog/" variant="text" class="-ml-2">
+                  Kembali ke Blog
+                  <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+                </Button>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </div>

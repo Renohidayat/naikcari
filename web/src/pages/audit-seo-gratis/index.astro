@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
 import { breadcrumbJsonLd } from '../../lib/seo';
 
 const site = Astro.site ?? new URL('https://naikcari.id');
@@ -11,16 +12,43 @@ const jsonLd = breadcrumbJsonLd([
 ]);
 
 const checks = [
-  'Judul halaman, meta deskripsi, dan struktur heading agar jelas bagi pengunjung dan mesin pencari.',
-  'Kesiapan dasar pengindeksan seperti robots.txt, sitemap, HTTPS, dan canonical.',
-  'Gambaran kecepatan muat di ponsel melalui data PageSpeed bila tersedia.',
-  'Ringkasan temuan prioritas dalam bahasa sederhana yang bisa langsung Anda pahami.',
+  {
+    icon: 'file-text' as const,
+    text: 'Judul halaman, deskripsi singkat di hasil Google, dan susunan judul agar mudah dipahami pengunjung.',
+  },
+  {
+    icon: 'globe' as const,
+    text: 'Kesiapan dasar agar website bisa dibaca Google, seperti peta situs, koneksi aman (HTTPS), dan alamat utama halaman.',
+  },
+  {
+    icon: 'gauge' as const,
+    text: 'Gambaran kecepatan muat di ponsel dari alat ukur kecepatan Google bila tersedia.',
+  },
+  {
+    icon: 'list-checks' as const,
+    text: 'Ringkasan temuan prioritas dalam bahasa sederhana yang bisa langsung Anda pahami.',
+  },
 ];
 
 const scoreGuide = [
-  'Temuan diurutkan dari dampak terbesar agar Anda tahu bagian mana yang sebaiknya dibenahi lebih dulu.',
-  'Skor dihitung dari aturan pemeriksaan tetap. AI hanya membantu menjelaskan temuan, bukan mengarang angka.',
-  'Bila sebagian layanan luar sedang tidak bisa diakses, hasil pemeriksaan dasar tetap ditampilkan beserta keterangannya.',
+  {
+    icon: 'target' as const,
+    text: 'Temuan diurutkan dari dampak terbesar agar Anda tahu bagian mana yang sebaiknya dibenahi lebih dulu.',
+  },
+  {
+    icon: 'file-check' as const,
+    text: 'Skor dihitung dari aturan pemeriksaan tetap. AI hanya membantu menjelaskan temuan, bukan mengarang angka.',
+  },
+  {
+    icon: 'shield-check' as const,
+    text: 'Bila sebagian layanan luar sedang tidak bisa diakses, hasil pemeriksaan dasar tetap ditampilkan beserta keterangannya.',
+  },
+];
+
+const heroPoints = [
+  'Tanpa daftar akun',
+  'Tanpa wajib mengisi WhatsApp',
+  'Hasil ringkas dalam bahasa sederhana',
 ];
 ---
 
@@ -29,146 +57,267 @@ const scoreGuide = [
   description="Masukkan alamat website, dapatkan daftar masalah dan cara memperbaikinya dalam bahasa sederhana. Tanpa daftar akun."
   jsonLd={jsonLd}
 >
-  <section class="bg-kabut">
-    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-16">
+  <section class="relative overflow-hidden bg-hero-cream">
+    <div class="relative mx-auto max-w-[1180px] px-4 pt-10 pb-16 sm:px-6 md:pt-14 md:pb-24">
       <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Audit SEO Gratis' }]} />
-      <h1 class="mt-4 max-w-[22ch] text-tinta">Audit SEO gratis untuk website usaha Anda</h1>
-      <p class="mt-4 max-w-[65ch] text-lg text-redup">
-        Cukup masukkan alamat website untuk melihat hasil ringkas tanpa daftar akun dan tanpa wajib mengisi WhatsApp.
-      </p>
 
-      <form
-        id="audit-form"
-        novalidate
-        class="mt-8 max-w-xl rounded-[16px] border border-garis bg-white p-6"
-      >
-        <div>
-          <label for="audit-url" class="block text-base font-semibold text-tinta">
-            Alamat website <span class="text-bahaya">*</span>
-          </label>
-          <input
-            id="audit-url"
-            name="url"
-            type="url"
-            inputmode="url"
-            autocomplete="url"
-            placeholder="contoh: tokoanda.com"
-            aria-describedby="audit-url-hint audit-url-error"
-            class="mt-2 block min-h-12 w-full rounded-[8px] border border-garis-input bg-white px-4 text-base text-tinta placeholder:text-redup"
-          />
-          <p id="audit-url-hint" class="mt-1 text-sm text-redup">
-            Gunakan domain utama usaha Anda (misalnya https://tokoanda.com).
+      <div class="mt-8 grid items-start gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
+        <div data-reveal class="lg:pt-4">
+          <p class="inline-flex items-center gap-2 rounded-full border border-brand-line bg-white px-3.5 py-1.5 text-xs font-extrabold tracking-wide text-brand-forest sm:text-sm">
+            <span class="h-1.5 w-1.5 rounded-full bg-brand-green" aria-hidden="true"></span>
+            Audit SEO Gratis
           </p>
-          <p id="audit-url-error" role="alert" class="mt-2 hidden text-sm font-semibold text-bahaya"></p>
-        </div>
-
-        <details class="mt-5 rounded-[8px] border border-garis bg-kabut px-4 py-3">
-          <summary class="min-h-10 cursor-pointer content-center text-base font-semibold text-tinta">
-            Ingin laporan lengkap atau konsultasi? (opsional)
-          </summary>
-          <div class="mt-4 space-y-4">
-            <div>
-              <label for="audit-name" class="block text-base font-semibold text-tinta">
-                Nama Anda
-              </label>
-              <input
-                id="audit-name"
-                name="name"
-                type="text"
-                autocomplete="name"
-                class="mt-2 block min-h-12 w-full rounded-[8px] border border-garis-input bg-white px-4 text-base text-tinta"
-              />
-            </div>
-
-            <div>
-              <label for="audit-wa" class="block text-base font-semibold text-tinta">
-                Nomor WhatsApp
-              </label>
-              <input
-                id="audit-wa"
-                name="whatsapp"
-                type="tel"
-                inputmode="tel"
-                autocomplete="tel"
-                placeholder="08xxxxxxxxxx"
-                aria-describedby="audit-wa-error"
-                class="mt-2 block min-h-12 w-full rounded-[8px] border border-garis-input bg-white px-4 text-base text-tinta placeholder:text-redup"
-              />
-              <p id="audit-wa-error" role="alert" class="mt-2 hidden text-sm font-semibold text-bahaya"></p>
-            </div>
-
-            <div class="flex items-start gap-3">
-              <input
-                id="audit-consent"
-                name="consent"
-                type="checkbox"
-                class="mt-1 h-5 w-5 shrink-0 accent-biru"
-              />
-              <label for="audit-consent" class="text-sm text-tinta">
-                Saya setuju data kontak dipakai untuk mengirim laporan atau menghubungi saya terkait audit ini.
-              </label>
-            </div>
-            <p id="audit-consent-error" role="alert" class="hidden text-sm font-semibold text-bahaya"></p>
+          <h1 class="mt-5 max-w-[18ch] text-[clamp(2rem,3.4vw+0.9rem,3.4rem)] leading-[1.06] font-extrabold tracking-[-0.04em] text-brand-ink">
+            Audit SEO gratis untuk website usaha Anda
+          </h1>
+          <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-redup sm:text-lg">
+            Cukup masukkan alamat website untuk melihat hasil ringkas tanpa daftar akun dan tanpa wajib mengisi
+            WhatsApp.
+          </p>
+          <ul class="mt-7 space-y-2.5 text-sm font-semibold text-brand-ink">
+            {heroPoints.map((point) => (
+              <li class="flex items-center gap-2.5">
+                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-leaf text-brand-forest">
+                  <Icon name="check" class="h-3 w-3" strokeWidth={2.75} />
+                </span>
+                {point}
+              </li>
+            ))}
+          </ul>
+          <div class="mt-8 hidden rounded-[16px] border border-brand-line/70 bg-white/70 p-4 text-sm leading-relaxed text-redup shadow-card lg:flex lg:items-start lg:gap-3">
+            <Icon name="info" class="mt-0.5 h-4.5 w-4.5 shrink-0 text-brand-forest" />
+            <span>Pemeriksaan berjalan dari alamat website yang Anda masukkan. Hasil ringkas tidak memerlukan data kontak.</span>
           </div>
-        </details>
-
-        <div class="mt-6">
-          <Button id="audit-submit" type="submit" variant="primary" class="w-full sm:w-auto">
-            Periksa Website
-          </Button>
         </div>
 
-        <div
-          id="audit-status"
-          role="status"
-          aria-live="polite"
-          class="mt-4 hidden rounded-[8px] border px-4 py-3 text-base"
-        ></div>
-      </form>
+        <form
+          id="audit-form"
+          novalidate
+          data-reveal
+          data-reveal-delay="0.08"
+          class="rounded-[16px] border border-brand-line/70 bg-white p-6 shadow-lift sm:p-8"
+        >
+          <div class="flex items-center gap-3.5">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-brand-leaf text-brand-forest">
+              <Icon name="scan-search" class="h-5 w-5" />
+            </span>
+            <div>
+              <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">Mulai audit</p>
+              <h2 class="mt-0.5 text-xl font-extrabold tracking-tight text-brand-ink">Masukkan alamat website</h2>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <label for="audit-url" class="block text-base font-semibold text-tinta">
+              Alamat website <span class="text-bahaya">*</span>
+            </label>
+            <input
+              id="audit-url"
+              name="url"
+              type="url"
+              inputmode="url"
+              autocomplete="url"
+              placeholder="contoh: tokoanda.com"
+              aria-describedby="audit-url-hint audit-url-error"
+              class="mt-2 block min-h-12 w-full rounded-[12px] border border-garis-input bg-white px-4 text-base text-tinta placeholder:text-redup/70"
+            />
+            <p id="audit-url-hint" class="mt-1.5 text-sm text-redup">
+              Gunakan domain utama usaha Anda (misalnya https://tokoanda.com).
+            </p>
+            <p id="audit-url-error" role="alert" class="mt-2 hidden text-sm font-semibold text-bahaya"></p>
+          </div>
+
+          <details class="group mt-5 rounded-[12px] border border-brand-line bg-brand-cream/70 px-4 py-3">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-tinta [&::-webkit-details-marker]:hidden">
+              <span>Ingin laporan lengkap atau konsultasi? (opsional)</span>
+              <span
+                aria-hidden="true"
+                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-lg leading-none font-bold text-brand-forest transition-transform duration-200 group-open:rotate-45"
+              >
+                +
+              </span>
+            </summary>
+            <div class="mt-4 space-y-4">
+              <div>
+                <label for="audit-name" class="block text-base font-semibold text-tinta">
+                  Nama Anda
+                </label>
+                <input
+                  id="audit-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  class="mt-2 block min-h-12 w-full rounded-[12px] border border-garis-input bg-white px-4 text-base text-tinta"
+                />
+              </div>
+
+              <div>
+                <label for="audit-wa" class="block text-base font-semibold text-tinta">
+                  Nomor WhatsApp
+                </label>
+                <input
+                  id="audit-wa"
+                  name="whatsapp"
+                  type="tel"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  placeholder="08xxxxxxxxxx"
+                  aria-describedby="audit-wa-error"
+                  class="mt-2 block min-h-12 w-full rounded-[12px] border border-garis-input bg-white px-4 text-base text-tinta placeholder:text-redup/70"
+                />
+                <p id="audit-wa-error" role="alert" class="mt-2 hidden text-sm font-semibold text-bahaya"></p>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <input
+                  id="audit-consent"
+                  name="consent"
+                  type="checkbox"
+                  class="mt-1 h-5 w-5 shrink-0 accent-biru"
+                />
+                <label for="audit-consent" class="text-sm text-tinta">
+                  Saya setuju data kontak dipakai untuk mengirim laporan atau menghubungi saya terkait audit ini.
+                </label>
+              </div>
+              <p id="audit-consent-error" role="alert" class="hidden text-sm font-semibold text-bahaya"></p>
+            </div>
+          </details>
+
+          <div class="mt-6">
+            <Button id="audit-submit" type="submit" variant="primary" class="w-full sm:w-auto">
+              Periksa Website
+              <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
+            </Button>
+          </div>
+
+          <div
+            id="audit-status"
+            role="status"
+            aria-live="polite"
+            class="mt-4 hidden rounded-[12px] border px-4 py-3 text-base"
+          ></div>
+        </form>
+      </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-    <h2>Yang diperiksa</h2>
-    <ul class="mt-5 max-w-[65ch] list-disc space-y-2 pl-5 text-tinta">
-      {checks.map((item) => (
-        <li>{item}</li>
-      ))}
-    </ul>
-  </section>
+  <section class="relative bg-white">
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-24">
+      <div data-reveal class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">01 · Cakupan</p>
+          <h2 class="mt-3 max-w-[18ch] text-brand-ink">Yang diperiksa</h2>
+        </div>
+        <p class="max-w-[44ch] text-base leading-relaxed text-redup">
+          Pemeriksaan dasar yang paling berpengaruh pada tampilan website di hasil pencarian Google.
+        </p>
+      </div>
 
-  <section class="bg-kabut">
-    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-      <h2>Cara membaca hasil</h2>
-      <ul class="mt-5 max-w-[65ch] list-disc space-y-2 pl-5 text-tinta">
-        {scoreGuide.map((item) => (
-          <li>{item}</li>
+      <ul class="mt-9 grid gap-x-10 sm:grid-cols-2">
+        {checks.map((check, i) => (
+          <li
+            data-reveal
+            data-reveal-delay={String((i % 2) * 0.07)}
+            class="flex items-start gap-4 border-t border-brand-line/80 py-5"
+          >
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-brand-leaf text-brand-forest">
+              <Icon name={check.icon} class="h-5 w-5" />
+            </span>
+            <p class="pt-1 text-[0.98rem] leading-relaxed text-brand-ink">{check.text}</p>
+          </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-    <h2>Belum punya website</h2>
-    <p class="mt-3 max-w-[65ch] text-redup">
-      Audit otomatis membutuhkan alamat website. Jika usaha Anda belum memiliki website, Anda bisa mulai dari pengecekan Profil Bisnis Google atau melihat layanan pembuatan website.
-    </p>
-    <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-      <Button href="/cek-google-maps/" variant="secondary">Cek Google Maps Mandiri</Button>
-      <Button href="/layanan/pembuatan-website/" variant="text">Pelajari Pembuatan Website</Button>
+  <section class="relative bg-brand-cream">
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-24">
+      <div data-reveal>
+        <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">02 · Cara baca</p>
+        <h2 class="mt-3 max-w-[18ch] text-brand-ink">Cara membaca hasil</h2>
+      </div>
+
+      <div
+        data-reveal
+        data-reveal-delay="0.06"
+        class="mt-8 rounded-[16px] border border-brand-line/70 bg-white p-6 shadow-card sm:p-8"
+      >
+        <div class="grid gap-6 md:grid-cols-3 md:gap-0">
+          {scoreGuide.map((guide, i) => (
+            <div
+              class:list={[
+                'flex gap-4',
+                i > 0 &&
+                  'border-t border-brand-line/70 pt-6 md:border-t-0 md:border-l md:border-brand-line/70 md:pt-0 md:pl-6',
+              ]}
+            >
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-brand-leaf text-brand-forest">
+                <Icon name={guide.icon} class="h-5 w-5" />
+              </span>
+              <p class="pt-1 text-[0.96rem] leading-relaxed text-redup">{guide.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="bg-kabut">
-    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-      <h2>Data Anda</h2>
-      <p class="mt-3 max-w-[65ch] text-redup">
-        Hasil ringkas dapat dilihat tanpa mengisi nama atau WhatsApp. Jika Anda memilih mengisi data kontak, data hanya digunakan untuk keperluan laporan atau konsultasi yang Anda minta.
-      </p>
-      <div class="mt-4">
-        <Button href="/kebijakan-privasi/" variant="text" class="-ml-2">
-          Baca Kebijakan Privasi
-        </Button>
+  <section class="relative bg-white">
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-24">
+      <div
+        data-reveal
+        class="flex flex-col gap-6 rounded-[16px] border border-brand-line/70 bg-brand-cream/60 p-6 shadow-card sm:p-8 md:flex-row md:items-center md:justify-between"
+      >
+        <div class="flex items-start gap-4">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-white text-brand-forest shadow-card">
+            <Icon name="panels-top-left" class="h-6 w-6" />
+          </span>
+          <div>
+            <h2 class="text-2xl font-extrabold tracking-tight text-brand-ink">Belum punya website</h2>
+            <p class="mt-2 max-w-[55ch] text-base leading-relaxed text-redup">
+              Audit otomatis membutuhkan alamat website. Jika usaha Anda belum memiliki website, Anda bisa mulai
+              dari pengecekan Profil Bisnis Google atau melihat layanan pembuatan website.
+            </p>
+          </div>
+        </div>
+        <div class="flex shrink-0 flex-col gap-3 sm:flex-row md:flex-col xl:flex-row">
+          <Button href="/cek-google-maps/" variant="secondary">
+            <Icon name="map-pin" class="h-4.5 w-4.5" />
+            Cek Google Maps Mandiri
+          </Button>
+          <Button href="/layanan/pembuatan-website/" variant="text">
+            Pelajari Pembuatan Website
+            <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="on-dark relative overflow-hidden bg-deep py-16 text-white md:py-24">
+    <div class="relative mx-auto max-w-[1180px] px-4 sm:px-6">
+      <div
+        data-reveal
+        class="grid gap-8 rounded-[16px] border border-white/10 bg-brand-forest p-7 sm:p-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center"
+      >
+        <div>
+          <p class="inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.18em] text-brand-green uppercase">
+            <Icon name="lock" class="h-4 w-4" />
+            Privasi
+          </p>
+          <h2 class="mt-3 max-w-[16ch] text-white">Data Anda</h2>
+          <p class="mt-3 max-w-[54ch] text-base leading-relaxed text-white/75">
+            Hasil ringkas dapat dilihat tanpa mengisi nama atau WhatsApp. Jika Anda memilih mengisi data kontak,
+            data hanya digunakan untuk keperluan laporan atau konsultasi yang Anda minta.
+          </p>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-end">
+          <Button href="#audit-form" variant="primary">
+            Isi Alamat Website
+            <Icon name="arrow-up-right" class="h-5 w-5" strokeWidth={2.25} />
+          </Button>
+          <Button href="/kebijakan-privasi/" variant="outline-light">Baca Kebijakan Privasi</Button>
+        </div>
       </div>
     </div>
   </section>
@@ -200,14 +349,10 @@ const scoreGuide = [
 
     const setStatus = (kind: 'loading' | 'info' | 'error', msg: string) => {
       if (!statusBox) return;
-      statusBox.className = 'mt-4 rounded-[8px] border px-4 py-3 text-base';
-      if (kind === 'loading') {
-        statusBox.classList.add('border-biru', 'bg-kabut', 'text-tinta');
-      } else if (kind === 'error') {
-        statusBox.classList.add('border-bahaya', 'bg-white', 'text-bahaya', 'font-semibold');
-      } else {
-        statusBox.classList.add('border-hijau', 'bg-white', 'text-tinta');
-      }
+      statusBox.className = 'mt-4 rounded-[12px] border px-4 py-3 text-base';
+      if (kind === 'loading') statusBox.classList.add('border-brand-forest/30', 'bg-brand-cream', 'text-tinta');
+      else if (kind === 'error') statusBox.classList.add('border-bahaya', 'bg-white', 'text-bahaya', 'font-semibold');
+      else statusBox.classList.add('border-brand-green/60', 'bg-brand-leaf', 'font-semibold', 'text-brand-forest');
       statusBox.textContent = msg;
     };
 
