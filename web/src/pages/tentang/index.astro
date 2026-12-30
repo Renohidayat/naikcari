@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Button from '../../components/Button.astro';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+const site = Astro.site ?? new URL('https://naikcari.id');
+const jsonLd = breadcrumbJsonLd([
+  { name: 'Beranda', url: new URL('/', site).toString() },
+  { name: 'Tentang', url: new URL('/tentang/', site).toString() },
+]);
+
+const neverList = [
+  'Menjanjikan peringkat 1 di Google, jumlah pengunjung, atau pasti dikutip AI.',
+  'Membeli atau membuat ulasan palsu, baik untuk NaikCari sendiri maupun klien.',
+  'Memakai backlink spam atau menerbitkan halaman massal otomatis tanpa pemeriksaan manusia.',
+  'Mengklaim punya kantor, tim, atau klien di kota tertentu padahal tidak benar.',
+  'Memakai foto, tangkapan layar hasil, atau testimoni buatan AI.',
+];
+---
+
+<BaseLayout
+  title="Tentang NaikCari: Siapa yang Mengerjakan"
+  description="Siapa di balik NaikCari, cara kami bekerja, bagaimana AI dipakai, dan hal yang tidak kami janjikan."
+  jsonLd={jsonLd}
+>
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-16">
+      <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Tentang' }]} />
+      <h1 class="mt-4 max-w-[20ch] text-tinta">Tentang NaikCari</h1>
+      <p class="mt-4 max-w-[65ch] text-lg text-redup">
+        NaikCari adalah layanan SEO berbasis AI dan pembuatan website untuk UMKM Indonesia. Seluruh pekerjaan dilakukan secara online dengan rincian kerja yang bisa diperiksa.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+    <h2>Orang di balik NaikCari</h2>
+    <p class="mt-3 max-w-[65ch] text-redup">
+      Profil pengelola dan penulis: [ISI: nama pemilik dan pengalaman].
+    </p>
+    <p class="mt-3 max-w-[65ch] text-redup">
+      Status badan usaha: [ISI: perorangan atau PT/CV]. NaikCari beroperasi sepenuhnya secara online dan tidak memiliki kantor fisik yang dikunjungi pelanggan.
+    </p>
+    <div class="mt-5">
+      <Button href="/penulis/" variant="text" class="-ml-2">
+        Lihat Penulis &amp; Kebijakan Editorial
+      </Button>
+    </div>
+  </section>
+
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+      <h2>Cara kerja dan penggunaan AI</h2>
+      <p class="mt-3 max-w-[65ch] text-redup">
+        Kami memakai AI sebagai alat bantu untuk mempercepat riset awal, merangkum temuan teknis pada audit, dan menyusun draf tulisan.
+      </p>
+      <p class="mt-3 max-w-[65ch] text-redup">
+        Keputusan, pengecekan fakta usaha, penyuntingan bahasa, dan penerbitan selalu dilakukan manusia. Skor audit dihitung dari aturan tetap di kode, bukan dikarang oleh AI.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+    <h2>Yang tidak kami lakukan</h2>
+    <ul class="mt-5 max-w-[65ch] list-disc space-y-2 pl-5 text-tinta">
+      {neverList.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <Button href="/audit-seo-gratis/" variant="primary">Audit SEO Gratis</Button>
+      <Button href="/kontak/" variant="secondary">Hubungi NaikCari</Button>
+    </div>
+  </section>
+</BaseLayout>
