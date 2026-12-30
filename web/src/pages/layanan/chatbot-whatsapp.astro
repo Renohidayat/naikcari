@@ -4,10 +4,10 @@ import ServicePage from '../../layouts/ServicePage.astro';
 
 <ServicePage
   title="Jasa Chatbot WhatsApp AI untuk Usaha | NaikCari"
-  description="Chatbot untuk menjawab soal produk, pesanan, dan jadwal usaha Anda, lalu meneruskan ke admin saat diperlukan."
+  description="Chatbot untuk menjawab soal produk, pesanan, dan jadwal usaha Anda tanpa wajib verifikasi WhatsApp Business API, lalu meneruskan ke admin saat diperlukan."
   serviceName="Chatbot WhatsApp AI"
   h1="Jasa chatbot WhatsApp untuk melayani pelanggan"
-  lead="Chatbot membantu menjawab pertanyaan berulang tentang produk, jam buka, dan alur pemesanan usaha Anda, lalu meneruskan percakapan ke admin saat butuh penanganan manusia."
+  lead="Chatbot membantu menjawab pertanyaan berulang tentang produk, jam buka, dan alur pemesanan usaha Anda tanpa memerlukan verifikasi WhatsApp Business API resmi dari Meta, lalu meneruskan percakapan ke admin saat butuh penanganan manusia."
   primaryCta={{ label: 'Lihat Harga', href: '/harga/' }}
   secondaryCta={{ label: 'Tanya lewat Kontak', href: '/kontak/' }}
   sections={[
@@ -20,6 +20,15 @@ import ServicePage from '../../layouts/ServicePage.astro';
       ],
     },
     {
+      heading: 'Pilihan jalur teknis (tanpa WhatsApp Business API)',
+      intro: 'Pendekatan disesuaikan dengan kebutuhan usaha Anda agar tidak perlu proses verifikasi bisnis Meta:',
+      items: [
+        'Jalur koding manual (unofficial WhatsApp API): mengandalkan simulasi WhatsApp Web di server melalui library Node.js seperti Baileys (berbasis WebSocket, ringan tanpa browser) atau whatsapp-web.js (berbasis Puppeteer), maupun self-hosted REST API di Docker seperti WAHA atau Evolution API yang bisa dihubungkan ke kode atau otomasi n8n.',
+        'Platform no-code lokal: memakai layanan pihak ketiga lokal bila Anda ingin pengelolaan alur percakapan tanpa merawat server sendiri.',
+        'Aplikasi pesan instan lain yang lebih ramah developer: misalnya Telegram Bot API resmi yang gratis dan stabil bila pelanggan Anda tidak wajib memakai WhatsApp.',
+      ],
+    },
+    {
       heading: 'Kapan diteruskan ke manusia',
       items: [
         'Saat pelanggan menyampaikan keluhan, negosiasi harga, atau kasus khusus di luar panduan.',
@@ -27,31 +36,31 @@ import ServicePage from '../../layouts/ServicePage.astro';
       ],
     },
     {
-      heading: 'Aturan WhatsApp yang harus dipatuhi',
+      heading: 'Risiko yang perlu Anda ketahui',
       body: [
-        'Sejak 15 Januari 2026, WhatsApp melarang chatbot AI serbaguna di WhatsApp Business Platform. Chatbot yang kami bangun khusus melayani bisnis Anda (tanya produk, pemesanan, jadwal), bukan asisten AI umum.',
-        'Pesan promosi massal juga wajib mengikuti aturan persetujuan penerima dari WhatsApp.',
+        'Karena jalur tidak resmi (Baileys, whatsapp-web.js, WAHA, Evolution API) bekerja di luar API resmi Meta, akun WhatsApp tetap memiliki risiko pemblokiran (banned) oleh WhatsApp—terutama jika mengirim pesan massal, terlalu cepat, atau terdeteksi sebagai spam. Selain itu, koneksi dapat memerlukan penyesuaian ulang bila protokol WhatsApp Web berubah.',
+        'Untuk mengurangi risiko, kami menyarankan memakai nomor khusus usaha (bukan nomor pribadi utama), hanya membalas pesan yang masuk atau kontak yang jelas menyetujui, dan tidak melakukan siaran massal secara agresif.',
       ],
     },
     {
       heading: 'Biaya pihak ketiga',
       body: [
-        'Biaya langganan platform WhatsApp Business API, percakapan, atau pemakaian penyedia AI dibayarkan terpisah sesuai tagihan resmi masing-masing penyedia.',
+        'Jalur unofficial WhatsApp API sendiri gratis tanpa biaya percakapan Meta, namun tetap membutuhkan server/VPS untuk menjalankan bot, biaya langganan platform no-code bila dipakai, serta pemakaian penyedia AI pihak ketiga sesuai pemakaian resmi.',
       ],
     },
   ]}
   faqs={[
     {
-      q: 'Apakah chatbot bisa memakai data produk saya sendiri?',
-      a: 'Bisa. Jawaban dibatasi pada informasi resmi usaha Anda agar akurat dan konsisten.',
+      q: 'Apakah harus mendaftar WhatsApp Business API ke Meta?',
+      a: 'Tidak. Kami memakai jalur alternatif tanpa verifikasi Meta, seperti library/API berbasis WhatsApp Web, platform no-code lokal, atau bot Telegram bila sesuai.',
+    },
+    {
+      q: 'Apakah nomor WhatsApp biasa saya bisa dipakai?',
+      a: 'Secara teknis bisa, namun demi keamanan kami menyarankan memakai nomor khusus usaha agar nomor pribadi utama Anda tidak ikut terdampak bila terjadi pembatasan akun.',
     },
     {
       q: 'Apakah admin tetap bisa membalas manual?',
       a: 'Ya. Percakapan selalu bisa diambil alih oleh admin kapan saja.',
-    },
-    {
-      q: 'Apakah cocok untuk WhatsApp pribadi biasa?',
-      a: 'Chatbot otomatis berbasis API ditujukan untuk akun WhatsApp Business yang memenuhi ketentuan platform.',
     },
   ]}
   relatedLinks={[
