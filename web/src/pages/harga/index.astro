@@ -10,7 +10,7 @@ const jsonLd = breadcrumbJsonLd([
   { name: 'Harga', url: new URL('/harga/', site).toString() },
 ]);
 
-const plans = [
+const monthlyPlans = [
   {
     name: 'Mulai',
     audience: 'Usaha yang baru hadir online',
@@ -56,14 +56,84 @@ const rows = [
   { feature: 'Chatbot WhatsApp AI', mulai: 'Terpisah', tumbuh: 'Terpisah', dominasi: 'Ya' },
 ];
 
+const oneTimeServices = [
+  {
+    name: 'Pembuatan Website UMKM',
+    billing: 'Sekali bayar',
+    price: '[ISI: harga pembuatan website]',
+    href: '/layanan/pembuatan-website/',
+  },
+  {
+    name: 'Landing Page',
+    billing: 'Sekali bayar',
+    price: '[ISI: harga landing page]',
+    href: '/layanan/landing-page/',
+  },
+  {
+    name: 'Optimasi Google Maps',
+    billing: 'Sekali bayar',
+    price: '[ISI: harga Google Maps]',
+    href: '/layanan/google-maps/',
+  },
+  {
+    name: 'Optimasi Marketplace',
+    billing: 'Sekali bayar',
+    price: '[ISI: harga marketplace]',
+    href: '/layanan/optimasi-marketplace/',
+  },
+  {
+    name: 'Batch Artikel SEO',
+    billing: 'Per paket ([ISI: jumlah])',
+    price: '[ISI: harga artikel SEO]',
+    href: '/layanan/artikel-seo/',
+  },
+  {
+    name: 'Konten Media Sosial',
+    billing: 'Per bulan',
+    price: '[ISI: harga konten sosmed]',
+    href: '/layanan/konten-sosmed/',
+  },
+  {
+    name: 'Maintenance & Hosting',
+    billing: 'Per bulan / tahun',
+    price: '[ISI: harga maintenance]',
+    href: '/layanan/maintenance-hosting/',
+  },
+  {
+    name: 'Chatbot WhatsApp AI',
+    billing: 'Setup + biaya pihak ketiga',
+    price: '[ISI: harga setup chatbot]',
+    href: '/layanan/chatbot-whatsapp/',
+  },
+];
+
+const customProjects = [
+  {
+    name: 'Pembuatan Aplikasi (Web & Mobile)',
+    desc: 'Sistem kasir/order, booking, dashboard internal, atau aplikasi Android/iOS sesuai kebutuhan dan daftar fitur yang disepakati.',
+    price: 'Mulai dari [ISI: harga aplikasi] / sesuai fitur',
+    href: '/layanan/pembuatan-aplikasi/',
+  },
+  {
+    name: 'Website Custom Kompleks',
+    desc: 'Website dengan integrasi khusus, katalog besar, atau alur pemesanan khusus di luar paket UMKM standar.',
+    price: 'Sesuai kebutuhan',
+    href: '/layanan/pembuatan-website/',
+  },
+];
+
 const faqs = [
+  {
+    q: 'Bisa beli satu layanan saja tanpa ikut paket bulanan?',
+    a: 'Bisa. Layanan satuan di bagian kedua dapat dipesan terpisah tanpa wajib berlangganan paket SEO bulanan.',
+  },
+  {
+    q: 'Kenapa pembuatan aplikasi tidak memakai harga tetap?',
+    a: 'Biaya aplikasi sangat bergantung jumlah fitur, integrasi, dan platform (web saja atau Android/iOS). Karena itu alurnya melalui konsultasi dan estimasi tertulis.',
+  },
   {
     q: 'Apakah tagihan bulanan dipotong otomatis?',
     a: 'Tidak. Pada versi 1 tidak ada auto-debit. Tagihan dikirim per periode dan Anda membayar secara sadar lewat halaman pembayaran.',
-  },
-  {
-    q: 'Bagaimana sistem pembayaran pembuatan website?',
-    a: 'Pembuatan website dibayar sekali (ketentuan bayar penuh atau uang muka: [ISI: aturan uang muka]).',
   },
   {
     q: 'Bagaimana jika ingin membatalkan atau meminta pengembalian dana?',
@@ -73,28 +143,31 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="Harga Jasa SEO dan Website UMKM | NaikCari"
-  description="Lihat paket Mulai, Tumbuh, dan Dominasi: isi pekerjaan, biaya, masa kerja, dan hal yang tidak termasuk."
+  title="Harga Jasa SEO, Website & Aplikasi UMKM | NaikCari"
+  description="Lihat harga paket bulanan SEO, layanan satuan sekali bayar, dan proyek custom pembuatan aplikasi beserta perbandingan isi dan biaya lain."
   jsonLd={jsonLd}
 >
   <section class="bg-kabut">
     <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-16">
       <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Harga' }]} />
-      <h1 class="mt-4 max-w-[20ch] text-tinta">Harga jasa SEO dan website</h1>
+      <h1 class="mt-4 max-w-[22ch] text-tinta">Harga layanan NaikCari</h1>
       <p class="mt-4 max-w-[65ch] text-lg text-redup">
-        SEO dibayar bulanan tanpa potongan otomatis. Pembuatan website dibayar sekali. Halaman ini belum siap dipakai transaksi sampai seluruh nominal resmi diisi.
+        Dibagi tiga agar mudah dipilih: paket bulanan SEO, layanan satuan/sekali bayar, dan proyek custom seperti pembuatan aplikasi. Seluruh nominal di bawah masih menunggu pengisian resmi melalui database/panel admin sebelum transaksi dibuka.
       </p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <Button href="/audit-seo-gratis/" variant="primary">Audit SEO Gratis</Button>
-        <Button href="/kontak/" variant="secondary">Tanya lewat Kontak</Button>
+        <Button href="/kontak/" variant="secondary">Minta Estimasi</Button>
       </div>
     </div>
   </section>
 
   <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-    <h2>Tiga paket</h2>
+    <h2>1. Paket bulanan SEO</h2>
+    <p class="mt-2 max-w-[65ch] text-redup">
+      Bundel pekerjaan SEO rutin tanpa potongan otomatis. Cocok bila Anda ingin perbaikan dan laporan berkelanjutan.
+    </p>
     <div class="mt-6 grid gap-6 md:grid-cols-3">
-      {plans.map((plan) => (
+      {monthlyPlans.map((plan) => (
         <article class="flex flex-col rounded-[16px] border border-garis bg-white p-6">
           <h3>{plan.name}</h3>
           <p class="mt-2 text-base font-semibold text-redup">{plan.audience}</p>
@@ -113,67 +186,110 @@ const faqs = [
         </article>
       ))}
     </div>
+
+    <h3 class="mt-10">Perbandingan paket bulanan</h3>
+    <div class="mt-4 overflow-x-auto rounded-[16px] border border-garis bg-white">
+      <table class="w-full min-w-[540px] border-collapse text-left text-base">
+        <thead>
+          <tr class="border-b border-garis bg-kabut">
+            <th class="px-4 py-3 font-bold text-tinta">Komponen</th>
+            <th class="px-4 py-3 font-bold text-tinta">Mulai</th>
+            <th class="px-4 py-3 font-bold text-tinta">Tumbuh</th>
+            <th class="px-4 py-3 font-bold text-tinta">Dominasi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr class="border-b border-garis last:border-b-0">
+              <td class="px-4 py-3 font-semibold text-tinta">{row.feature}</td>
+              <td class="px-4 py-3 text-redup">{row.mulai}</td>
+              <td class="px-4 py-3 text-redup">{row.tumbuh}</td>
+              <td class="px-4 py-3 text-redup">{row.dominasi}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="bg-kabut">
     <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-      <h2>Perbandingan isi</h2>
-      <div class="mt-6 overflow-x-auto rounded-[16px] border border-garis bg-white">
-        <table class="w-full min-w-[540px] border-collapse text-left text-base">
-          <thead>
-            <tr class="border-b border-garis bg-kabut">
-              <th class="px-4 py-3 font-bold text-tinta">Komponen</th>
-              <th class="px-4 py-3 font-bold text-tinta">Mulai</th>
-              <th class="px-4 py-3 font-bold text-tinta">Tumbuh</th>
-              <th class="px-4 py-3 font-bold text-tinta">Dominasi</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr class="border-b border-garis last:border-b-0">
-                <td class="px-4 py-3 font-semibold text-tinta">{row.feature}</td>
-                <td class="px-4 py-3 text-redup">{row.mulai}</td>
-                <td class="px-4 py-3 text-redup">{row.tumbuh}</td>
-                <td class="px-4 py-3 text-redup">{row.dominasi}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <h2>2. Layanan satuan dan sekali bayar</h2>
+      <p class="mt-2 max-w-[65ch] text-redup">
+        Anda dapat memesan layanan tertentu secara terpisah sesuai kebutuhan tanpa harus mengambil paket bulanan SEO.
+      </p>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {oneTimeServices.map((item) => (
+          <article class="flex flex-col rounded-[16px] border border-garis bg-white p-5">
+            <h3 class="text-lg font-bold text-tinta">
+              <a href={item.href} class="hover:text-biru hover:underline">
+                {item.name}
+              </a>
+            </h3>
+            <p class="mt-1 text-sm text-redup">{item.billing}</p>
+            <p class="mt-4 flex-1 text-base font-extrabold text-tinta">{item.price}</p>
+            <div class="mt-4">
+              <Button href="/kontak/" variant="secondary" class="w-full">
+                Tanya / Pesan
+              </Button>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-    <h2>Biaya lain yang mungkin ada</h2>
-    <ul class="mt-5 max-w-[65ch] list-disc space-y-2 pl-5 text-tinta">
-      <li>Pembuatan website sekali bayar: [ISI: harga pembuatan website].</li>
-      <li>Domain dan hosting pihak ketiga (dibayar langsung ke penyedia atas nama Anda).</li>
-      <li>Biaya WhatsApp Business API atau pemakaian AI pihak ketiga bila memakai chatbot.</li>
-      <li>Pekerjaan di luar cakupan paket seperti iklan berbayar tidak termasuk.</li>
-    </ul>
+    <h2>3. Proyek custom</h2>
+    <p class="mt-2 max-w-[65ch] text-redup">
+      Untuk aplikasi atau sistem dengan kebutuhan khusus, kami menyusun rincian ruang lingkup dan estimasi tertulis terlebih dahulu.
+    </p>
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
+      {customProjects.map((proj) => (
+        <article class="flex flex-col rounded-[16px] border border-garis bg-white p-6">
+          <h3>{proj.name}</h3>
+          <p class="mt-2 flex-1 text-redup">{proj.desc}</p>
+          <p class="mt-4 text-lg font-extrabold text-tinta">{proj.price}</p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <Button href="/kontak/" variant="secondary">Minta Estimasi</Button>
+            <Button href={proj.href} variant="text">Pelajari detail</Button>
+          </div>
+        </article>
+      ))}
+    </div>
   </section>
 
   <section class="bg-kabut">
     <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-      <h2>Pembayaran dan pembatalan</h2>
-      <div class="mt-6 flex max-w-[70ch] flex-col gap-3">
-        {faqs.map((item) => (
-          <details class="rounded-[16px] border border-garis bg-white px-5 py-4">
-            <summary class="min-h-12 cursor-pointer content-center text-base font-bold text-tinta">
-              {item.q}
-            </summary>
-            <p class="mt-2 text-redup">{item.a}</p>
-          </details>
-        ))}
-      </div>
-      <div class="mt-6 flex flex-wrap gap-4">
-        <Button href="/kebijakan-refund/" variant="text" class="-ml-2">
-          Kebijakan Refund
-        </Button>
-        <Button href="/syarat-ketentuan/" variant="text">
-          Syarat &amp; Ketentuan
-        </Button>
-      </div>
+      <h2>Biaya lain yang mungkin ada</h2>
+      <ul class="mt-5 max-w-[65ch] list-disc space-y-2 pl-5 text-tinta">
+        <li>Domain, hosting, server aplikasi, dan database pihak ketiga atas nama Anda.</li>
+        <li>Biaya akun Google Play Store / Apple App Store bila merilis aplikasi mobile.</li>
+        <li>Biaya WhatsApp Business API atau pemakaian AI pihak ketiga bila memakai chatbot.</li>
+        <li>Iklan berbayar (Google Ads, Meta Ads) tidak termasuk dalam layanan NaikCari.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+    <h2>Pembayaran dan pembatalan</h2>
+    <div class="mt-6 flex max-w-[70ch] flex-col gap-3">
+      {faqs.map((item) => (
+        <details class="rounded-[16px] border border-garis bg-white px-5 py-4">
+          <summary class="min-h-12 cursor-pointer content-center text-base font-bold text-tinta">
+            {item.q}
+          </summary>
+          <p class="mt-2 text-redup">{item.a}</p>
+        </details>
+      ))}
+    </div>
+    <div class="mt-6 flex flex-wrap gap-4">
+      <Button href="/kebijakan-refund/" variant="text" class="-ml-2">
+        Kebijakan Refund
+      </Button>
+      <Button href="/syarat-ketentuan/" variant="text">
+        Syarat &amp; Ketentuan
+      </Button>
     </div>
   </section>
 </BaseLayout>

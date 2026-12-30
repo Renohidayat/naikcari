@@ -1,0 +1,67 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+---
+
+<ServicePage
+  title="Jasa Pembuatan Aplikasi Web & Mobile | NaikCari"
+  description="Pembuatan aplikasi web dan mobile sesuai kebutuhan usaha Anda, dari sistem order dan reservasi hingga dashboard internal. Konsultasi dan estimasi jelas."
+  serviceName="Pembuatan Aplikasi"
+  h1="Jasa pembuatan aplikasi web dan mobile untuk UMKM"
+  lead="Selain SEO dan pembuatan website, kami membantu membangun aplikasi web maupun mobile (Android/iOS) yang menyesuaikan alur kerja usaha Anda dengan estimasi ruang lingkup yang jelas."
+  primaryCta={{ label: 'Minta Estimasi', href: '/kontak/' }}
+  secondaryCta={{ label: 'Lihat Harga & Model Kerja', href: '/harga/' }}
+  sections={[
+    {
+      heading: 'Jenis aplikasi yang dikerjakan',
+      items: [
+        'Aplikasi web operasional: sistem kasir ringan, pencatatan pesanan, reservasi jadwal, katalog dengan alur order, dan dashboard internal sederhana.',
+        'Aplikasi mobile (Android/iOS): untuk kebutuhan usaha yang memang memerlukan pemasangan langsung di ponsel pelanggan atau tim lapangan.',
+        'Integrasi dasar yang disepakati sejak awal, seperti notifikasi WhatsApp atau gerbang pembayaran Midtrans.',
+      ],
+    },
+    {
+      heading: 'Alur pengerjaan dan estimasi',
+      intro: 'Karena setiap aplikasi punya fitur berbeda, pembelian tidak memakai harga tunggal di awal melainkan melalui estimasi tertulis.',
+      items: [
+        '1. Diskusi kebutuhan: masalah utama yang ingin diselesaikan dan fitur yang wajib ada di versi pertama.',
+        '2. Rincian ruang lingkup: daftar layar/fitur, perkiraan waktu, dan penawaran biaya tertulis.',
+        '3. Pengerjaan bertahap dengan pratinjau agar Anda bisa memeriksa fungsi lebih awal.',
+        '4. Pengujian, peluncuran, dan penyerahan akses serta panduan penggunaan.',
+      ],
+    },
+    {
+      heading: 'Biaya lanjutan dan kepemilikan',
+      items: [
+        'Kode sumber dan data usaha menjadi milik Anda sesuai kesepakatan kontrak.',
+        'Biaya server/hosting, database, domain, layanan pihak ketiga, serta akun Google Play Store atau Apple App Store dibayarkan terpisah sesuai tagihan resmi.',
+        'Perawatan rutin dan penambahan fitur baru setelah rilis disepakati terpisah.',
+      ],
+    },
+    {
+      heading: 'Yang tidak termasuk',
+      items: [
+        'Jaminan jumlah unduhan, pengguna aktif, atau pendapatan tertentu.',
+        'Pembuatan fitur tanpa batas di luar daftar ruang lingkup yang disetujui.',
+        'Pengelolaan kampanye iklan berbayar (Google Ads, Meta Ads).',
+      ],
+    },
+  ]}
+  faqs={[
+    {
+      q: 'Harus mulai dari aplikasi mobile, atau cukup aplikasi web dulu?',
+      a: 'Untuk banyak UMKM, aplikasi web yang nyaman dibuka di ponsel lebih hemat biaya dan cepat dirilis karena tidak perlu proses ulasan toko aplikasi.',
+    },
+    {
+      q: 'Berapa biaya pembuatan aplikasi?',
+      a: 'Bergantung jumlah fitur dan platform (web saja atau Android/iOS). Kirim gambaran kebutuhan Anda lewat halaman Kontak untuk mendapat estimasi tertulis.',
+    },
+    {
+      q: 'Apakah harga dihitung sekali bayar atau bulanan?',
+      a: 'Pembangunan awal umumnya berbasis proyek (pembagian tahap disepakati bersama), sedangkan server dan perawatan berjalan terpisah.',
+    },
+  ]}
+  relatedLinks={[
+    { label: 'Pembuatan Website', href: '/layanan/pembuatan-website/' },
+    { label: 'Lihat Harga', href: '/harga/' },
+  ]}
+/>

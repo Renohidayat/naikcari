@@ -6,6 +6,8 @@ const EXCLUDED_PATHS = new Set([
   '/audit-seo-gratis/hasil/',
   '/order/',
   '/order/status/',
+  '/admin/',
+  '/admin',
   '/404/',
   '/404',
 ]);
