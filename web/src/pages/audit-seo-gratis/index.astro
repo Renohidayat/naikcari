@@ -1,0 +1,273 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Button from '../../components/Button.astro';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+const site = Astro.site ?? new URL('https://naikcari.id');
+const jsonLd = breadcrumbJsonLd([
+  { name: 'Beranda', url: new URL('/', site).toString() },
+  { name: 'Audit SEO Gratis', url: new URL('/audit-seo-gratis/', site).toString() },
+]);
+
+const checks = [
+  'Judul halaman, meta deskripsi, dan struktur heading agar jelas bagi pengunjung dan mesin pencari.',
+  'Kesiapan dasar pengindeksan seperti robots.txt, sitemap, HTTPS, dan canonical.',
+  'Gambaran kecepatan muat di ponsel melalui data PageSpeed bila tersedia.',
+  'Ringkasan temuan prioritas dalam bahasa sederhana yang bisa langsung Anda pahami.',
+];
+
+const scoreGuide = [
+  'Temuan diurutkan dari dampak terbesar agar Anda tahu bagian mana yang sebaiknya dibenahi lebih dulu.',
+  'Skor dihitung dari aturan pemeriksaan tetap. AI hanya membantu menjelaskan temuan, bukan mengarang angka.',
+  'Bila sebagian layanan luar sedang tidak bisa diakses, hasil pemeriksaan dasar tetap ditampilkan beserta keterangannya.',
+];
+---
+
+<BaseLayout
+  title="Audit SEO Gratis untuk Website UMKM | NaikCari"
+  description="Masukkan alamat website, dapatkan daftar masalah dan cara memperbaikinya dalam bahasa sederhana. Tanpa daftar akun."
+  jsonLd={jsonLd}
+>
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-16">
+      <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Audit SEO Gratis' }]} />
+      <h1 class="mt-4 max-w-[22ch] text-tinta">Audit SEO gratis untuk website usaha Anda</h1>
+      <p class="mt-4 max-w-[65ch] text-lg text-redup">
+        Cukup masukkan alamat website untuk melihat hasil ringkas tanpa daftar akun dan tanpa wajib mengisi WhatsApp.
+      </p>
+
+      <form
+        id="audit-form"
+        novalidate
+        class="mt-8 max-w-xl rounded-[16px] border border-garis bg-white p-6"
+      >
+        <div>
+          <label for="audit-url" class="block text-base font-semibold text-tinta">
+            Alamat website <span class="text-bahaya">*</span>
+          </label>
+          <input
+            id="audit-url"
+            name="url"
+            type="url"
+            inputmode="url"
+            autocomplete="url"
+            placeholder="contoh: tokoanda.com"
+            aria-describedby="audit-url-hint audit-url-error"
+            class="mt-2 block min-h-12 w-full rounded-[8px] border border-garis-input bg-white px-4 text-base text-tinta placeholder:text-redup"
+          />
+          <p id="audit-url-hint" class="mt-1 text-sm text-redup">
+            Gunakan domain utama usaha Anda (misalnya https://tokoanda.com).
+          </p>
+          <p id="audit-url-error" role="alert" class="mt-2 hidden text-sm font-semibold text-bahaya"></p>
+        </div>
+
+        <details class="mt-5 rounded-[8px] border border-garis bg-kabut px-4 py-3">
+          <summary class="min-h-10 cursor-pointer content-center text-base font-semibold text-tinta">
+            Ingin laporan lengkap atau konsultasi? (opsional)
+          </summary>
+          <div class="mt-4 space-y-4">
+            <div>
+              <label for="audit-name" class="block text-base font-semibold text-tinta">
+                Nama Anda
+              </label>
+              <input
+                id="audit-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                class="mt-2 block min-h-12 w-full rounded-[8px] border border-garis-input bg-white px-4 text-base text-tinta"
+              />
+            </div>
+
+            <div>
+              <label for="audit-wa" class="block text-base font-semibold text-tinta">
+                Nomor WhatsApp
+              </label>
+              <input
+                id="audit-wa"
+                name="whatsapp"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="08xxxxxxxxxx"
+                aria-describedby="audit-wa-error"
+                class="mt-2 block min-h-12 w-full rounded-[8px] border border-garis-input bg-white px-4 text-base text-tinta placeholder:text-redup"
+              />
+              <p id="audit-wa-error" role="alert" class="mt-2 hidden text-sm font-semibold text-bahaya"></p>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <input
+                id="audit-consent"
+                name="consent"
+                type="checkbox"
+                class="mt-1 h-5 w-5 shrink-0 accent-biru"
+              />
+              <label for="audit-consent" class="text-sm text-tinta">
+                Saya setuju data kontak dipakai untuk mengirim laporan atau menghubungi saya terkait audit ini.
+              </label>
+            </div>
+            <p id="audit-consent-error" role="alert" class="hidden text-sm font-semibold text-bahaya"></p>
+          </div>
+        </details>
+
+        <div class="mt-6">
+          <Button id="audit-submit" type="submit" variant="primary" class="w-full sm:w-auto">
+            Periksa Website
+          </Button>
+        </div>
+
+        <div
+          id="audit-status"
+          role="status"
+          aria-live="polite"
+          class="mt-4 hidden rounded-[8px] border px-4 py-3 text-base"
+        ></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+    <h2>Yang diperiksa</h2>
+    <ul class="mt-5 max-w-[65ch] list-disc space-y-2 pl-5 text-tinta">
+      {checks.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+      <h2>Cara membaca hasil</h2>
+      <ul class="mt-5 max-w-[65ch] list-disc space-y-2 pl-5 text-tinta">
+        {scoreGuide.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+    <h2>Belum punya website</h2>
+    <p class="mt-3 max-w-[65ch] text-redup">
+      Audit otomatis membutuhkan alamat website. Jika usaha Anda belum memiliki website, Anda bisa mulai dari pengecekan Profil Bisnis Google atau melihat layanan pembuatan website.
+    </p>
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <Button href="/cek-google-maps/" variant="secondary">Cek Google Maps Mandiri</Button>
+      <Button href="/layanan/pembuatan-website/" variant="text">Pelajari Pembuatan Website</Button>
+    </div>
+  </section>
+
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+      <h2>Data Anda</h2>
+      <p class="mt-3 max-w-[65ch] text-redup">
+        Hasil ringkas dapat dilihat tanpa mengisi nama atau WhatsApp. Jika Anda memilih mengisi data kontak, data hanya digunakan untuk keperluan laporan atau konsultasi yang Anda minta.
+      </p>
+      <div class="mt-4">
+        <Button href="/kebijakan-privasi/" variant="text" class="-ml-2">
+          Baca Kebijakan Privasi
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('audit-form') as HTMLFormElement | null;
+    const urlInput = document.getElementById('audit-url') as HTMLInputElement | null;
+    const nameInput = document.getElementById('audit-name') as HTMLInputElement | null;
+    const waInput = document.getElementById('audit-wa') as HTMLInputElement | null;
+    const consentInput = document.getElementById('audit-consent') as HTMLInputElement | null;
+    const submitBtn = document.getElementById('audit-submit') as HTMLButtonElement | null;
+    const statusBox = document.getElementById('audit-status');
+    const urlErr = document.getElementById('audit-url-error');
+    const waErr = document.getElementById('audit-wa-error');
+    const consentErr = document.getElementById('audit-consent-error');
+
+    const setFieldError = (input: HTMLInputElement | null, el: HTMLElement | null, msg: string) => {
+      if (!el) return;
+      if (msg) {
+        el.textContent = `Perlu diperbaiki: ${msg}`;
+        el.classList.remove('hidden');
+        input?.setAttribute('aria-invalid', 'true');
+      } else {
+        el.textContent = '';
+        el.classList.add('hidden');
+        input?.removeAttribute('aria-invalid');
+      }
+    };
+
+    const setStatus = (kind: 'loading' | 'info' | 'error', msg: string) => {
+      if (!statusBox) return;
+      statusBox.className = 'mt-4 rounded-[8px] border px-4 py-3 text-base';
+      if (kind === 'loading') {
+        statusBox.classList.add('border-biru', 'bg-kabut', 'text-tinta');
+      } else if (kind === 'error') {
+        statusBox.classList.add('border-bahaya', 'bg-white', 'text-bahaya', 'font-semibold');
+      } else {
+        statusBox.classList.add('border-hijau', 'bg-white', 'text-tinta');
+      }
+      statusBox.textContent = msg;
+    };
+
+    const validateUrl = (raw: string): string => {
+      const value = raw.trim();
+      if (!value) return 'Masukkan alamat website Anda.';
+      const withProto = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+      try {
+        const parsed = new URL(withProto);
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+          return 'Gunakan alamat http atau https.';
+        }
+        if (!parsed.hostname.includes('.') || parsed.hostname === 'localhost') {
+          return 'Masukkan domain website yang valid (contoh: tokoanda.com).';
+        }
+        return '';
+      } catch {
+        return 'Format alamat website belum benar (contoh: tokoanda.com).';
+      }
+    };
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!urlInput || !submitBtn) return;
+
+      const urlMsg = validateUrl(urlInput.value);
+      setFieldError(urlInput, urlErr, urlMsg);
+
+      const waRaw = waInput?.value.trim() ?? '';
+      const waDigits = waRaw.replace(/\D/g, '');
+      const waMsg =
+        waRaw && (waDigits.length < 9 || waDigits.length > 15)
+          ? 'Nomor WhatsApp harus berisi 9–15 digit angka.'
+          : '';
+      setFieldError(waInput, waErr, waMsg);
+
+      const hasContact = Boolean(nameInput?.value.trim() || waRaw);
+      const consentMsg =
+        hasContact && !consentInput?.checked
+          ? 'Centang persetujuan privasi bila Anda mengisi nama atau WhatsApp.'
+          : '';
+      setFieldError(consentInput, consentErr, consentMsg);
+
+      if (urlMsg || waMsg || consentMsg) {
+        setStatus('error', 'Gagal memeriksa: periksa kolom yang ditandai di atas.');
+        if (urlMsg) urlInput.focus();
+        else if (waMsg) waInput?.focus();
+        else consentInput?.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      setStatus('loading', 'Memeriksa formulir...');
+      window.setTimeout(() => {
+        submitBtn.disabled = false;
+        setStatus(
+          'info',
+          'Valid: format alamat website sudah benar. Mesin audit otomatis belum terhubung pada versi ini (belum ada data yang dikirim).',
+        );
+      }, 300);
+    });
+  </script>
+</BaseLayout>
