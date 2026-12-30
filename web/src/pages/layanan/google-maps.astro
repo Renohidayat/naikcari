@@ -1,0 +1,63 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+---
+
+<ServicePage
+  title="Jasa Optimasi Google Maps untuk UMKM | NaikCari"
+  description="Rapikan Profil Bisnis Google: kategori, jam buka, foto asli, dan cara meminta ulasan yang sesuai aturan. Tanpa ulasan palsu."
+  serviceName="Optimasi Google Maps"
+  h1="Jasa optimasi Google Maps untuk usaha lokal"
+  lead="Profil Bisnis Google yang lengkap dan akurat membantu calon pembeli di sekitar Anda menemukan lokasi, jam buka, dan cara menghubungi usaha Anda."
+  primaryCta={{ label: 'Cek Google Maps Mandiri', href: '/cek-google-maps/' }}
+  secondaryCta={{ label: 'Lihat Harga', href: '/harga/' }}
+  sections={[
+    {
+      heading: 'Siapa yang bisa terdaftar',
+      body: [
+        'Google hanya menerima usaha yang punya lokasi fisik yang dapat dikunjungi pelanggan, atau usaha jasa yang mendatangi lokasi pelanggan.',
+        'Usaha yang sepenuhnya online tanpa tatap muka atau memakai alamat virtual sewaan tidak memenuhi syarat Profil Bisnis Google.',
+      ],
+    },
+    {
+      heading: 'Yang kami rapikan',
+      items: [
+        'Pemilihan kategori utama dan tambahan yang sesuai jenis usaha.',
+        'Kelengkapan nama usaha sesuai aturan, alamat atau wilayah layanan, jam buka reguler dan hari libur, serta tautan kontak.',
+        'Deskripsi usaha yang jelas dalam bahasa pembeli dan daftar produk atau layanan.',
+        'Panduan pengunggahan foto asli usaha agar profil terlihat meyakinkan.',
+      ],
+    },
+    {
+      heading: 'Ulasan: yang boleh dan dilarang',
+      items: [
+        'Boleh: meminta ulasan secara jujur dan sopan kepada pelanggan asli tanpa memaksa isi ulasannya.',
+        'Dilarang: membeli ulasan, memberi hadiah atau diskon dengan syarat ulasan, menyaring hanya pelanggan yang puas, atau membuat ulasan dari pemilik dan karyawan.',
+      ],
+    },
+    {
+      heading: 'Apa yang tidak bisa dijamin',
+      items: [
+        'Posisi pasti di hasil teratas peta (local pack), karena Google juga mempertimbangkan jarak pencari dan relevansi.',
+        'Hasil verifikasi Google apabila data atau dokumen usaha belum memenuhi ketentuan Google.',
+      ],
+    },
+  ]}
+  faqs={[
+    {
+      q: 'Belum punya website, tetap bisa optimasi Google Maps?',
+      a: 'Bisa. Selama usaha Anda memenuhi syarat lokasi atau area layanan Google, profil Maps tetap dapat dirapikan.',
+    },
+    {
+      q: 'Apakah NaikCari bisa menambah ulasan bintang 5?',
+      a: 'Tidak. Ulasan palsu atau berbayar melanggar aturan Google dan dapat membuat profil usaha ditangguhkan.',
+    },
+    {
+      q: 'Usaha rumahan tanpa toko fisik bisa tampil di Maps?',
+      a: 'Bisa selama Anda mendatangi pelanggan secara langsung, dengan mengatur wilayah layanan tanpa menampilkan alamat rumah.',
+    },
+  ]}
+  relatedLinks={[
+    { label: 'Audit SEO Gratis', href: '/audit-seo-gratis/' },
+    { label: 'Pembuatan Website', href: '/layanan/pembuatan-website/' },
+  ]}
+/>

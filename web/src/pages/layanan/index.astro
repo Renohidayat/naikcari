@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Button from '../../components/Button.astro';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+const site = Astro.site ?? new URL('https://naikcari.id');
+const jsonLd = breadcrumbJsonLd([
+  { name: 'Beranda', url: new URL('/', site).toString() },
+  { name: 'Layanan', url: new URL('/layanan/', site).toString() },
+]);
+
+const groups = [
+  {
+    heading: 'Belum punya website',
+    intro: 'Mulai dari kehadiran online yang rapi agar mudah ditemukan lewat Google dan Maps.',
+    services: [
+      {
+        title: 'Pembuatan Website',
+        href: '/layanan/pembuatan-website/',
+        desc: 'Website cepat, nyaman di ponsel, dasar SEO terpasang, dan tombol WhatsApp.',
+      },
+      {
+        title: 'Optimasi Google Maps',
+        href: '/layanan/google-maps/',
+        desc: 'Rapikan Profil Bisnis Google, kategori, jam buka, foto asli, dan aturan ulasan.',
+      },
+      {
+        title: 'Landing Page',
+        desc: 'Satu halaman khusus untuk satu penawaran atau promosi. (Segera hadir)',
+      },
+    ],
+  },
+  {
+    heading: 'Sudah punya website',
+    intro: 'Perbaiki fondasi teknis, konten, dan perawatan agar usaha lebih mudah ditemukan.',
+    services: [
+      {
+        title: 'SEO AI',
+        href: '/layanan/seo-ai/',
+        desc: 'Riset kata kunci, perbaikan halaman, dan rencana konten yang diperiksa manusia.',
+      },
+      {
+        title: 'Artikel SEO',
+        desc: 'Artikel yang menjawab pertanyaan pembeli, draf dibantu AI dan disunting manusia. (Segera hadir)',
+      },
+      {
+        title: 'Maintenance & Hosting',
+        desc: 'Pembaruan, pencadangan, dan pemantauan rutin agar website tetap aman. (Segera hadir)',
+      },
+    ],
+  },
+  {
+    heading: 'Berjualan di marketplace',
+    intro: 'Lengkapi saluran jualan lain selain website agar informasi produk lebih rapi dan mudah dijawab.',
+    services: [
+      {
+        title: 'Optimasi Marketplace',
+        desc: 'Perbaikan judul, deskripsi, kategori, dan foto produk toko marketplace. (Segera hadir)',
+      },
+      {
+        title: 'Chatbot WhatsApp AI',
+        desc: 'Bantu menjawab pertanyaan produk, pesanan, dan jadwal usaha Anda. (Segera hadir)',
+      },
+      {
+        title: 'Konten Media Sosial',
+        desc: 'Kalender konten dan materi dari foto asli usaha Anda. (Segera hadir)',
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Layanan Digital untuk UMKM | NaikCari"
+  description="Pilih sesuai kebutuhan: SEO, website, Google Maps, artikel, landing page, chatbot WhatsApp, konten sosial, perawatan, marketplace."
+  jsonLd={jsonLd}
+>
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-16">
+      <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Layanan' }]} />
+      <h1 class="mt-4 max-w-[20ch] text-tinta">Layanan digital untuk UMKM</h1>
+      <p class="mt-4 max-w-[65ch] text-lg text-redup">
+        Pilih layanan sesuai kondisi usaha Anda saat ini. Semua dikerjakan secara online dengan rincian pekerjaan yang jelas.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <Button href="/audit-seo-gratis/" variant="primary">Audit SEO Gratis</Button>
+        <Button href="/harga/" variant="secondary">Lihat Paket &amp; Harga</Button>
+      </div>
+    </div>
+  </section>
+
+  {groups.map((group, idx) => (
+    <section class={idx % 2 === 1 ? 'bg-kabut' : 'bg-white'}>
+      <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+        <h2>{group.heading}</h2>
+        <p class="mt-2 max-w-[65ch] text-redup">{group.intro}</p>
+        <div class="mt-6 grid gap-6 md:grid-cols-3">
+          {group.services.map((service) => (
+            <article class="flex flex-col rounded-[16px] border border-garis bg-white p-6">
+              <h3>{service.title}</h3>
+              <p class="mt-2 flex-1 text-redup">{service.desc}</p>
+              <div class="mt-4">
+                {service.href ? (
+                  <Button href={service.href} variant="text" class="-ml-2">
+                    Pelajari {service.title}
+                  </Button>
+                ) : (
+                  <span class="inline-block rounded-[8px] bg-kuning px-3 py-1 text-sm font-semibold text-tinta">
+                    Segera hadir
+                  </span>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+</BaseLayout>
