@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Button from '../../components/Button.astro';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+const site = Astro.site ?? new URL('https://naikcari.id');
+const jsonLd = breadcrumbJsonLd([
+  { name: 'Beranda', url: new URL('/', site).toString() },
+  { name: 'Blog', url: new URL('/blog/', site).toString() },
+]);
+
+const posts = await getCollection('blog');
+const categories = ['Google Maps', 'Website', 'Biaya dan memilih jasa', 'WhatsApp'] as const;
+---
+
+<BaseLayout
+  title="Tips Google untuk UMKM | Blog NaikCari"
+  description="Panduan praktis agar usaha kecil ditemukan di Google dan Maps, ditulis sederhana dan diperiksa sebelum terbit."
+  jsonLd={jsonLd}
+>
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-16">
+      <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Blog' }]} />
+      <h1 class="mt-4 max-w-[22ch] text-tinta">Tips Google dan Maps untuk UMKM</h1>
+      <p class="mt-4 max-w-[65ch] text-lg text-redup">
+        Panduan sederhana untuk membantu usaha kecil lebih mudah ditemukan di Google dan Maps. Artikel ditulis bertahap dan ditinjau manusia sebelum rilis penuh.
+      </p>
+    </div>
+  </section>
+
+  {categories.map((cat, idx) => {
+    const items = posts.filter((p) => p.data.category === cat);
+    return (
+      <section class={idx % 2 === 1 ? 'bg-kabut' : 'bg-white'}>
+        <div class="mx-auto max-w-[1120px] px-4 py-10 sm:px-6">
+          <h2>{cat}</h2>
+          {items.length > 0 ? (
+            <div class="mt-6 grid gap-6 md:grid-cols-2">
+              {items.map((post) => (
+                <article class="flex flex-col rounded-[16px] border border-garis bg-white p-6">
+                  {!post.data.reviewed && (
+                    <span class="mb-3 inline-block w-fit rounded-[8px] bg-kuning px-3 py-1 text-sm font-semibold text-tinta">
+                      Draf awal — menunggu tinjauan
+                    </span>
+                  )}
+                  <h3>
+                    <a href={`/blog/${post.id}/`} class="text-tinta hover:text-biru hover:underline">
+                      {post.data.title}
+                    </a>
+                  </h3>
+                  <p class="mt-2 flex-1 text-redup">{post.data.description}</p>
+                  <p class="mt-3 text-sm text-redup">Terbit: {post.data.publishedAt}</p>
+                  <div class="mt-4">
+                    <Button href={`/blog/${post.id}/`} variant="text" class="-ml-2">
+                      Baca panduan
+                    </Button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p class="mt-3 max-w-[65ch] text-redup">
+              Artikel untuk topik ini sedang disiapkan dan akan terbit setelah pemeriksaan fakta.
+            </p>
+          )}
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="bg-biru text-white">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+      <h2 class="text-white">Ingin langsung mengecek website Anda?</h2>
+      <div class="mt-6">
+        <Button href="/audit-seo-gratis/" variant="primary">Audit SEO Gratis</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
