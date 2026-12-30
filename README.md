@@ -34,3 +34,4 @@ npm run check:seo
 - Buat branch baru dari `main` (mis. `feat/revamp-ui`), jangan push langsung ke `main`.
 - Buka Pull Request ke `main` dan pastikan seluruh cek CI lulus.
 - Jangan commit `.env`, API key, atau data fiktif (harga/kontak/testimoni yang belum final ditandai `[ISI]`).
+- Frontend di folder `web/` dikerjakan di branch terpisah, animasi memakai GSAP dan ikon memakai Lucide.

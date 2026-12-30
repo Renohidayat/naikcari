@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends HTMLAttributes<'a'> {
   href?: string;
-  variant?: 'primary' | 'secondary' | 'text' | 'whatsapp';
+  variant?: 'primary' | 'secondary' | 'outline-light' | 'text' | 'whatsapp';
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
 }
@@ -18,13 +18,17 @@ const {
 } = Astro.props;
 
 const base =
-  'inline-flex min-h-12 items-center justify-center gap-2 rounded-[8px] px-5 py-3 text-base font-semibold transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-biru';
+  'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold tracking-tight transition duration-200 ease-out active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60';
 
 const variants: Record<NonNullable<Props['variant']>, string> = {
-  primary: 'bg-jingga text-white hover:opacity-90',
-  secondary: 'border-2 border-biru bg-white text-biru hover:bg-kabut',
-  text: 'px-2 text-biru underline-offset-4 hover:underline',
-  whatsapp: 'bg-wa text-tinta hover:opacity-90',
+  primary:
+    'bg-brand-green text-brand-ink shadow-[0_10px_28px_-12px_rgba(67,181,81,0.9)] hover:bg-[#58c665] hover:shadow-[0_14px_32px_-12px_rgba(67,181,81,0.75)]',
+  secondary:
+    'border border-brand-forest/25 bg-white text-brand-forest hover:border-brand-forest/50 hover:bg-brand-cream',
+  'outline-light':
+    'border border-white/25 bg-white/[0.04] text-white hover:border-brand-green/70 hover:bg-white/10 hover:text-white',
+  text: 'px-2 text-brand-forest underline-offset-4 hover:underline',
+  whatsapp: 'bg-wa text-brand-ink hover:brightness-105',
 };
 
 const classes = [base, variants[variant], className].filter(Boolean).join(' ');

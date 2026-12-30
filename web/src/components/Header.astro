@@ -1,5 +1,6 @@
 ---
 import Button from './Button.astro';
+import Icon from './Icon.astro';
 
 const navLinks = [
   { href: '/layanan/', label: 'Layanan' },
@@ -10,56 +11,70 @@ const navLinks = [
 ];
 ---
 
-<header class="border-b border-garis bg-white">
-  <div class="mx-auto flex max-w-[1120px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
-    <a
-      href="/"
-      class="inline-flex min-h-12 items-center text-2xl font-extrabold tracking-tight"
-      aria-label="Beranda NaikCari"
-    >
-      <span class="text-biru">Naik</span><span class="text-tinta">Cari</span>
+<header class="on-dark sticky top-0 z-40 border-b border-white/10 bg-brand-ink/90 backdrop-blur-md">
+  <div class="mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a href="/" class="inline-flex min-h-12 items-center gap-2.5" aria-label="Beranda NaikCari">
+      <span class="flex h-9 w-9 items-center justify-center rounded-[10px] bg-brand-green text-brand-ink">
+        <Icon name="trending-up" class="h-5 w-5" strokeWidth={2.25} />
+      </span>
+      <span class="text-xl font-extrabold tracking-[-0.04em] sm:text-2xl">
+        <span class="text-brand-green">Naik</span><span class="text-white">Cari</span>
+      </span>
     </a>
 
-    <nav aria-label="Navigasi utama" class="hidden items-center gap-1 md:flex">
+    <nav aria-label="Navigasi utama" class="hidden items-center gap-1 lg:flex">
       {navLinks.map((item) => (
         <a
           href={item.href}
-          class="inline-flex min-h-12 items-center rounded-[8px] px-3 text-base font-semibold text-tinta hover:bg-kabut hover:text-biru"
+          class="inline-flex min-h-12 items-center rounded-full px-3.5 text-[0.95rem] font-semibold text-white/75 transition-colors hover:bg-white/5 hover:text-white"
         >
           {item.label}
         </a>
       ))}
-      <Button href="/audit-seo-gratis/" variant="secondary" class="ml-2">
-        Audit Gratis
-      </Button>
+      <Button href="/audit-seo-gratis/" variant="primary" class="ml-2 px-5">Audit Gratis</Button>
     </nav>
 
-    <details class="relative md:hidden">
-      <summary class="inline-flex min-h-12 cursor-pointer list-none items-center justify-center rounded-[8px] border border-garis-input px-4 text-base font-semibold text-tinta select-none hover:bg-kabut [&::-webkit-details-marker]:hidden">
+    <details class="relative lg:hidden" data-mobile-menu>
+      <summary class="inline-flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-full border border-white/20 px-4 text-base font-semibold text-white select-none transition-colors hover:bg-white/5 [&::-webkit-details-marker]:hidden">
+        <Icon name="menu" class="h-5 w-5" />
         Menu
       </summary>
       <nav
         aria-label="Navigasi ponsel"
-        class="absolute right-0 z-20 mt-2 w-64 rounded-[16px] border border-garis bg-white p-3 shadow-sm"
+        class="absolute top-full right-0 z-50 mt-2 w-64 rounded-[16px] border border-white/10 bg-[#0d1f14] p-3 shadow-float"
       >
         <ul class="flex flex-col gap-1">
           {navLinks.map((item) => (
             <li>
               <a
                 href={item.href}
-                class="flex min-h-12 items-center rounded-[8px] px-3 text-base font-semibold text-tinta hover:bg-kabut hover:text-biru"
+                class="flex min-h-12 items-center rounded-xl px-3 text-base font-semibold text-white/85 transition-colors hover:bg-white/5 hover:text-white"
               >
                 {item.label}
               </a>
             </li>
           ))}
         </ul>
-        <div class="mt-2 border-t border-garis pt-2">
-          <Button href="/audit-seo-gratis/" variant="secondary" class="w-full">
-            Audit Gratis
-          </Button>
+        <div class="mt-2 border-t border-white/10 pt-3">
+          <Button href="/audit-seo-gratis/" variant="primary" class="w-full">Audit Gratis</Button>
         </div>
       </nav>
     </details>
   </div>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
+  if (menu) {
+    menu.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest('a')) menu.open = false;
+    });
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') menu.open = false;
+    });
+  }
+</script>

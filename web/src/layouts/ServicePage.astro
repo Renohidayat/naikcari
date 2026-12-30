@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import Button from '../components/Button.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
 import { breadcrumbJsonLd, serviceJsonLd } from '../lib/seo';
 
 export interface Section {
@@ -42,6 +43,20 @@ const {
   relatedLinks,
 } = Astro.props;
 
+const serviceIcons: Record<string, IconName> = {
+  'SEO AI': 'scan-search',
+  'Pembuatan Website': 'panels-top-left',
+  'Pembuatan Aplikasi': 'smartphone',
+  'Optimasi Google Maps': 'map-pin',
+  'Landing Page': 'mouse-pointer-click',
+  'Artikel SEO': 'file-text',
+  'Maintenance & Hosting': 'server-cog',
+  'Optimasi Marketplace': 'store',
+  'Chatbot WhatsApp AI': 'bot',
+  'Konten Media Sosial': 'megaphone',
+};
+const serviceIcon: IconName = serviceIcons[serviceName] ?? 'sparkles';
+
 const site = Astro.site ?? new URL('https://naikcari.id');
 const siteUrl = site.toString();
 const pageUrl = new URL(Astro.url.pathname, site).toString();
@@ -65,72 +80,179 @@ const jsonLd = [
     siteUrl,
   }),
 ];
+
+const faqBg = sections.length % 2 === 0 ? 'bg-brand-cream' : 'bg-white';
 ---
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd}>
-  <section class="bg-kabut">
-    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-16">
-      <Breadcrumb items={crumbs} />
-      <h1 class="mt-4 max-w-[22ch] text-tinta">{h1}</h1>
-      <p class="mt-4 max-w-[65ch] text-lg text-redup">{lead}</p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <Button href={primaryCta.href} variant="primary">{primaryCta.label}</Button>
-        <Button href={secondaryCta.href} variant="secondary">{secondaryCta.label}</Button>
+  <section class="on-dark relative overflow-hidden bg-brand-ink text-white">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_85%_0%,rgba(67,181,81,0.18),transparent_60%)]"
+    >
+    </div>
+    <div aria-hidden="true" class="bg-grid-dark mask-fade-b pointer-events-none absolute inset-0 opacity-70"></div>
+
+    <div class="relative mx-auto max-w-[1180px] px-4 pt-10 pb-14 sm:px-6 md:pt-14 md:pb-20">
+      <Breadcrumb items={crumbs} tone="dark" />
+
+      <div class="mt-8 grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+        <div>
+          <p class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white/80 sm:text-sm">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-green text-brand-ink">
+              <Icon name={serviceIcon} class="h-3.5 w-3.5" strokeWidth={2.25} />
+            </span>
+            Layanan NaikCari
+          </p>
+          <h1 class="mt-5 max-w-[22ch] text-[clamp(2.05rem,4vw+0.9rem,3.5rem)] leading-[1.08] font-extrabold tracking-[-0.04em] text-white">
+            {h1}
+          </h1>
+          <p class="mt-5 max-w-[58ch] text-base leading-relaxed text-white/70 sm:text-lg">{lead}</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <Button href={primaryCta.href} variant="primary">
+              {primaryCta.label}
+              <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
+            </Button>
+            <Button href={secondaryCta.href} variant="outline-light">{secondaryCta.label}</Button>
+          </div>
+        </div>
+
+        <div class="rounded-[16px] border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm sm:p-6">
+          <p class="text-xs font-extrabold tracking-[0.18em] text-brand-green uppercase">Isi halaman</p>
+          <ol class="mt-4 space-y-1.5">
+            {sections.map((section, idx) => (
+              <li>
+                <a
+                  href={`#bagian-${idx + 1}`}
+                  class="flex min-h-11 items-center gap-3 rounded-[10px] px-3 text-sm font-semibold text-white/75 transition-colors hover:bg-white/5 hover:text-white"
+                >
+                  <span class="text-xs font-extrabold text-brand-green">{String(idx + 1).padStart(2, '0')}</span>
+                  {section.heading}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                href="#faq"
+                class="flex min-h-11 items-center gap-3 rounded-[10px] px-3 text-sm font-semibold text-white/75 transition-colors hover:bg-white/5 hover:text-white"
+              >
+                <span class="text-xs font-extrabold text-brand-green">?</span>
+                Pertanyaan umum
+              </a>
+            </li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
 
   {sections.map((section, idx) => (
-    <section class={idx % 2 === 1 ? 'bg-kabut' : 'bg-white'}>
-      <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-        <h2 class="max-w-[28ch]">{section.heading}</h2>
-        {section.intro && <p class="mt-3 max-w-[65ch] text-redup">{section.intro}</p>}
-        {section.body?.map((p) => (
-          <p class="mt-3 max-w-[65ch] text-redup">{p}</p>
-        ))}
-        {section.items && (
-          <ul class="mt-5 max-w-[65ch] list-disc space-y-2 pl-5 text-tinta">
-            {section.items.map((item) => (
-              <li>{item}</li>
+    <section
+      id={`bagian-${idx + 1}`}
+      class:list={['relative', idx % 2 === 0 ? 'bg-brand-cream' : 'bg-white']}
+    >
+      <div class="mx-auto max-w-[1180px] px-4 py-14 sm:px-6 md:py-16">
+        <div class="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+          <div data-reveal class="lg:sticky lg:top-28 lg:self-start">
+            <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">
+              Bagian {String(idx + 1).padStart(2, '0')}
+            </p>
+            <h2 class="mt-3 max-w-[20ch] text-brand-ink">{section.heading}</h2>
+            {section.intro && <p class="mt-4 max-w-[40ch] text-base leading-relaxed text-redup">{section.intro}</p>}
+          </div>
+
+          <div
+            data-reveal
+            data-reveal-delay="0.06"
+            class:list={[
+              'rounded-[16px] border border-brand-line/70 p-6 shadow-card sm:p-8',
+              idx % 2 === 0 ? 'bg-white' : 'bg-brand-cream',
+            ]}
+          >
+            {section.body?.map((p) => (
+              <p class="text-[0.98rem] leading-relaxed text-redup [&:not(:first-child)]:mt-3">{p}</p>
             ))}
-          </ul>
-        )}
+            {section.items && (
+              <ul class:list={['space-y-3.5', section.body?.length && 'mt-5']}>
+                {section.items.map((item) => (
+                  <li class="flex items-start gap-3 text-[0.98rem] leading-relaxed text-brand-ink">
+                    <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-green/20 text-brand-forest">
+                      <Icon name="check" class="h-3.5 w-3.5" strokeWidth={2.5} />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   ))}
 
-  <section class={sections.length % 2 === 1 ? 'bg-kabut' : 'bg-white'}>
-    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-      <h2>Pertanyaan umum</h2>
-      <div class="mt-6 flex max-w-[70ch] flex-col gap-3">
-        {faqs.map((item) => (
-          <details class="rounded-[16px] border border-garis bg-white px-5 py-4">
-            <summary class="min-h-12 cursor-pointer content-center text-base font-bold text-tinta">
-              {item.q}
-            </summary>
-            <p class="mt-2 text-redup">{item.a}</p>
-          </details>
-        ))}
+  <section id="faq" class:list={['relative', faqBg]}>
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-20">
+      <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+        <div data-reveal>
+          <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">Pertanyaan umum</p>
+          <h2 class="mt-3 max-w-[16ch] text-brand-ink">Pertanyaan yang sering diajukan.</h2>
+          <p class="mt-4 max-w-[38ch] text-base leading-relaxed text-redup">
+            Belum menemukan jawaban? Sampaikan pertanyaan Anda lewat halaman Kontak.
+          </p>
+        </div>
+
+        <div data-reveal data-reveal-delay="0.06" class="flex flex-col gap-3">
+          {faqs.map((item) => (
+            <details
+              class="group rounded-[16px] border border-brand-line/80 bg-white px-5 py-2 open:bg-white"
+            >
+              <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-base font-bold text-brand-ink [&::-webkit-details-marker]:hidden">
+                <span>{item.q}</span>
+                <span
+                  aria-hidden="true"
+                  class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-leaf text-lg leading-none font-bold text-brand-forest transition-transform duration-200 group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="pb-4 text-[0.95rem] leading-relaxed text-redup">{item.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="bg-biru text-white">
-    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-14">
-      <h2 class="max-w-[26ch] text-white">Siap merapikan kehadiran online usaha Anda?</h2>
-      <p class="mt-3 max-w-[60ch] text-slate-100">
-        Mulai dari pengecekan gratis atau lihat paket yang sesuai kebutuhan.
-      </p>
-      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <Button href={primaryCta.href} variant="primary">{primaryCta.label}</Button>
-        {relatedLinks.map((link) => (
-          <a
-            href={link.href}
-            class="inline-flex min-h-12 items-center rounded-[8px] px-3 text-base font-semibold text-white underline underline-offset-4 hover:text-kuning focus-visible:outline-kuning"
-          >
-            {link.label}
-          </a>
-        ))}
+  <section class="on-dark relative overflow-hidden bg-brand-ink py-16 text-white md:py-20">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-brand-green/20 blur-3xl"
+    >
+    </div>
+    <div class="relative mx-auto max-w-[1180px] px-4 sm:px-6">
+      <div
+        data-reveal
+        class="flex flex-col gap-6 rounded-[16px] border border-white/10 bg-brand-forest p-7 sm:p-10 md:flex-row md:items-center md:justify-between"
+      >
+        <div>
+          <h2 class="max-w-[24ch] text-white">Siap merapikan kehadiran online usaha Anda?</h2>
+          <p class="mt-3 max-w-[52ch] text-base leading-relaxed text-white/70">
+            Mulai dari pengecekan gratis atau lihat paket yang sesuai kebutuhan usaha Anda.
+          </p>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <Button href={primaryCta.href} variant="primary">
+              {primaryCta.label}
+              <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
+            </Button>
+            {relatedLinks.map((link) => (
+              <Button href={link.href} variant="outline-light">{link.label}</Button>
+            ))}
+          </div>
+        </div>
+        <div class="hidden shrink-0 rounded-[16px] border border-white/10 bg-brand-ink/50 p-5 sm:block">
+          <Icon name={serviceIcon} class="h-8 w-8 text-brand-green" />
+          <p class="mt-3 max-w-[18ch] text-sm font-bold text-white">Dikerjakan online untuk UMKM Indonesia.</p>
+        </div>
       </div>
     </div>
   </section>

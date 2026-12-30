@@ -19,7 +19,7 @@ const seo = Astro.props;
   <body class="flex min-h-screen flex-col bg-white text-tinta antialiased">
     <a
       href="#konten"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:inline-flex focus:min-h-12 focus:items-center focus:rounded-[8px] focus:bg-biru focus:px-4 focus:text-white"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:inline-flex focus:min-h-12 focus:items-center focus:rounded-full focus:bg-brand-green focus:px-5 focus:font-bold focus:text-brand-ink"
     >
       Lewati ke konten
     </a>
@@ -28,5 +28,8 @@ const seo = Astro.props;
       <slot />
     </main>
     <Footer />
+    <script>
+      import '../scripts/reveal';
+    </script>
   </body>
 </html>
