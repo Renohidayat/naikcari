@@ -142,11 +142,11 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
 >
   <div data-motion="home">
     <!-- ============ HERO ============ -->
-    <section data-hero class="on-dark relative overflow-hidden bg-deep text-white">
-      <div class="relative mx-auto max-w-[1180px] px-4 pt-14 pb-20 sm:px-6 md:pt-20 md:pb-28">
-        <div class="grid items-center gap-14 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-10 xl:gap-12">
+    <section data-hero class="on-dark relative isolate bg-hero-beam text-white">
+      <div class="relative mx-auto max-w-[1180px] px-4 pt-14 pb-[215px] sm:px-6 sm:pb-[235px] md:pt-20 lg:pb-[256px]">
+        <div class="mx-auto flex max-w-[860px] flex-col items-center text-center">
           <!-- Copy -->
-          <div>
+          <div class="flex flex-col items-center">
             <p
               data-hero-eyebrow
               class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white/80 sm:text-sm"
@@ -155,7 +155,7 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
               Jasa SEO &amp; Website untuk UMKM Indonesia
             </p>
 
-            <h1 class="mt-6 text-[clamp(1.9rem,3.6vw+0.5rem,3.6rem)] leading-[1.06] font-extrabold tracking-[-0.045em] text-white">
+            <h1 class="mt-6 max-w-[17ch] text-[clamp(2.15rem,4.2vw+0.8rem,4rem)] leading-[1.06] font-extrabold tracking-[-0.025em] text-white">
               <span class="block overflow-hidden pb-[0.08em]">
                 <span data-hero-word class="inline-block">Naik</span>{' '}
                 <span data-hero-word class="inline-block">di</span>{' '}
@@ -167,20 +167,20 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
               </span>
             </h1>
 
-            <p data-hero-lead class="mt-6 max-w-[52ch] text-base leading-relaxed text-white/70 sm:text-lg">
+            <p data-hero-lead class="mx-auto mt-6 max-w-[54ch] text-base leading-relaxed text-white/70 sm:text-lg">
               NaikCari membantu usaha kecil merapikan website, Google Maps, dan konten agar lebih mudah
               ditemukan calon pembeli. Dikerjakan bertahap, dengan bahasa sederhana dan laporan yang jelas.
             </p>
 
-            <div data-hero-actions class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Button href="/audit-seo-gratis/" variant="primary">
+            <div data-hero-actions class="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+              <Button href="/audit-seo-gratis/" variant="primary" class="w-full sm:w-auto">
                 Audit SEO Gratis
                 <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
               </Button>
-              <Button href="/harga/" variant="outline-light">Lihat Harga</Button>
+              <Button href="/harga/" variant="outline-light" class="w-full sm:w-auto">Lihat Harga</Button>
             </div>
 
-            <ul data-hero-trust class="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/65">
+            <ul data-hero-trust class="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-white/65">
               {trustPoints.map((point) => (
                 <li class="inline-flex items-center gap-1.5">
                   <Icon name="circle-check" class="h-4 w-4 text-brand-green" />
@@ -189,19 +189,25 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
               ))}
             </ul>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <!-- Dashboard mockup (HTML/CSS buatan sendiri, angka contoh) -->
-          <div class="relative mx-auto w-full max-w-[580px] px-1 pt-4 sm:px-2 lg:max-w-none lg:px-0">
-            <div
-              aria-hidden="true"
-              class="pointer-events-none absolute inset-x-6 top-10 bottom-6 rounded-full bg-brand-green/25 blur-3xl"
-            >
-            </div>
+    <!-- ============ MASALAH ============ -->
+    <section class="relative flow-root bg-brand-cream pb-16 md:pb-24">
+      <!-- Dashboard mockup (HTML/CSS buatan sendiri, angka contoh) -->
+      <div class="relative z-20 mx-auto -mt-[165px] w-full max-w-[1180px] px-4 sm:-mt-[185px] sm:px-6 lg:-mt-[200px]">
+        <div class="relative mx-auto w-full max-w-[960px]">
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-8 top-10 bottom-20 rounded-[48px] bg-brand-green/20 blur-3xl"
+          >
+          </div>
 
-            <div
-              data-dashboard
-              class="relative rounded-[20px] border border-white/15 bg-white p-3 text-brand-ink shadow-lift sm:p-4"
-            >
+          <div
+            data-dashboard
+            class="relative rounded-[20px] border border-white/60 bg-white p-3 text-brand-ink shadow-[0_40px_90px_-30px_rgba(0,0,0,0.65)] sm:p-4"
+          >
               <div class="flex items-center gap-2 border-b border-[#e8ece6] px-1 pb-3">
                 <div class="flex min-w-0 items-center gap-1.5 sm:gap-2">
                   <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#ff6b5e]" aria-hidden="true"></span>
@@ -216,7 +222,8 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
                 </span>
               </div>
 
-              <div class="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
+              <div class="mt-3 grid gap-2.5 sm:grid-cols-[minmax(0,220px)_minmax(0,1fr)] sm:gap-3 lg:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
+                <div class="grid grid-cols-3 gap-2 sm:grid-cols-1">
                 <div class="rounded-[12px] bg-brand-cream p-2.5 sm:p-3">
                   <p class="text-[10px] leading-tight font-semibold text-redup sm:text-[11px]">
                     Ditemukan di Google
@@ -256,9 +263,9 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
                   </p>
                   <p class="mt-1.5 text-[10px] font-semibold text-redup sm:text-[11px]">bulan ini (contoh)</p>
                 </div>
-              </div>
+                </div>
 
-              <div class="mt-3 rounded-[12px] border border-[#e8ece6] bg-white p-3 sm:p-4">
+                <div class="rounded-[12px] border border-[#e8ece6] bg-white p-3 sm:p-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p class="text-xs font-extrabold text-brand-ink sm:text-sm">Kunjungan dari pencarian</p>
@@ -328,13 +335,14 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
                     </g>
                   </svg>
                 </div>
+                </div>
               </div>
             </div>
 
             <!-- Kartu kecil melayang -->
             <div
               data-float-card
-              class="absolute -top-3 -right-1 z-10 flex items-center gap-2.5 rounded-[14px] border border-white/60 bg-white px-3 py-2 text-brand-ink shadow-float sm:-top-7 sm:-right-5 sm:gap-3 sm:px-4 sm:py-3"
+              class="absolute -top-4 right-1 z-10 flex items-center gap-2.5 rounded-[14px] border border-white/60 bg-white px-3 py-2 text-brand-ink shadow-float sm:-top-7 sm:-right-5 sm:gap-3 sm:px-4 sm:py-3"
             >
               <span class="flex h-8 w-8 items-center justify-center rounded-[10px] bg-brand-green text-brand-ink sm:h-9 sm:w-9">
                 <Icon name="trending-up" class="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={2.25} />
@@ -349,7 +357,7 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
 
             <div
               data-float-card
-              class="absolute -bottom-10 left-0 z-10 flex items-center gap-2.5 rounded-[14px] border border-white/60 bg-white px-3 py-2 text-brand-ink shadow-float sm:-bottom-7 sm:-left-5 sm:gap-3 sm:px-4 sm:py-3"
+              class="absolute -bottom-9 left-1 z-10 flex items-center gap-2.5 rounded-[14px] border border-white/60 bg-white px-3 py-2 text-brand-ink shadow-float sm:-bottom-7 sm:-left-5 sm:gap-3 sm:px-4 sm:py-3"
             >
               <span class="flex h-8 w-8 items-center justify-center rounded-[10px] bg-brand-forest text-brand-green sm:h-9 sm:w-9">
                 <Icon name="file-check" class="h-4.5 w-4.5 sm:h-5 sm:w-5" />
@@ -361,21 +369,14 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
                 </span>
               </span>
             </div>
-          </div>
         </div>
       </div>
-    </section>
 
-    <WaveDivider from="ink" to="cream" />
-
-    <!-- ============ MASALAH ============ -->
-    <section class="relative overflow-hidden bg-brand-cream py-16 md:py-24">
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-brand-green/10 blur-3xl"
-      >
+      <!-- MASALAH -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-brand-green/10 blur-3xl"></div>
       </div>
-      <div class="relative mx-auto max-w-[1180px] px-4 sm:px-6">
+      <div class="relative mx-auto max-w-[1180px] px-4 pt-16 sm:px-6 md:pt-24">
         <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           <div data-reveal class="lg:sticky lg:top-28 lg:self-start">
             <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">

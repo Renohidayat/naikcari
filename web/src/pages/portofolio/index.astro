@@ -71,17 +71,17 @@ const concepts = [
   description="Proyek yang sudah dikerjakan dengan izin pemiliknya. Contoh konsep diberi label jelas dan bukan pekerjaan klien."
   jsonLd={jsonLd}
 >
-  <section class="on-dark relative overflow-hidden bg-deep text-white">
-    <div class="relative mx-auto max-w-[1180px] px-4 pt-10 pb-16 sm:px-6 md:pt-14 md:pb-24">
+  <section class="on-dark relative isolate overflow-hidden bg-hero-beam text-white">
+    <div class="relative mx-auto flex w-full max-w-[1180px] flex-col justify-center px-4 pt-10 pb-16 sm:px-6 md:pt-14 md:pb-24 lg:min-h-[640px]">
       <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Portofolio' }]} tone="dark" />
 
-      <div class="mt-8 grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+      <div class="mt-8 grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
         <div>
           <p class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white/80 sm:text-sm">
             <span class="h-1.5 w-1.5 rounded-full bg-brand-green" aria-hidden="true"></span>
             Portofolio NaikCari
           </p>
-          <h1 class="mt-5 max-w-[17ch] text-[clamp(2.05rem,3.8vw+0.9rem,3.6rem)] leading-[1.06] font-extrabold tracking-[-0.04em] text-white">
+          <h1 class="mt-5 max-w-[16ch] text-[clamp(2.15rem,4.2vw+0.9rem,3.75rem)] leading-[1.05] font-extrabold tracking-[-0.025em] text-white">
             Portofolio dan contoh website UMKM
           </h1>
           <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-white/70 sm:text-lg">
@@ -97,24 +97,17 @@ const concepts = [
           </div>
         </div>
 
-        <div class="rounded-[16px] border border-white/10 bg-white/[0.04] p-5 shadow-lift backdrop-blur-sm sm:p-6">
-          <p class="text-xs font-extrabold tracking-[0.18em] text-brand-green uppercase">
-            Cara kami menampilkan karya
-          </p>
-          <ul class="mt-4 space-y-3">
-            {heroPoints.map((point) => (
-              <li class="flex items-start gap-3.5 rounded-[12px] bg-brand-ink/60 p-3.5 sm:p-4">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-brand-green/15 text-brand-green">
-                  <Icon name={point.icon} class="h-5 w-5" />
-                </span>
-                <span>
-                  <span class="block text-sm font-extrabold text-white sm:text-base">{point.title}</span>
-                  <span class="mt-0.5 block text-xs leading-relaxed text-white/60 sm:text-sm">{point.body}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ol class="border-y border-white/10">
+          {heroPoints.map((point, i) => (
+            <li class="flex items-baseline gap-4 py-4 first:pt-5 last:pb-5 sm:gap-5">
+              <span class="text-xl font-extrabold tracking-tight text-brand-green sm:text-2xl">0{i + 1}</span>
+              <span>
+                <span class="block text-sm font-extrabold text-white sm:text-base">{point.title}</span>
+                <span class="mt-1 block text-xs leading-relaxed text-white/60 sm:text-sm">{point.body}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   </section>

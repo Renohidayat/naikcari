@@ -66,6 +66,7 @@
   h1 {
     font-weight: 800;
     font-size: clamp(2.1rem, 4.5vw + 1rem, 3.4rem);
+    word-spacing: 0.06em;
   }
 
   h2 {
@@ -103,13 +104,43 @@
 }
 
 @layer utilities {
-  /* Hero/section gelap: gradasi hijau gelap halus + cahaya lembut hijau di satu sudut.
-     Warna bawah tetap brand-ink agar menyatu dengan divider gelombang. */
+  /* Section gelap: dasar ink dengan cahaya hijau lembut di sudut dan kabut tipis di bawah. */
   .bg-deep {
     background-color: var(--color-brand-ink);
     background-image:
-      radial-gradient(ellipse 68% 64% at 86% 0%, rgba(67, 181, 81, 0.2), transparent 64%),
+      radial-gradient(ellipse 66% 46% at 50% 108%, rgba(120, 200, 130, 0.14), transparent 72%),
+      radial-gradient(ellipse 68% 64% at 86% 0%, rgba(17, 89, 27, 0.55), transparent 66%),
       linear-gradient(180deg, #0b2113 0%, #08180e 46%, #07130b 100%);
+  }
+
+  /* Hero gelap: sorot cahaya hijau miring dari atas seperti panggung + kabut halus di bawah.
+     Warna dasar bawah tetap brand-ink agar menyatu dengan divider gelombang. */
+  .bg-hero-beam {
+    background-color: var(--color-brand-ink);
+    background-image:
+      radial-gradient(ellipse 64% 34% at 50% 104%, rgba(150, 220, 160, 0.22), transparent 72%),
+      radial-gradient(ellipse 46% 48% at 62% -6%, rgba(67, 181, 81, 0.26), transparent 72%),
+      conic-gradient(
+        from 116deg at 54% -34%,
+        transparent 0deg,
+        rgba(67, 181, 81, 0.03) 24deg,
+        rgba(67, 181, 81, 0.14) 50deg,
+        rgba(130, 220, 145, 0.24) 66deg,
+        rgba(67, 181, 81, 0.14) 82deg,
+        rgba(67, 181, 81, 0.03) 108deg,
+        transparent 134deg,
+        transparent 360deg
+      ),
+      linear-gradient(
+        108deg,
+        transparent 34%,
+        rgba(67, 181, 81, 0.08) 44%,
+        rgba(140, 225, 152, 0.14) 50%,
+        rgba(67, 181, 81, 0.08) 56%,
+        transparent 66%
+      ),
+      radial-gradient(ellipse 80% 62% at 86% 4%, rgba(17, 89, 27, 0.55), transparent 66%),
+      linear-gradient(180deg, #07150c 0%, #07130b 55%, #08160d 100%);
   }
 
   /* Section hijau tua (mis. paket harga): variasi halus, bawah tetap brand-forest. */
