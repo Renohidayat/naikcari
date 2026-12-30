@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Button from '../../components/Button.astro';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+const site = Astro.site ?? new URL('https://naikcari.id');
+const jsonLd = breadcrumbJsonLd([
+  { name: 'Beranda', url: new URL('/', site).toString() },
+  { name: 'Cek Google Maps', url: new URL('/cek-google-maps/', site).toString() },
+]);
+
+const questions = [
+  {
+    id: 'q1',
+    label: 'Profil Bisnis Google sudah terverifikasi atas akun milik Anda sendiri?',
+    tip: 'Pastikan kepemilikan utama berada di akun Google Anda, bukan pihak ketiga.',
+  },
+  {
+    id: 'q2',
+    label: 'Nama usaha sesuai papan nama asli tanpa tambahan kata kunci promosi?',
+    tip: 'Menambahkan kata kunci berlebihan di nama usaha melanggar aturan Google.',
+  },
+  {
+    id: 'q3',
+    label: 'Kategori utama sudah paling tepat menggambarkan layanan inti Anda?',
+    tip: 'Pilih kategori utama yang spesifik agar Google menampilkan usaha pada pencarian yang relevan.',
+  },
+  {
+    id: 'q4',
+    label: 'Alamat fisik atau wilayah layanan sudah sesuai dengan area yang benar-benar dilayani?',
+    tip: 'Jika usaha rumahan mendatangi pelanggan, sembunyikan alamat rumah dan atur wilayah layanan.',
+  },
+  {
+    id: 'q5',
+    label: 'Titik pin lokasi di peta tepat di depan toko atau tempat usaha?',
+    tip: 'Pin yang meleset menyulitkan pembeli saat mengikuti petunjuk arah.',
+  },
+  {
+    id: 'q6',
+    label: 'Nomor telepon atau WhatsApp aktif dan konsisten dengan media sosial atau website?',
+    tip: 'Nomor yang seragam memudahkan calon pembeli menghubungi Anda tanpa ragu.',
+  },
+  {
+    id: 'q7',
+    label: 'Jam buka reguler sudah diisi dengan benar untuk setiap hari?',
+    tip: 'Jam buka yang tidak jelas membuat calon pembeli ragu untuk datang.',
+  },
+  {
+    id: 'q8',
+    label: 'Jam khusus hari libur nasional atau libur panjang sudah diatur?',
+    tip: 'Memperbarui jam libur mencegah pelanggan datang saat toko sedang tutup.',
+  },
+  {
+    id: 'q9',
+    label: 'Deskripsi usaha menjelaskan produk, layanan, dan area layanan dengan jelas?',
+    tip: 'Gunakan bahasa pembeli sehari-hari tanpa janji berlebihan.',
+  },
+  {
+    id: 'q10',
+    label: 'Sudah ada foto asli bagian depan toko, produk, atau proses kerja?',
+    tip: 'Gunakan foto asli yang terang dan jelas, hindari gambar stok yang menyesatkan.',
+  },
+  {
+    id: 'q11',
+    label: 'Daftar produk atau layanan sudah diisi (lengkap dengan info harga bila sesuai)?',
+    tip: 'Calon pembeli lebih cepat memilih saat informasi layanan tertulis rapi.',
+  },
+  {
+    id: 'q12',
+    label: 'Ulasan pelanggan asli dibalas dengan sopan (dan tanpa membeli atau memberi imbalan ulasan)?',
+    tip: 'Membalas ulasan secara wajar menunjukkan usaha aktif melayani tanpa melanggar kebijakan Google.',
+  },
+];
+---
+
+<BaseLayout
+  title="Cek Profil Google Maps Usaha Anda | NaikCari"
+  description="Jawab 12 pertanyaan singkat tentang profil Google Maps usaha Anda, lalu dapatkan daftar perbaikan yang bisa dikerjakan sendiri."
+  jsonLd={jsonLd}
+>
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-16">
+      <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Cek Google Maps' }]} />
+      <h1 class="mt-4 max-w-[22ch] text-tinta">Cek kelengkapan profil Google Maps Anda</h1>
+      <p class="mt-4 max-w-[65ch] text-lg text-redup">
+        Jawab 12 pertanyaan singkat di bawah. Pemeriksaan berjalan langsung di browser Anda — tidak mengambil data dari Google dan tidak mengirim data ke server kami.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+    <h2>Mulai pengecekan</h2>
+    <form id="maps-check-form" class="mt-6 max-w-2xl space-y-4">
+      {questions.map((q, idx) => (
+        <fieldset
+          class="rounded-[16px] border border-garis bg-white p-5"
+          data-question-id={q.id}
+          data-tip={q.tip}
+        >
+          <legend class="px-1 text-base font-bold text-tinta">
+            {idx + 1}. {q.label}
+          </legend>
+          <div class="mt-3 flex flex-wrap gap-3">
+            <label class="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-[8px] border border-garis-input px-4 text-base font-semibold text-tinta hover:bg-kabut">
+              <input type="radio" name={q.id} value="yes" class="h-5 w-5 accent-biru" />
+              Ya
+            </label>
+            <label class="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-[8px] border border-garis-input px-4 text-base font-semibold text-tinta hover:bg-kabut">
+              <input type="radio" name={q.id} value="no" class="h-5 w-5 accent-biru" />
+              Belum
+            </label>
+          </div>
+        </fieldset>
+      ))}
+
+      <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+        <Button type="submit" variant="primary">Lihat Hasil Pengecekan</Button>
+        <Button type="reset" variant="secondary" id="maps-reset">Ulangi</Button>
+      </div>
+
+      <div
+        id="maps-result"
+        role="status"
+        aria-live="polite"
+        class="mt-6 hidden rounded-[16px] border border-garis bg-kabut p-6"
+      ></div>
+    </form>
+  </section>
+
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+      <h2>Kenapa tiap poin penting</h2>
+      <p class="mt-3 max-w-[65ch] text-redup">
+        Google mempertimbangkan relevansi, jarak, dan kejelasan informasi profil. Melengkapi informasi dasar dengan jujur membantu calon pembeli memutuskan untuk menghubungi atau mengunjungi usaha Anda.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+    <h2>Belum terdaftar di Maps</h2>
+    <p class="mt-3 max-w-[65ch] text-redup">
+      Google hanya menerima usaha dengan lokasi fisik yang bisa dikunjungi pelanggan atau usaha jasa yang mendatangi lokasi pelanggan. Jika Anda hanya berjualan online tanpa tatap muka, fokuskan kehadiran lewat website atau media sosial.
+    </p>
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <Button href="/layanan/google-maps/" variant="secondary">Pelajari Optimasi Google Maps</Button>
+      <Button href="/audit-seo-gratis/" variant="text">Sudah punya website? Audit SEO Gratis</Button>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('maps-check-form') as HTMLFormElement | null;
+    const resultBox = document.getElementById('maps-result');
+    const resetBtn = document.getElementById('maps-reset');
+
+    resetBtn?.addEventListener('click', () => {
+      if (resultBox) {
+        resultBox.classList.add('hidden');
+        resultBox.innerHTML = '';
+      }
+    });
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!resultBox) return;
+
+      const sets = Array.from(form.querySelectorAll<HTMLFieldSetElement>('fieldset[data-question-id]'));
+      const total = sets.length;
+      let done = 0;
+      let unanswered = 0;
+      const todos: { num: number; tip: string }[] = [];
+
+      sets.forEach((fs, idx) => {
+        const name = fs.dataset.questionId ?? '';
+        const checked = form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
+        if (!checked) {
+          unanswered += 1;
+          return;
+        }
+        if (checked.value === 'yes') {
+          done += 1;
+        } else {
+          todos.push({ num: idx + 1, tip: fs.dataset.tip ?? '' });
+        }
+      });
+
+      resultBox.replaceChildren();
+      resultBox.classList.remove('hidden');
+
+      const heading = document.createElement('h3');
+      heading.className = 'text-xl font-bold text-tinta';
+
+      if (unanswered > 0) {
+        heading.textContent = `Belum selesai: ${unanswered} pertanyaan belum dijawab.`;
+        const note = document.createElement('p');
+        note.className = 'mt-2 text-redup';
+        note.textContent = 'Lengkapi seluruh 12 pertanyaan agar daftar perbaikan akurat.';
+        resultBox.append(heading, note);
+        return;
+      }
+
+      const status = done === total ? 'Lengkap' : 'Perlu diperbaiki';
+      heading.textContent = `${status} — Skor kelengkapan: ${done} dari ${total}`;
+      resultBox.append(heading);
+
+      const privacyNote = document.createElement('p');
+      privacyNote.className = 'mt-2 text-sm text-redup';
+      privacyNote.textContent = 'Dihitung langsung di browser Anda tanpa mengirim data ke server.';
+      resultBox.append(privacyNote);
+
+      if (todos.length === 0) {
+        const ok = document.createElement('p');
+        ok.className = 'mt-4 font-semibold text-hijau';
+        ok.textContent = 'Semua poin dasar sudah terpenuhi. Jaga akurasi jam buka dan balas ulasan pelanggan asli secara berkala.';
+        resultBox.append(ok);
+      } else {
+        const sub = document.createElement('p');
+        sub.className = 'mt-4 font-semibold text-tinta';
+        sub.textContent = `Daftar perbaikan prioritas (${todos.length} poin):`;
+        const list = document.createElement('ul');
+        list.className = 'mt-2 list-disc space-y-1 pl-5 text-tinta';
+        todos.forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = `Poin ${item.num}: ${item.tip}`;
+          list.append(li);
+        });
+        resultBox.append(sub, list);
+      }
+    });
+  </script>
+</BaseLayout>
