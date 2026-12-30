@@ -1,0 +1,65 @@
+---
+import Button from './Button.astro';
+
+const navLinks = [
+  { href: '/layanan/', label: 'Layanan' },
+  { href: '/harga/', label: 'Harga' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/tentang/', label: 'Tentang' },
+  { href: '/kontak/', label: 'Kontak' },
+];
+---
+
+<header class="border-b border-garis bg-white">
+  <div class="mx-auto flex max-w-[1120px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a
+      href="/"
+      class="inline-flex min-h-12 items-center text-2xl font-extrabold tracking-tight"
+      aria-label="Beranda NaikCari"
+    >
+      <span class="text-biru">Naik</span><span class="text-tinta">Cari</span>
+    </a>
+
+    <nav aria-label="Navigasi utama" class="hidden items-center gap-1 md:flex">
+      {navLinks.map((item) => (
+        <a
+          href={item.href}
+          class="inline-flex min-h-12 items-center rounded-[8px] px-3 text-base font-semibold text-tinta hover:bg-kabut hover:text-biru"
+        >
+          {item.label}
+        </a>
+      ))}
+      <Button href="/audit-seo-gratis/" variant="secondary" class="ml-2">
+        Audit Gratis
+      </Button>
+    </nav>
+
+    <details class="relative md:hidden">
+      <summary class="inline-flex min-h-12 cursor-pointer list-none items-center justify-center rounded-[8px] border border-garis-input px-4 text-base font-semibold text-tinta select-none hover:bg-kabut [&::-webkit-details-marker]:hidden">
+        Menu
+      </summary>
+      <nav
+        aria-label="Navigasi ponsel"
+        class="absolute right-0 z-20 mt-2 w-64 rounded-[16px] border border-garis bg-white p-3 shadow-sm"
+      >
+        <ul class="flex flex-col gap-1">
+          {navLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="flex min-h-12 items-center rounded-[8px] px-3 text-base font-semibold text-tinta hover:bg-kabut hover:text-biru"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-2 border-t border-garis pt-2">
+          <Button href="/audit-seo-gratis/" variant="secondary" class="w-full">
+            Audit Gratis
+          </Button>
+        </div>
+      </nav>
+    </details>
+  </div>
+</header>

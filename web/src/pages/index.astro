@@ -1,20 +1,54 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
 ---
 
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>NaikCari</title>
-  </head>
-  <body class="bg-white text-slate-900 antialiased">
-    <main class="mx-auto max-w-2xl px-6 py-16">
-      <h1 class="text-3xl font-bold tracking-tight">NaikCari</h1>
-      <p class="mt-4 text-base text-slate-600">
-        Kerangka awal proyek sedang disiapkan.
+<BaseLayout title="NaikCari — Komponen Dasar">
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-20">
+      <h1 class="max-w-[18ch] text-tinta">Biar usaha Anda ketemu.</h1>
+      <p class="mt-4 max-w-[65ch] text-lg text-redup">
+        Pratinjau token desain, tata letak, dan komponen dasar NaikCari. Isi beranda final dikerjakan pada tahap F03.
       </p>
-    </main>
-  </body>
-</html>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <Button href="/audit-seo-gratis/" variant="primary">Audit SEO Gratis</Button>
+        <Button href="/layanan/" variant="secondary">Lihat Layanan</Button>
+        <Button href="/kontak/" variant="whatsapp">Chat WhatsApp</Button>
+        <Button href="/harga/" variant="text">Pelajari Harga</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+    <h2>Komponen dasar</h2>
+    <div class="mt-6 grid gap-4 md:grid-cols-3">
+      <div class="rounded-[16px] border border-garis bg-white p-6">
+        <span class="inline-block rounded-[8px] bg-kuning px-3 py-1 text-sm font-semibold text-tinta">
+          Contoh
+        </span>
+        <h3 class="mt-3">Tipografi</h3>
+        <p class="mt-2 text-redup">
+          Plus Jakarta Sans dipasang lokal tanpa meminta server font luar.
+        </p>
+      </div>
+      <div class="rounded-[16px] border border-garis bg-white p-6">
+        <span class="inline-block rounded-[8px] bg-hijau px-3 py-1 text-sm font-semibold text-white">
+          Aktif
+        </span>
+        <h3 class="mt-3">Aksesibilitas</h3>
+        <p class="mt-2 text-redup">
+          Tautan lewati ke konten, cincin fokus 2 px, dan target sentuh minimal 48 px.
+        </p>
+      </div>
+      <div class="rounded-[16px] border border-garis bg-white p-6">
+        <span class="inline-block rounded-[8px] bg-bahaya px-3 py-1 text-sm font-semibold text-white">
+          Galat
+        </span>
+        <h3 class="mt-3">Status jelas</h3>
+        <p class="mt-2 text-redup">
+          Status selalu disertai kata, tidak mengandalkan warna saja.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
