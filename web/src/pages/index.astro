@@ -4,6 +4,108 @@ import Button from '../components/Button.astro';
 import { organizationJsonLd, websiteJsonLd } from '../lib/seo';
 
 const siteUrl = (Astro.site ?? new URL('https://naikcari.id')).toString();
+
+const problems = [
+  {
+    title: 'Sulit ditemukan saat dicari',
+    body: 'Calon pembeli mengetik nama produk atau jasa Anda di Google dan Maps, tetapi usaha Anda belum muncul.',
+  },
+  {
+    title: 'Bingung apa yang perlu dibenahi',
+    body: 'Tidak tahu apa yang salah pada website atau profil bisnis Anda, dan istilah SEO terasa terlalu rumit.',
+  },
+  {
+    title: 'Tidak punya waktu merawat',
+    body: 'Membuat website dan mengisi konten secara rutin butuh waktu serta tenaga yang sedang dipakai mengurus usaha.',
+  },
+];
+
+const coreServices = [
+  {
+    title: 'SEO AI',
+    href: '/layanan/seo-ai/',
+    icon: '<circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />',
+    body: 'Riset kata kunci, perbaikan halaman, dan rencana konten. AI membantu draf awal, manusia memeriksa sebelum terbit.',
+  },
+  {
+    title: 'Pembuatan Website',
+    href: '/layanan/pembuatan-website/',
+    icon: '<rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18" />',
+    body: 'Website cepat, nyaman dibuka lewat ponsel, dasar SEO (optimasi agar mudah ditemukan di Google) terpasang, dan tombol WhatsApp.',
+  },
+  {
+    title: 'Audit SEO Gratis',
+    href: '/audit-seo-gratis/',
+    icon: '<path d="M9 5h6M9 3h6a1 1 0 0 1 1 1v2H8V4a1 1 0 0 1 1-1Z" /><rect x="5" y="5" width="14" height="16" rx="2" /><path d="m9 13 2 2 4-4" />',
+    body: 'Masukkan alamat website Anda untuk melihat masalah utama, dampak, dan saran perbaikannya dalam bahasa sederhana.',
+  },
+  {
+    title: 'Optimasi Google Maps',
+    href: '/layanan/google-maps/',
+    icon: '<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" /><circle cx="12" cy="10" r="2.5" />',
+    body: 'Merapikan Profil Bisnis Google: kategori, jam buka, foto asli, dan cara meminta ulasan jujur sesuai aturan Google.',
+  },
+];
+
+const steps = [
+  {
+    num: '1',
+    title: 'Cek kondisi awal',
+    body: 'Mulai dari Audit SEO Gratis jika sudah punya website, atau kuesioner Cek Google Maps jika belum.',
+  },
+  {
+    num: '2',
+    title: 'Pilih prioritas',
+    body: 'Kita bahas masalah paling berdampak dan menentukan layanan atau paket yang sesuai kebutuhan usaha Anda.',
+  },
+  {
+    num: '3',
+    title: 'Dikerjakan dan diperiksa',
+    body: 'Perbaikan website, profil Maps, atau konten dikerjakan bertahap dan ditinjau manusia sebelum tayang.',
+  },
+  {
+    num: '4',
+    title: 'Laporan yang bisa dicek',
+    body: 'Anda menerima laporan berkala berisi pekerjaan yang sudah selesai, tanpa janji peringkat yang tidak bisa dijamin.',
+  },
+];
+
+const plans = [
+  {
+    name: 'Mulai',
+    audience: 'Usaha yang baru hadir online',
+    focus: 'Audit, perbaikan dasar, Profil Bisnis Google, dan laporan bulanan.',
+  },
+  {
+    name: 'Tumbuh',
+    audience: 'Sudah punya website dan ingin lebih banyak pertanyaan masuk',
+    focus: 'Cakupan paket Mulai ditambah artikel rutin dan perbaikan berkelanjutan.',
+  },
+  {
+    name: 'Dominasi',
+    audience: 'Usaha dengan beberapa layanan atau cabang',
+    focus: 'Cakupan paket Tumbuh ditambah cakupan beberapa kota, landing page, dan chatbot WhatsApp.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Apakah NaikCari menjanjikan peringkat 1 di Google?',
+    a: 'Tidak. Tidak ada yang bisa menjamin peringkat tertentu di Google. Yang kami janjikan adalah pekerjaan yang jelas dan laporan yang bisa diperiksa.',
+  },
+  {
+    q: 'Usaha saya belum punya website, masih bisa dibantu?',
+    a: 'Bisa. Anda dapat mulai dari layanan pembuatan website atau optimasi Google Maps. Anda juga bisa mencoba kuesioner Cek Google Maps mandiri.',
+  },
+  {
+    q: 'Apakah NaikCari punya kantor yang bisa dikunjungi?',
+    a: 'Tidak. NaikCari bekerja sepenuhnya secara online sehingga bisa melayani UMKM di berbagai kota di Indonesia.',
+  },
+  {
+    q: 'Bagaimana AI dipakai dalam layanan ini?',
+    a: 'AI membantu riset awal, merangkum temuan audit, dan menyusun draf. Setiap konten tetap diperiksa manusia sebelum diterbitkan.',
+  },
+];
 ---
 
 <BaseLayout
@@ -12,49 +114,135 @@ const siteUrl = (Astro.site ?? new URL('https://naikcari.id')).toString();
   jsonLd={[organizationJsonLd(siteUrl), websiteJsonLd(siteUrl)]}
 >
   <section class="bg-kabut">
-    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-20">
-      <h1 class="max-w-[18ch] text-tinta">Biar usaha Anda ketemu.</h1>
+    <div class="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 md:py-20">
+      <h1 class="max-w-[20ch] text-tinta">
+        Jasa SEO UMKM agar usaha Anda ditemukan di Google
+      </h1>
       <p class="mt-4 max-w-[65ch] text-lg text-redup">
-        Pratinjau token desain, tata letak, dan komponen dasar NaikCari. Isi beranda final dikerjakan pada tahap F03.
+        Kami membantu usaha kecil merapikan website dan profil Google Maps agar lebih mudah ditemukan calon pembeli, dengan laporan yang jelas dan bahasa sederhana.
       </p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <Button href="/audit-seo-gratis/" variant="primary">Audit SEO Gratis</Button>
-        <Button href="/layanan/" variant="secondary">Lihat Layanan</Button>
-        <Button href="/kontak/" variant="whatsapp">Chat WhatsApp</Button>
-        <Button href="/harga/" variant="text">Pelajari Harga</Button>
+        <Button href="/cek-google-maps/" variant="secondary">Cek Google Maps</Button>
       </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-    <h2>Komponen dasar</h2>
-    <div class="mt-6 grid gap-4 md:grid-cols-3">
-      <div class="rounded-[16px] border border-garis bg-white p-6">
-        <span class="inline-block rounded-[8px] bg-kuning px-3 py-1 text-sm font-semibold text-tinta">
-          Contoh
-        </span>
-        <h3 class="mt-3">Tipografi</h3>
-        <p class="mt-2 text-redup">
-          Plus Jakarta Sans dipasang lokal tanpa meminta server font luar.
-        </p>
+  <section class="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 md:py-16">
+    <h2>Kenapa calon pembeli tidak menemukan Anda</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {problems.map((item) => (
+        <article class="rounded-[16px] border border-garis bg-white p-6">
+          <h3>{item.title}</h3>
+          <p class="mt-2 text-redup">{item.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 md:py-16">
+      <h2>Yang kami kerjakan</h2>
+      <p class="mt-3 max-w-[65ch] text-redup">
+        Semua layanan dijelaskan dengan bahasa sehari-hari, lengkap dengan batas pekerjaan yang jelas.
+      </p>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2">
+        {coreServices.map((service) => (
+          <article class="flex flex-col rounded-[16px] border border-garis bg-white p-6">
+            <svg
+              aria-hidden="true"
+              class="h-6 w-6 text-biru"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              set:html={service.icon}
+            />
+            <h3 class="mt-4">{service.title}</h3>
+            <p class="mt-2 flex-1 text-redup">{service.body}</p>
+            <div class="mt-4">
+              <Button href={service.href} variant="text" class="-ml-2">
+                Pelajari {service.title}
+              </Button>
+            </div>
+          </article>
+        ))}
       </div>
-      <div class="rounded-[16px] border border-garis bg-white p-6">
-        <span class="inline-block rounded-[8px] bg-hijau px-3 py-1 text-sm font-semibold text-white">
-          Aktif
-        </span>
-        <h3 class="mt-3">Aksesibilitas</h3>
-        <p class="mt-2 text-redup">
-          Tautan lewati ke konten, cincin fokus 2 px, dan target sentuh minimal 48 px.
-        </p>
+      <div class="mt-8">
+        <Button href="/layanan/" variant="secondary">Lihat semua layanan</Button>
       </div>
-      <div class="rounded-[16px] border border-garis bg-white p-6">
-        <span class="inline-block rounded-[8px] bg-bahaya px-3 py-1 text-sm font-semibold text-white">
-          Galat
-        </span>
-        <h3 class="mt-3">Status jelas</h3>
-        <p class="mt-2 text-redup">
-          Status selalu disertai kata, tidak mengandalkan warna saja.
-        </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 md:py-16">
+    <h2>Cara kerja</h2>
+    <ol class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((step) => (
+        <li class="rounded-[16px] border border-garis bg-white p-6">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-[8px] bg-biru text-base font-bold text-white">
+            {step.num}
+          </span>
+          <h3 class="mt-4">{step.title}</h3>
+          <p class="mt-2 text-redup">{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 md:py-16">
+      <h2>Paket dan harga</h2>
+      <p class="mt-3 max-w-[65ch] text-redup">
+        SEO dibayar bulanan tanpa potongan otomatis. Pembuatan website dibayar sekali.
+      </p>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {plans.map((plan) => (
+          <article class="flex flex-col rounded-[16px] border border-garis bg-white p-6">
+            <h3>{plan.name}</h3>
+            <p class="mt-2 text-base font-semibold text-redup">{plan.audience}</p>
+            <p class="mt-4 text-lg font-bold text-tinta">[ISI: harga]</p>
+            <p class="mt-3 flex-1 text-redup">{plan.focus}</p>
+            <div class="mt-6">
+              <Button href="/harga/" variant="secondary" class="w-full">
+                Lihat detail paket
+              </Button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 md:py-16">
+    <h2>Pertanyaan umum</h2>
+    <div class="mt-8 flex max-w-[70ch] flex-col gap-3">
+      {faqs.map((item) => (
+        <details class="rounded-[16px] border border-garis bg-white px-5 py-4">
+          <summary class="min-h-12 cursor-pointer content-center text-base font-bold text-tinta">
+            {item.q}
+          </summary>
+          <p class="mt-2 text-redup">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-biru text-white">
+    <div class="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 md:py-16">
+      <h2 class="max-w-[26ch] text-white">Mulai dari cek website Anda secara gratis</h2>
+      <p class="mt-3 max-w-[60ch] text-slate-100">
+        Dapatkan gambaran awal masalah pada website Anda dalam bahasa sederhana. Belum punya website? Coba pengecekan Google Maps mandiri.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <Button href="/audit-seo-gratis/" variant="primary">Audit SEO Gratis</Button>
+        <a
+          href="/cek-google-maps/"
+          class="inline-flex min-h-12 items-center rounded-[8px] px-3 text-base font-semibold text-white underline underline-offset-4 hover:text-kuning focus-visible:outline-kuning"
+        >
+          Cek Google Maps mandiri
+        </a>
       </div>
     </div>
   </section>
