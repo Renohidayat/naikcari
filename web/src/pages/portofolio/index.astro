@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Button from '../../components/Button.astro';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+const site = Astro.site ?? new URL('https://naikcari.id');
+const jsonLd = breadcrumbJsonLd([
+  { name: 'Beranda', url: new URL('/', site).toString() },
+  { name: 'Portofolio', url: new URL('/portofolio/', site).toString() },
+]);
+---
+
+<BaseLayout
+  title="Contoh Website UMKM dan Portofolio | NaikCari"
+  description="Proyek yang sudah dikerjakan dengan izin pemiliknya. Contoh konsep diberi label jelas dan bukan pekerjaan klien."
+  jsonLd={jsonLd}
+>
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-16">
+      <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Portofolio' }]} />
+      <h1 class="mt-4 max-w-[22ch] text-tinta">Portofolio dan contoh website UMKM</h1>
+      <p class="mt-4 max-w-[65ch] text-lg text-redup">
+        Kami hanya menampilkan proyek nyata yang sudah mendapat izin tertulis dari pemilik usahanya. Contoh konsep selalu diberi label jelas dan bukan pekerjaan klien.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+    <h2>Proyek klien</h2>
+    <div class="mt-6 max-w-2xl rounded-[16px] border border-garis bg-white p-6">
+      <p class="text-tinta">
+        Belum ada studi kasus klien yang dipublikasikan pada halaman ini. Kami tidak menampilkan nama usaha, angka pertumbuhan, maupun testimoni fiktif.
+      </p>
+      <p class="mt-3 text-sm text-redup">
+        Proyek klien asli akan ditambahkan setelah selesai dikerjakan dan mendapat izin tertulis dari pemilik usaha.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+      <h2>Contoh konsep</h2>
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        <article class="rounded-[16px] border border-garis bg-white p-6">
+          <span class="inline-block rounded-[8px] bg-kuning px-3 py-1 text-sm font-semibold text-tinta">
+            Contoh, bukan klien
+          </span>
+          <h3 class="mt-3">Kerangka website usaha lokal</h3>
+          <p class="mt-2 text-redup">
+            Struktur standar untuk toko fisik atau jasa lokal: halaman layanan jelas, jam buka, info area layanan, tombol WhatsApp, dan tautan ke Profil Bisnis Google.
+          </p>
+          <div class="mt-4">
+            <Button href="/layanan/pembuatan-website/" variant="text" class="-ml-2">
+              Pelajari Pembuatan Website
+            </Button>
+          </div>
+        </article>
+        <article class="rounded-[16px] border border-garis bg-white p-6">
+          <span class="inline-block rounded-[8px] bg-kuning px-3 py-1 text-sm font-semibold text-tinta">
+            Contoh, bukan klien
+          </span>
+          <h3 class="mt-3">Kerangka landing page promosi</h3>
+          <p class="mt-2 text-redup">
+            Satu halaman ringkas untuk satu penawaran: judul manfaat yang jelas, rincian cakupan, batas layanan, FAQ pembaca, dan tombol WhatsApp yang nyaman di ponsel.
+          </p>
+          <div class="mt-4">
+            <Button href="/layanan/landing-page/" variant="text" class="-ml-2">
+              Pelajari Landing Page
+            </Button>
+          </div>
+        </article>
+      </div>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Button href="/audit-seo-gratis/" variant="primary">Audit SEO Gratis</Button>
+        <Button href="/kontak/" variant="secondary">Diskusikan Kebutuhan Anda</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
