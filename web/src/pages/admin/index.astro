@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+
+const modules = [
+  {
+    title: 'Layanan & Harga',
+    desc: 'Atur harga (Rupiah), nama, deskripsi, kategori (paket bulanan, satuan, proyek custom), serta status aktif setiap layanan.',
+  },
+  {
+    title: 'Lead & Estimasi',
+    desc: 'Lihat pesan dari halaman kontak (termasuk permintaan pembuatan aplikasi) dan perbarui status tindak lanjut.',
+  },
+  {
+    title: 'Order & Pembayaran',
+    desc: 'Pantau status transaksi Midtrans dan buat tagihan bulanan baru tanpa perlu perintah terminal.',
+  },
+  {
+    title: 'Riwayat Audit',
+    desc: 'Lihat daftar URL yang pernah diaudit beserta ringkasan skornya.',
+  },
+];
+---
+
+<BaseLayout
+  title="Panel Admin | NaikCari"
+  description="Area pengelola internal NaikCari."
+  noindex={true}
+>
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+      <p class="inline-block rounded-[8px] bg-kuning px-3 py-1 text-sm font-semibold text-tinta">
+        Area pengelola (noindex)
+      </p>
+      <h1 class="mt-3 text-tinta">Panel Admin NaikCari</h1>
+      <p class="mt-3 max-w-[65ch] text-redup">
+        Tampilan awal untuk pengelolaan layanan, harga, lead, order, dan audit. Autentikasi server dan penyimpanan database dihubungkan pada Tahap 2 backend (F31).
+      </p>
+
+      <form
+        id="admin-login-form"
+        novalidate
+        class="mt-8 max-w-md rounded-[16px] border border-garis bg-white p-6"
+      >
+        <h2 class="text-xl font-bold text-tinta">Masuk pengelola</h2>
+        <div class="mt-4">
+          <label for="admin-email" class="block text-base font-semibold text-tinta">
+            Email admin
+          </label>
+          <input
+            id="admin-email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            required
+            class="mt-2 block min-h-12 w-full rounded-[8px] border border-garis-input bg-white px-4 text-base text-tinta"
+          />
+        </div>
+        <div class="mt-4">
+          <label for="admin-password" class="block text-base font-semibold text-tinta">
+            Kata sandi
+          </label>
+          <input
+            id="admin-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            class="mt-2 block min-h-12 w-full rounded-[8px] border border-garis-input bg-white px-4 text-base text-tinta"
+          />
+        </div>
+        <div class="mt-6">
+          <Button type="submit" variant="primary" class="w-full">
+            Masuk
+          </Button>
+        </div>
+        <p
+          id="admin-status"
+          role="status"
+          aria-live="polite"
+          class="mt-4 hidden rounded-[8px] border border-biru bg-kabut px-4 py-3 text-sm text-tinta"
+        ></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+    <h2>Modul pengelolaan (menunggu backend F31)</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {modules.map((mod) => (
+        <article class="rounded-[16px] border border-garis bg-white p-6">
+          <h3>{mod.title}</h3>
+          <p class="mt-2 text-redup">{mod.desc}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('admin-login-form') as HTMLFormElement | null;
+    const status = document.getElementById('admin-status');
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!status) return;
+      status.textContent =
+        'Autentikasi backend belum terhubung pada versi ini. Tidak ada data masuk yang dikirim atau disimpan di browser.';
+      status.classList.remove('hidden');
+    });
+  </script>
+</BaseLayout>
