@@ -1,0 +1,53 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+---
+
+<ServicePage
+  title="Jasa Konten Media Sosial UMKM | NaikCari"
+  description="Kalender konten bulanan, ide, teks, dan desain dari foto asli usaha Anda. Selaras dengan kata kunci dan penawaran."
+  serviceName="Konten Media Sosial"
+  h1="Jasa konten media sosial untuk UMKM"
+  lead="Menyusun kalender konten bulanan yang selaras dengan layanan dan pertanyaan pembeli Anda, memakai foto asli usaha agar tetap terasa jujur dan dekat."
+  primaryCta={{ label: 'Lihat Harga', href: '/harga/' }}
+  secondaryCta={{ label: 'Semua Layanan', href: '/layanan/' }}
+  sections={[
+    {
+      heading: 'Isi kalender konten',
+      items: [
+        'Rencana topik per bulan yang menjawab pertanyaan pembeli dan memperkenalkan produk atau jasa.',
+        'Teks takarir (caption) dalam bahasa sehari-hari yang sesuai karakter usaha Anda.',
+        'Rancangan visual sederhana memakai foto dan identitas merek asli usaha Anda.',
+      ],
+    },
+    {
+      heading: 'Foto dan bahan dari Anda',
+      items: [
+        'Foto asli produk, tempat usaha, atau proses kerja (foto ponsel yang terang dan rapi sudah cukup).',
+        'Informasi promo, jam operasional, atau pembaruan harga yang akurat.',
+        'Kami tidak membuat foto toko, hasil kerja, atau testimoni palsu dengan AI.',
+      ],
+    },
+    {
+      heading: 'Yang tidak termasuk',
+      items: [
+        'Anggaran dan pengelolaan iklan berbayar (Meta Ads atau TikTok Ads).',
+        'Janji jumlah pengikut, tayangan viral, atau penjualan tertentu.',
+        'Pengambilan foto atau video langsung di lokasi usaha Anda.',
+      ],
+    },
+  ]}
+  faqs={[
+    {
+      q: 'Berapa banyak konten per bulan?',
+      a: 'Jumlah unggahan mengikuti paket yang dipilih dan disepakati sebelum pengerjaan dimulai.',
+    },
+    {
+      q: 'Apakah bisa dipakai ulang untuk website dan Google Maps?',
+      a: 'Bisa. Foto asli dan topik pertanyaan pelanggan sering juga berguna untuk Profil Bisnis Google dan artikel blog.',
+    },
+  ]}
+  relatedLinks={[
+    { label: 'Optimasi Google Maps', href: '/layanan/google-maps/' },
+    { label: 'Artikel SEO', href: '/layanan/artikel-seo/' },
+  ]}
+/>
