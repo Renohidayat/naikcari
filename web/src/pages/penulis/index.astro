@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Button from '../../components/Button.astro';
+import { breadcrumbJsonLd, profilePageJsonLd } from '../../lib/seo';
+
+const site = Astro.site ?? new URL('https://naikcari.id');
+const pageUrl = new URL('/penulis/', site).toString();
+const description =
+  'Kenali orang yang menulis dan memeriksa konten NaikCari, pengalaman mereka, dan cara mengoreksi kesalahan.';
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Beranda', url: new URL('/', site).toString() },
+    { name: 'Penulis & Editor', url: pageUrl },
+  ]),
+  profilePageJsonLd({
+    name: 'Penulis dan Editor NaikCari',
+    url: pageUrl,
+    description,
+  }),
+];
+
+const editorialRules = [
+  'AI boleh membantu menyusun kerangka dan draf awal, tetapi setiap artikel diperiksa dan disunting manusia sebelum diterbitkan.',
+  'Klaim angka, tanggal, dan kebijakan platform wajib berasal dari sumber resmi atau pengecekan langsung yang dijelaskan metodenya.',
+  'Tidak menerbitkan konten massal tanpa nilai tambah, testimoni rekayasa, atau janji peringkat palsu.',
+  'Simulasi atau contoh konsep selalu diberi label jelas "Contoh, bukan klien".',
+];
+---
+
+<BaseLayout title="Penulis dan Editor NaikCari" description={description} ogType="profile" jsonLd={jsonLd}>
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-16">
+      <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Penulis & Editor' }]} />
+      <h1 class="mt-4 max-w-[20ch] text-tinta">Penulis dan editor</h1>
+      <p class="mt-4 max-w-[65ch] text-lg text-redup">
+        Setiap tulisan dan panduan yang terbit di NaikCari memiliki orang yang bertanggung jawab atas isi dan pemeriksaannya.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+    <h2>Profil</h2>
+    <div class="mt-6 max-w-xl rounded-[16px] border border-garis bg-white p-6">
+      <h3>[ISI: nama penulis / editor]</h3>
+      <p class="mt-1 text-sm font-semibold text-redup">[ISI: peran]</p>
+      <p class="mt-3 text-redup">
+        [ISI: ringkasan pengalaman nyata dalam SEO, website, atau pendampingan UMKM]. Foto asli ditambahkan saat tersedia.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+      <h2>Kebijakan editorial</h2>
+      <ul class="mt-5 max-w-[65ch] list-disc space-y-2 pl-5 text-tinta">
+        {editorialRules.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+    <h2>Koreksi</h2>
+    <p class="mt-3 max-w-[65ch] text-redup">
+      Jika Anda menemukan kekeliruan fakta, tautan rusak, atau informasi yang sudah berubah, silakan laporkan lewat halaman kontak. Setiap perbaikan penting akan mencatat tanggal pembaruan.
+    </p>
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <Button href="/kontak/" variant="secondary">Laporkan Koreksi</Button>
+      <Button href="/tentang/" variant="text">Tentang NaikCari</Button>
+    </div>
+  </section>
+</BaseLayout>
