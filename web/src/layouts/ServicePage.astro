@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Button from '../components/Button.astro';
+import { breadcrumbJsonLd, serviceJsonLd } from '../lib/seo';
+
+export interface Section {
+  heading: string;
+  intro?: string;
+  items?: string[];
+  body?: string[];
+}
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  serviceName: string;
+  h1: string;
+  lead: string;
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  sections: Section[];
+  faqs: FaqItem[];
+  relatedLinks: { label: string; href: string }[];
+}
+
+const {
+  title,
+  description,
+  serviceName,
+  h1,
+  lead,
+  primaryCta = { label: 'Audit SEO Gratis', href: '/audit-seo-gratis/' },
+  secondaryCta = { label: 'Lihat Harga', href: '/harga/' },
+  sections,
+  faqs,
+  relatedLinks,
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://naikcari.id');
+const siteUrl = site.toString();
+const pageUrl = new URL(Astro.url.pathname, site).toString();
+
+const crumbs = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Layanan', href: '/layanan/' },
+  { label: serviceName },
+];
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Beranda', url: new URL('/', site).toString() },
+    { name: 'Layanan', url: new URL('/layanan/', site).toString() },
+    { name: serviceName, url: pageUrl },
+  ]),
+  serviceJsonLd({
+    name: serviceName,
+    description,
+    url: pageUrl,
+    siteUrl,
+  }),
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <section class="bg-kabut">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-16">
+      <Breadcrumb items={crumbs} />
+      <h1 class="mt-4 max-w-[22ch] text-tinta">{h1}</h1>
+      <p class="mt-4 max-w-[65ch] text-lg text-redup">{lead}</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <Button href={primaryCta.href} variant="primary">{primaryCta.label}</Button>
+        <Button href={secondaryCta.href} variant="secondary">{secondaryCta.label}</Button>
+      </div>
+    </div>
+  </section>
+
+  {sections.map((section, idx) => (
+    <section class={idx % 2 === 1 ? 'bg-kabut' : 'bg-white'}>
+      <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+        <h2 class="max-w-[28ch]">{section.heading}</h2>
+        {section.intro && <p class="mt-3 max-w-[65ch] text-redup">{section.intro}</p>}
+        {section.body?.map((p) => (
+          <p class="mt-3 max-w-[65ch] text-redup">{p}</p>
+        ))}
+        {section.items && (
+          <ul class="mt-5 max-w-[65ch] list-disc space-y-2 pl-5 text-tinta">
+            {section.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <section class={sections.length % 2 === 1 ? 'bg-kabut' : 'bg-white'}>
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+      <h2>Pertanyaan umum</h2>
+      <div class="mt-6 flex max-w-[70ch] flex-col gap-3">
+        {faqs.map((item) => (
+          <details class="rounded-[16px] border border-garis bg-white px-5 py-4">
+            <summary class="min-h-12 cursor-pointer content-center text-base font-bold text-tinta">
+              {item.q}
+            </summary>
+            <p class="mt-2 text-redup">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-biru text-white">
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-14">
+      <h2 class="max-w-[26ch] text-white">Siap merapikan kehadiran online usaha Anda?</h2>
+      <p class="mt-3 max-w-[60ch] text-slate-100">
+        Mulai dari pengecekan gratis atau lihat paket yang sesuai kebutuhan.
+      </p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <Button href={primaryCta.href} variant="primary">{primaryCta.label}</Button>
+        {relatedLinks.map((link) => (
+          <a
+            href={link.href}
+            class="inline-flex min-h-12 items-center rounded-[8px] px-3 text-base font-semibold text-white underline underline-offset-4 hover:text-kuning focus-visible:outline-kuning"
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
