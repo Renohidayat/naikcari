@@ -1,0 +1,56 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+---
+
+<ServicePage
+  title="Jasa Landing Page untuk Promosi | NaikCari"
+  description="Satu halaman untuk satu penawaran: cepat dibuka, pesan jelas, tombol WhatsApp, dan pengukuran klik. Cocok untuk promo."
+  serviceName="Landing Page"
+  h1="Jasa landing page untuk satu penawaran yang jelas"
+  lead="Landing page adalah halaman khusus yang fokus menjelaskan satu produk, jasa, atau promo agar pengunjung mudah memahami penawaran dan langsung menghubungi Anda."
+  primaryCta={{ label: 'Lihat Harga', href: '/harga/' }}
+  secondaryCta={{ label: 'Konsultasi via Kontak', href: '/kontak/' }}
+  sections={[
+    {
+      heading: 'Kapan cukup landing page',
+      items: [
+        'Saat Anda meluncurkan satu promo, paket musiman, atau jasa unggulan.',
+        'Saat tautan dari media sosial atau WhatsApp butuh halaman tujuan yang lebih rapi dan meyakinkan.',
+        'Saat belum membutuhkan website multi-halaman penuh.',
+      ],
+    },
+    {
+      heading: 'Susunan halaman',
+      items: [
+        'Pembuka dengan satu kalimat manfaat dan satu tombol aksi utama.',
+        'Masalah yang diselesaikan, rincian penawaran, dan batasannya.',
+        'Bukti asli bila tersedia dengan izin, atau keterangan jujur tanpa testimoni palsu.',
+        'Pertanyaan umum dan tombol WhatsApp yang nyaman ditekan di ponsel.',
+      ],
+    },
+    {
+      heading: 'Pengukuran hasil',
+      body: [
+        'Klik tombol WhatsApp atau pengiriman formulir dapat dicatat di analitik (tanpa mengirim data pribadi) agar Anda tahu seberapa sering penawaran tersebut menghasilkan pertanyaan.',
+      ],
+    },
+  ]}
+  faqs={[
+    {
+      q: 'Apa bedanya landing page dengan website lengkap?',
+      a: 'Website lengkap memuat banyak halaman (profil, layanan, blog, harga). Landing page cukup satu halaman yang fokus pada satu penawaran.',
+    },
+    {
+      q: 'Apakah termasuk jasa iklan berbayar?',
+      a: 'Tidak. NaikCari tidak menjalankan Google Ads atau Meta Ads.',
+    },
+    {
+      q: 'Bisa dipasang di subdomain atau halaman website yang sudah ada?',
+      a: 'Bisa, menyesuaikan hosting dan domain yang sudah Anda pakai.',
+    },
+  ]}
+  relatedLinks={[
+    { label: 'Pembuatan Website', href: '/layanan/pembuatan-website/' },
+    { label: 'Audit SEO Gratis', href: '/audit-seo-gratis/' },
+  ]}
+/>

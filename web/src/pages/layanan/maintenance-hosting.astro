@@ -1,0 +1,50 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+---
+
+<ServicePage
+  title="Jasa Maintenance Website & Hosting | NaikCari"
+  description="Pembaruan, pencadangan, pemantauan, dan perbaikan kecil agar website usaha Anda tetap aman dan bisa dibuka."
+  serviceName="Maintenance & Hosting"
+  h1="Jasa maintenance website dan hosting"
+  lead="Menjaga website usaha Anda tetap bisa diakses, diperbarui secara berkala, dan memiliki cadangan data agar tidak kerepotan saat terjadi kendala teknis."
+  primaryCta={{ label: 'Tanya lewat Kontak', href: '/kontak/' }}
+  secondaryCta={{ label: 'Pembuatan Website', href: '/layanan/pembuatan-website/' }}
+  sections={[
+    {
+      heading: 'Yang dipantau',
+      items: [
+        'Ketersediaan website dan masa berlaku sertifikat keamanan (HTTPS) serta domain.',
+        'Pembaruan sistem, dependensi, atau komponen keamanan secara berkala.',
+        'Perbaikan kecil pada teks, jam buka, atau tautan kontak sesuai batas kesepakatan.',
+      ],
+    },
+    {
+      heading: 'Waktu respons',
+      body: [
+        'Penanganan gangguan dikerjakan pada jam layanan yang disepakati bersama. Bila ada gangguan dari penyedia hosting atau domain pihak ketiga, kami bantu menelusuri dan melaporkannya kepada Anda.',
+      ],
+    },
+    {
+      heading: 'Pencadangan dan pemulihan',
+      items: [
+        'Cadangan (backup) rutin untuk file dan database website bila menggunakan penyimpanan dinamis.',
+        'Pemeriksaan berkala agar cadangan benar-benar bisa dipulihkan saat diperlukan.',
+      ],
+    },
+  ]}
+  faqs={[
+    {
+      q: 'Apakah bisa merawat website yang tidak dibuat oleh NaikCari?',
+      a: 'Bisa dipertimbangkan setelah pemeriksaan awal terhadap kode dan hosting yang dipakai.',
+    },
+    {
+      q: 'Apakah termasuk pembuatan fitur atau halaman baru besar?',
+      a: 'Tidak. Penambahan halaman atau fitur besar dihitung terpisah agar ruang lingkup tetap jelas.',
+    },
+  ]}
+  relatedLinks={[
+    { label: 'Pembuatan Website', href: '/layanan/pembuatan-website/' },
+    { label: 'Audit SEO Gratis', href: '/audit-seo-gratis/' },
+  ]}
+/>

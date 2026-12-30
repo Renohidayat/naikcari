@@ -1,0 +1,61 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+---
+
+<ServicePage
+  title="Jasa Chatbot WhatsApp AI untuk Usaha | NaikCari"
+  description="Chatbot untuk menjawab soal produk, pesanan, dan jadwal usaha Anda, lalu meneruskan ke admin saat diperlukan."
+  serviceName="Chatbot WhatsApp AI"
+  h1="Jasa chatbot WhatsApp untuk melayani pelanggan"
+  lead="Chatbot membantu menjawab pertanyaan berulang tentang produk, jam buka, dan alur pemesanan usaha Anda, lalu meneruskan percakapan ke admin saat butuh penanganan manusia."
+  primaryCta={{ label: 'Lihat Harga', href: '/harga/' }}
+  secondaryCta={{ label: 'Tanya lewat Kontak', href: '/kontak/' }}
+  sections={[
+    {
+      heading: 'Yang bisa dijawab chatbot',
+      items: [
+        'Pertanyaan umum seputar produk, daftar harga resmi yang Anda berikan, stok dasar, dan jam layanan.',
+        'Pengumpulan data awal untuk pemesanan atau penjadwalan.',
+        'Pengiriman tautan halaman informasi atau lokasi usaha Anda.',
+      ],
+    },
+    {
+      heading: 'Kapan diteruskan ke manusia',
+      items: [
+        'Saat pelanggan menyampaikan keluhan, negosiasi harga, atau kasus khusus di luar panduan.',
+        'Saat chatbot tidak yakin atas jawaban, agar tidak mengarang informasi yang merugikan usaha Anda.',
+      ],
+    },
+    {
+      heading: 'Aturan WhatsApp yang harus dipatuhi',
+      body: [
+        'Sejak 15 Januari 2026, WhatsApp melarang chatbot AI serbaguna di WhatsApp Business Platform. Chatbot yang kami bangun khusus melayani bisnis Anda (tanya produk, pemesanan, jadwal), bukan asisten AI umum.',
+        'Pesan promosi massal juga wajib mengikuti aturan persetujuan penerima dari WhatsApp.',
+      ],
+    },
+    {
+      heading: 'Biaya pihak ketiga',
+      body: [
+        'Biaya langganan platform WhatsApp Business API, percakapan, atau pemakaian penyedia AI dibayarkan terpisah sesuai tagihan resmi masing-masing penyedia.',
+      ],
+    },
+  ]}
+  faqs={[
+    {
+      q: 'Apakah chatbot bisa memakai data produk saya sendiri?',
+      a: 'Bisa. Jawaban dibatasi pada informasi resmi usaha Anda agar akurat dan konsisten.',
+    },
+    {
+      q: 'Apakah admin tetap bisa membalas manual?',
+      a: 'Ya. Percakapan selalu bisa diambil alih oleh admin kapan saja.',
+    },
+    {
+      q: 'Apakah cocok untuk WhatsApp pribadi biasa?',
+      a: 'Chatbot otomatis berbasis API ditujukan untuk akun WhatsApp Business yang memenuhi ketentuan platform.',
+    },
+  ]}
+  relatedLinks={[
+    { label: 'Hubungi NaikCari', href: '/kontak/' },
+    { label: 'Semua Layanan', href: '/layanan/' },
+  ]}
+/>
