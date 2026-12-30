@@ -1,0 +1,16 @@
+# NaikCari
+
+> Layanan SEO berbasis AI (diperiksa manusia) dan pembuatan website untuk UMKM Indonesia. Dikerjakan sepenuhnya secara online.
+
+NaikCari tidak menjanjikan peringkat tertentu. Yang dijanjikan adalah pekerjaan yang jelas dan laporan yang bisa diperiksa.
+
+## Halaman utama
+- Beranda: https://naikcari.id/
+- Layanan: https://naikcari.id/layanan/
+- Audit SEO Gratis: https://naikcari.id/audit-seo-gratis/
+- Cek Google Maps: https://naikcari.id/cek-google-maps/
+- Harga: https://naikcari.id/harga/
+- Blog: https://naikcari.id/blog/
+- Tentang: https://naikcari.id/tentang/
+- Penulis & Editor: https://naikcari.id/penulis/
+- Kontak: https://naikcari.id/kontak/

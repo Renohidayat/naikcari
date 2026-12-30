@@ -1,0 +1,46 @@
+---
+import type { JsonLd } from '../lib/seo';
+
+export interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  ogImage?: string;
+  noindex?: boolean;
+  jsonLd?: JsonLd | JsonLd[];
+}
+
+const {
+  title,
+  description = '',
+  canonical,
+  ogType = 'website',
+  ogImage,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://naikcari.id');
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site).toString();
+const ogImageUrl = ogImage ? new URL(ogImage, site).toString() : undefined;
+const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const safeJsonLd = (schema: JsonLd) => JSON.stringify(schema).replace(/</g, '\\u003c');
+---
+
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
+<link rel="canonical" href={canonicalUrl} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<meta property="og:title" content={title} />
+{description && <meta property="og:description" content={description} />}
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:type" content={ogType} />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:site_name" content="NaikCari" />
+{ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+
+{schemas.map((schema) => (
+  <script type="application/ld+json" set:html={safeJsonLd(schema)} />
+))}

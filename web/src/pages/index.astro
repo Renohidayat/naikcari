@@ -1,9 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
+import { organizationJsonLd, websiteJsonLd } from '../lib/seo';
+
+const siteUrl = (Astro.site ?? new URL('https://naikcari.id')).toString();
 ---
 
-<BaseLayout title="NaikCari — Komponen Dasar">
+<BaseLayout
+  title="Jasa SEO UMKM & Pembuatan Website | NaikCari"
+  description="Bantu usaha Anda ditemukan di Google dan Maps. Jasa SEO UMKM, website, dan audit gratis dengan laporan yang mudah dipahami."
+  jsonLd={[organizationJsonLd(siteUrl), websiteJsonLd(siteUrl)]}
+>
   <section class="bg-kabut">
     <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-20">
       <h1 class="max-w-[18ch] text-tinta">Biar usaha Anda ketemu.</h1>
