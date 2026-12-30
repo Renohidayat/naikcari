@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Props extends HTMLAttributes<'a'> {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'text' | 'whatsapp';
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+}
+
+const {
+  href,
+  variant = 'primary',
+  type = 'button',
+  class: className = '',
+  disabled,
+  ...rest
+} = Astro.props;
+
+const base =
+  'inline-flex min-h-12 items-center justify-center gap-2 rounded-[8px] px-5 py-3 text-base font-semibold transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-biru';
+
+const variants: Record<NonNullable<Props['variant']>, string> = {
+  primary: 'bg-jingga text-white hover:opacity-90',
+  secondary: 'border-2 border-biru bg-white text-biru hover:bg-kabut',
+  text: 'px-2 text-biru underline-offset-4 hover:underline',
+  whatsapp: 'bg-wa text-tinta hover:opacity-90',
+};
+
+const classes = [base, variants[variant], className].filter(Boolean).join(' ');
+---
+
+{href ? (
+  <a href={href} class={classes} {...rest}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class={classes} disabled={disabled} {...(rest as HTMLAttributes<'button'>)}>
+    <slot />
+  </button>
+)}
