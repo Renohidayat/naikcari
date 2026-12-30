@@ -1,0 +1,106 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Button from '../../components/Button.astro';
+import { blogPostingJsonLd, breadcrumbJsonLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+export interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const site = Astro.site ?? new URL('https://naikcari.id');
+const pageUrl = new URL(`/blog/${post.id}/`, site).toString();
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Beranda', url: new URL('/', site).toString() },
+    { name: 'Blog', url: new URL('/blog/', site).toString() },
+    { name: post.data.title, url: pageUrl },
+  ]),
+  blogPostingJsonLd({
+    headline: post.data.title,
+    description: post.data.description,
+    url: pageUrl,
+    datePublished: post.data.publishedAt,
+    dateModified: post.data.updatedAt ?? post.data.publishedAt,
+    authorName: post.data.author,
+    authorUrl: new URL('/penulis/', site).toString(),
+  }),
+];
+---
+
+<BaseLayout
+  title={`${post.data.title} | NaikCari`}
+  description={post.data.description}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="bg-kabut">
+      <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+        <Breadcrumb
+          items={[
+            { label: 'Beranda', href: '/' },
+            { label: 'Blog', href: '/blog/' },
+            { label: post.data.title },
+          ]}
+        />
+        <p class="mt-4 text-sm font-semibold text-biru">{post.data.category}</p>
+        <h1 class="mt-2 max-w-[24ch] text-tinta">{post.data.title}</h1>
+        <p class="mt-3 text-sm text-redup">
+          Penulis: {post.data.author} · Tanggal: {post.data.publishedAt}
+        </p>
+        {!post.data.reviewed && (
+          <p class="mt-4 max-w-[65ch] rounded-[8px] border border-kuning bg-white px-4 py-2 text-sm font-semibold text-tinta">
+            Draf awal — tambahkan tangkapan layar asli dan tinjau fakta sebelum rilis produksi.
+          </p>
+        )}
+      </div>
+    </header>
+
+    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+      <div class="max-w-[70ch] space-y-8">
+        <p class="rounded-[16px] border border-garis bg-kabut p-5 text-base font-medium text-tinta">
+          {post.data.summary}
+        </p>
+
+        {post.data.sections.map((section) => (
+          <section class="space-y-3">
+            <h2>{section.heading}</h2>
+            {section.paragraphs.map((p) => (
+              <p class="text-redup">{p}</p>
+            ))}
+            {section.items.length > 0 && (
+              <ul class="list-disc space-y-2 pl-5 text-tinta">
+                {section.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+
+        <div class="rounded-[16px] border border-garis bg-kabut p-6">
+          <h2 class="text-xl font-bold">Langkah berikutnya</h2>
+          <p class="mt-2 text-redup">
+            Periksa kesiapan usaha Anda secara mandiri atau minta pengecekan website gratis.
+          </p>
+          <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Button href={post.data.ctaHref} variant="primary">{post.data.ctaLabel}</Button>
+            <Button href="/audit-seo-gratis/" variant="secondary">Audit SEO Gratis</Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

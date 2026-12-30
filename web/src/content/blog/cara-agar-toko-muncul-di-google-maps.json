@@ -1,0 +1,52 @@
+{
+  "title": "Cara Agar Toko Muncul di Google Maps",
+  "description": "Langkah dasar menyiapkan Profil Bisnis Google agar toko atau usaha lokal Anda bisa ditemukan lewat Google Maps.",
+  "category": "Google Maps",
+  "publishedAt": "2026-12-30",
+  "author": "[ISI: nama penulis]",
+  "reviewed": false,
+  "summary": "Agar toko muncul di Google Maps, Anda perlu mendaftarkan dan memverifikasi Profil Bisnis Google atas akun sendiri, memilih kategori utama yang tepat, mengisi jam buka serta foto asli, dan memastikan usaha memenuhi syarat lokasi atau area layanan Google.",
+  "sections": [
+    {
+      "heading": "1. Pastikan usaha Anda memenuhi syarat Google",
+      "paragraphs": [
+        "Google hanya menampilkan usaha yang punya lokasi fisik yang bisa dikunjungi pelanggan, atau usaha jasa yang mendatangi lokasi pelanggan. Alamat virtual sewaan tidak memenuhi syarat."
+      ],
+      "items": []
+    },
+    {
+      "heading": "2. Daftarkan dan verifikasi profil atas akun milik sendiri",
+      "paragraphs": [
+        "Gunakan akun Google utama usaha Anda agar kepemilikan profil tetap aman. Ikuti metode verifikasi yang diminta Google dan hindari membuat dua profil untuk satu lokasi yang sama."
+      ],
+      "items": [
+        "Gunakan nama usaha sesuai papan nama asli tanpa tambahan kata kunci promosi.",
+        "Pastikan titik pin peta tepat di depan lokasi toko.",
+        "Cantumkan nomor telepon atau WhatsApp aktif yang konsisten dengan media sosial atau website."
+      ]
+    },
+    {
+      "heading": "3. Lengkapi informasi yang paling sering dicari pembeli",
+      "paragraphs": [
+        "Calon pembeli biasanya ingin segera tahu apa yang dijual, kapan buka, dan bagaimana cara datang."
+      ],
+      "items": [
+        "Pilih kategori utama yang paling menggambarkan produk atau jasa inti Anda.",
+        "Isi jam buka reguler dan perbarui jam khusus saat hari libur.",
+        "Unggah foto asli bagian depan toko, produk, atau proses kerja dengan pencahayaan yang jelas."
+      ]
+    },
+    {
+      "heading": "4. Minta ulasan dengan cara yang sesuai aturan",
+      "paragraphs": [
+        "Ajak pelanggan asli berbagi pengalaman secara sukarela dan balas setiap ulasan dengan sopan."
+      ],
+      "items": [
+        "Jangan memberi hadiah, diskon, atau imbalan dengan syarat ulasan.",
+        "Jangan menyaring hanya pelanggan yang puas atau membuat ulasan palsu."
+      ]
+    }
+  ],
+  "ctaLabel": "Cek Google Maps Mandiri",
+  "ctaHref": "/cek-google-maps/"
+}
