@@ -2,65 +2,74 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
-import WaveDivider from '../components/WaveDivider.astro';
+import ConceptCard from '../components/ConceptCard.astro';
+import CtaPanel from '../components/CtaPanel.astro';
 import { organizationJsonLd, websiteJsonLd } from '../lib/seo';
+import { showcaseConcepts } from '../lib/showcase';
 
 const siteUrl = (Astro.site ?? new URL('https://naikcari.id')).toString();
 
 const trustPoints = ['Tanpa daftar akun', 'Tanpa janji peringkat 1', 'Laporan bahasa sederhana'];
 
-const problems = [
+const stats = [
   {
-    num: '01',
-    icon: 'search' as const,
-    title: 'Sulit ditemukan saat dicari',
-    body: 'Calon pembeli mengetik nama produk atau jasa Anda di Google dan Maps, tetapi usaha Anda belum muncul.',
+    value: '4',
+    label: 'Layanan inti',
+    note: 'SEO, website, aplikasi, dan Google Maps.',
+    tone: 'ink',
   },
   {
-    num: '02',
-    icon: 'target' as const,
-    title: 'Bingung apa yang perlu dibenahi',
-    body: 'Tidak tahu apa yang salah pada website atau profil bisnis Anda, dan istilah SEO terasa terlalu rumit.',
+    value: '[ISI]',
+    label: 'Klien terbantu',
+    note: 'Angka final menunggu data resmi.',
+    tone: 'sage',
   },
   {
-    num: '03',
-    icon: 'clock' as const,
-    title: 'Tidak punya waktu merawat',
-    body: 'Membuat website dan mengisi konten secara rutin butuh waktu serta tenaga yang sedang dipakai mengurus usaha.',
+    value: '12',
+    label: 'Poin cek Google Maps',
+    note: 'Bisa diisi sendiri tanpa mengirim data.',
+    tone: 'cream',
+  },
+  {
+    value: '4',
+    label: 'Langkah kerja',
+    note: 'Dari pengecekan sampai laporan.',
+    tone: 'sand',
   },
 ];
 
-const services = [
+const mainServices = [
   {
     num: '01',
-    title: 'SEO AI',
+    title: 'SEO',
     href: '/layanan/seo-ai/',
-    icon: 'scan-search' as const,
-    body: 'Riset kata kunci, perbaikan halaman, dan rencana konten. AI membantu mempercepat draf awal, manusia memeriksa sebelum terbit.',
-    points: [
-      'Riset kata kunci yang dekat dengan pembeli',
-      'Perbaikan halaman yang dampaknya jelas',
-      'Draf dibantu AI, tetap disunting manusia',
-    ],
+    desc: 'Riset kata kunci, perbaikan halaman, dan rencana konten. AI membantu mempercepat draf awal, manusia memeriksa sebelum terbit.',
+    tags: ['SEO AI', 'Google Search', 'Laporan bulanan'],
   },
   {
     num: '02',
     title: 'Pembuatan Website',
     href: '/layanan/pembuatan-website/',
-    icon: 'panels-top-left' as const,
-    body: 'Website cepat, nyaman dibuka lewat ponsel, dasar SEO terpasang, dan tombol WhatsApp agar calon pembeli mudah menghubungi Anda.',
+    desc: 'Website cepat, nyaman dibuka di ponsel, dasar SEO terpasang, dan tombol WhatsApp agar calon pembeli mudah menghubungi Anda.',
+    tags: ['Company profile', 'Toko online', 'Landing page'],
   },
   {
     num: '03',
     title: 'Pembuatan Aplikasi',
     href: '/layanan/pembuatan-aplikasi/',
-    icon: 'smartphone' as const,
-    body: 'Aplikasi web (kasir, pesanan, booking, dashboard internal) dan mobile (Android/iOS) yang mengikuti alur kerja usaha Anda.',
+    desc: 'Aplikasi web (kasir, pesanan, booking, dashboard internal) dan mobile yang mengikuti alur kerja usaha Anda.',
+    tags: ['Web app', 'Android & iOS', 'Custom'],
+  },
+  {
+    num: '04',
+    title: 'Google Maps',
+    href: '/layanan/google-maps/',
+    desc: 'Rapikan Profil Bisnis Google: kategori, jam buka, foto asli, dan aturan ulasan agar usaha mudah ditemukan saat orang mencari di sekitar.',
+    tags: ['Profil Bisnis', 'Lokal', 'Ulasan'],
   },
 ];
 
 const otherServices = [
-  { label: 'Optimasi Google Maps', href: '/layanan/google-maps/' },
   { label: 'Landing Page', href: '/layanan/landing-page/' },
   { label: 'Artikel SEO', href: '/layanan/artikel-seo/' },
   { label: 'Maintenance & Hosting', href: '/layanan/maintenance-hosting/' },
@@ -71,26 +80,28 @@ const otherServices = [
 
 const steps = [
   {
-    num: '01',
+    num: '1',
     title: 'Cek kondisi awal',
     body: 'Mulai dari Audit SEO Gratis jika sudah punya website, atau kuesioner Cek Google Maps jika belum.',
   },
   {
-    num: '02',
+    num: '2',
     title: 'Pilih prioritas',
     body: 'Kita bahas masalah paling berdampak dan menentukan layanan atau paket yang sesuai kebutuhan usaha Anda.',
   },
   {
-    num: '03',
+    num: '3',
     title: 'Dikerjakan dan diperiksa',
     body: 'Perbaikan website, profil Maps, atau konten dikerjakan bertahap dan ditinjau manusia sebelum tayang.',
   },
   {
-    num: '04',
+    num: '4',
     title: 'Laporan yang bisa dicek',
     body: 'Anda menerima laporan berkala berisi pekerjaan yang sudah selesai, tanpa janji peringkat yang tidak bisa dijamin.',
   },
 ];
+
+const audiences = ['Warung', 'Klinik', 'Bengkel', 'Salon', 'Toko online', 'Dan sejenisnya'];
 
 const plans = [
   {
@@ -132,7 +143,19 @@ const faqs = [
   },
 ];
 
-const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo klien 3]', '[ISI: logo klien 4]'];
+const clientLogos = [
+  '[ISI: logo klien 1]',
+  '[ISI: logo klien 2]',
+  '[ISI: logo klien 3]',
+  '[ISI: logo klien 4]',
+];
+
+const statTone: Record<string, string> = {
+  ink: 'bg-brand-ink text-brand-cream',
+  sage: 'bg-brand-sage text-brand-ink',
+  cream: 'bg-brand-cream text-brand-ink',
+  sand: 'bg-brand-sand text-brand-ink',
+};
 ---
 
 <BaseLayout
@@ -142,515 +165,416 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
 >
   <div data-motion="home">
     <!-- ============ HERO ============ -->
-    <section data-hero class="on-dark relative isolate bg-hero-beam text-white">
-      <div class="relative mx-auto max-w-[1180px] px-4 pt-14 pb-[215px] sm:px-6 sm:pb-[235px] md:pt-20 lg:pb-[256px]">
-        <div class="mx-auto flex max-w-[860px] flex-col items-center text-center">
-          <!-- Copy -->
-          <div class="flex flex-col items-center">
+    <section data-hero class="relative overflow-hidden bg-brand-cream text-brand-ink">
+      <div class="relative mx-auto max-w-[1180px] px-4 pt-10 pb-10 sm:px-6 sm:pt-14 lg:pt-16 lg:pb-14">
+        <div class="grid items-center gap-12 lg:grid-cols-[1.04fr_0.96fr] lg:gap-8">
+          <div class="max-w-[620px]">
             <p
-              data-hero-eyebrow
-              class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white/80 sm:text-sm"
+              data-hero-badge
+              class="inline-flex items-center gap-2 rounded-full border border-brand-line bg-white px-3.5 py-1.5 text-xs font-extrabold tracking-wide text-brand-forest sm:text-sm"
             >
               <span class="h-1.5 w-1.5 rounded-full bg-brand-green" aria-hidden="true"></span>
               Jasa SEO &amp; Website untuk UMKM Indonesia
             </p>
 
-            <h1 class="mt-6 max-w-[17ch] text-[clamp(2.15rem,4.2vw+0.8rem,4rem)] leading-[1.06] font-extrabold tracking-[-0.025em] text-white">
-              <span class="block overflow-hidden pb-[0.08em]">
-                <span data-hero-word class="inline-block">Naik</span>{' '}
-                <span data-hero-word class="inline-block">di</span>{' '}
-                <span data-hero-word class="inline-block">pencarian,</span>
+            <h1 class="home-title mt-6 text-brand-ink">
+              <span class="block" data-hero-line>Usaha</span>
+              <span class="block text-brand-green" data-hero-line>
+                <span data-rotate-word class="inline-block">warung</span>
               </span>
-              <span class="block overflow-hidden pb-[0.08em]">
-                <span data-hero-word class="inline-block text-brand-green">ditemukan</span>{' '}
-                <span data-hero-word class="inline-block text-brand-green">pembeli.</span>
-              </span>
+              <span class="block" data-hero-line>Anda, mudah</span>
+              <span class="block" data-hero-line>ditemukan.</span>
             </h1>
 
-            <p data-hero-lead class="mx-auto mt-6 max-w-[54ch] text-base leading-relaxed text-white/70 sm:text-lg">
-              NaikCari membantu usaha kecil merapikan website, Google Maps, dan konten agar lebih mudah
-              ditemukan calon pembeli. Dikerjakan bertahap, dengan bahasa sederhana dan laporan yang jelas.
+            <p data-hero-lead class="mt-6 max-w-[48ch] text-base leading-relaxed text-redup sm:text-lg">
+              NaikCari merapikan website, Google Maps, dan konten agar usaha kecil lebih mudah
+              ditemukan calon pembeli—dengan bahasa sederhana dan laporan yang bisa diperiksa.
             </p>
 
-            <div data-hero-actions class="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+            <div
+              data-hero-actions
+              class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+            >
               <Button href="/audit-seo-gratis/" variant="primary" class="w-full sm:w-auto">
                 Audit SEO Gratis
                 <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
               </Button>
-              <Button href="/harga/" variant="outline-light" class="w-full sm:w-auto">Lihat Harga</Button>
+              <Button href="/kontak/" variant="secondary" class="w-full sm:w-auto">
+                <Icon name="message-circle" class="h-5 w-5" strokeWidth={2.1} />
+                Chat WhatsApp
+              </Button>
             </div>
 
-            <ul data-hero-trust class="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-white/65">
+            <ul data-hero-chips class="mt-7 flex flex-wrap gap-2.5 text-sm">
               {trustPoints.map((point) => (
-                <li class="inline-flex items-center gap-1.5">
+                <li class="chip border border-brand-line bg-white/70 text-brand-forest">
                   <Icon name="circle-check" class="h-4 w-4 text-brand-green" />
                   {point}
                 </li>
               ))}
             </ul>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ============ MASALAH ============ -->
-    <section class="relative flow-root bg-brand-cream pb-16 md:pb-24">
-      <!-- Dashboard mockup (HTML/CSS buatan sendiri, angka contoh) -->
-      <div class="relative z-20 mx-auto -mt-[165px] w-full max-w-[1180px] px-4 sm:-mt-[185px] sm:px-6 lg:-mt-[200px]">
-        <div class="relative mx-auto w-full max-w-[960px]">
-          <div
-            aria-hidden="true"
-            class="pointer-events-none absolute inset-x-8 top-10 bottom-20 rounded-[48px] bg-brand-green/20 blur-3xl"
-          >
-          </div>
-
-          <div
-            data-dashboard
-            class="relative rounded-[20px] border border-white/60 bg-white p-3 text-brand-ink shadow-[0_40px_90px_-30px_rgba(0,0,0,0.65)] sm:p-4"
-          >
-              <div class="flex items-center gap-2 border-b border-[#e8ece6] px-1 pb-3">
-                <div class="flex min-w-0 items-center gap-1.5 sm:gap-2">
-                  <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#ff6b5e]" aria-hidden="true"></span>
-                  <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#f5c14e]" aria-hidden="true"></span>
-                  <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-brand-green" aria-hidden="true"></span>
-                  <span class="ml-1.5 truncate text-xs font-extrabold text-brand-ink sm:ml-2 sm:text-sm">
-                    Dasbor Pertumbuhan
-                  </span>
-                </div>
-                <span class="ml-1 hidden shrink-0 rounded-full bg-brand-leaf px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-brand-forest uppercase sm:inline-flex sm:text-[11px]">
-                  Angka contoh
-                </span>
-              </div>
-
-              <div class="mt-3 grid gap-2.5 sm:grid-cols-[minmax(0,220px)_minmax(0,1fr)] sm:gap-3 lg:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
-                <div class="grid grid-cols-3 gap-2 sm:grid-cols-1">
-                <div class="rounded-[12px] bg-brand-cream p-2.5 sm:p-3">
-                  <p class="text-[10px] leading-tight font-semibold text-redup sm:text-[11px]">
-                    Ditemukan di Google
-                  </p>
-                  <p class="mt-1.5 flex items-baseline gap-1">
-                    <span class="text-lg leading-none font-extrabold tracking-tight text-brand-ink sm:text-2xl">
-                      1.284
-                    </span>
-                    <span class="text-[9px] font-bold text-brand-forest/70 uppercase sm:text-[10px]">contoh</span>
-                  </p>
-                  <p class="mt-1.5 inline-flex items-center gap-1 text-[10px] font-bold text-brand-forest sm:text-[11px]">
-                    <Icon name="trending-up" class="h-3 w-3" strokeWidth={2.25} />
-                    Naik 24% (contoh)
-                  </p>
-                </div>
-                <div class="rounded-[12px] bg-brand-cream p-2.5 sm:p-3">
-                  <p class="text-[10px] leading-tight font-semibold text-redup sm:text-[11px]">
-                    Peringkat kata kunci
-                  </p>
-                  <p class="mt-1.5 flex items-baseline gap-1">
-                    <span class="text-lg leading-none font-extrabold tracking-tight text-brand-ink sm:text-2xl">
-                      4,2
-                    </span>
-                    <span class="text-[9px] font-bold text-brand-forest/70 uppercase sm:text-[10px]">contoh</span>
-                  </p>
-                  <p class="mt-1.5 text-[10px] font-semibold text-redup sm:text-[11px]">rata-rata (contoh)</p>
-                </div>
-                <div class="rounded-[12px] bg-brand-cream p-2.5 sm:p-3">
-                  <p class="text-[10px] leading-tight font-semibold text-redup sm:text-[11px]">
-                    Chat masuk
-                  </p>
-                  <p class="mt-1.5 flex items-baseline gap-1">
-                    <span class="text-lg leading-none font-extrabold tracking-tight text-brand-ink sm:text-2xl">
-                      38
-                    </span>
-                    <span class="text-[9px] font-bold text-brand-forest/70 uppercase sm:text-[10px]">contoh</span>
-                  </p>
-                  <p class="mt-1.5 text-[10px] font-semibold text-redup sm:text-[11px]">bulan ini (contoh)</p>
-                </div>
-                </div>
-
-                <div class="rounded-[12px] border border-[#e8ece6] bg-white p-3 sm:p-4">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <p class="text-xs font-extrabold text-brand-ink sm:text-sm">Kunjungan dari pencarian</p>
-                    <p class="text-[10px] text-redup sm:text-[11px]">Gambaran 6 bulan · data contoh</p>
-                  </div>
-                  <span class="inline-flex items-center gap-1 rounded-full bg-brand-forest/10 px-2.5 py-1 text-[10px] font-bold text-brand-forest sm:text-xs">
-                    <Icon name="trending-up" class="h-3.5 w-3.5" strokeWidth={2.25} />
-                    Tren naik
-                  </span>
-                </div>
-
-                <div class="mt-3">
-                  <svg
-                    viewBox="0 0 560 214"
-                    class="h-auto w-full"
-                    role="img"
-                    aria-label="Contoh grafik garis kunjungan dari pencarian yang naik dari bulan ke bulan. Semua angka adalah contoh."
-                  >
-                    <defs>
-                      <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#43B551" stop-opacity="0.34"></stop>
-                        <stop offset="100%" stop-color="#43B551" stop-opacity="0"></stop>
-                      </linearGradient>
-                    </defs>
-
-                    {[26, 76, 126, 176].map((y) => (
-                      <line x1="10" x2="550" y1={y} y2={y} stroke="#E8EDE6" stroke-width="1"></line>
-                    ))}
-
-                    <path
-                      data-chart-area
-                      d="M 8 170 C 56 166 78 154 108 156 C 148 158 168 128 208 132 C 248 136 268 104 308 100 C 348 96 368 72 408 76 C 448 80 478 46 552 30 L 552 176 L 8 176 Z"
-                      fill="url(#chartFill)"></path>
-                    <path
-                      data-chart-line
-                      d="M 8 170 C 56 166 78 154 108 156 C 148 158 168 128 208 132 C 248 136 268 104 308 100 C 348 96 368 72 408 76 C 448 80 478 46 552 30"
-                      fill="none"
-                      stroke="#43B551"
-                      stroke-width="4"
-                      stroke-linecap="round"></path>
-
-                    {[
-                      [108, 156],
-                      [208, 132],
-                      [308, 100],
-                      [408, 76],
-                      [552, 30],
-                    ].map(([cx, cy]) => (
-                      <circle
-                        data-chart-dot
-                        cx={cx}
-                        cy={cy}
-                        r="5"
-                        fill="#ffffff"
-                        stroke="#43B551"
-                        stroke-width="3"
-                      ></circle>
-                    ))}
-
-                    <g fill="#6C7A6E" font-size="11" font-weight="600" text-anchor="middle">
-                      <text x="48" y="204">Jan</text>
-                      <text x="144" y="204">Feb</text>
-                      <text x="240" y="204">Mar</text>
-                      <text x="336" y="204">Apr</text>
-                      <text x="432" y="204">Mei</text>
-                      <text x="524" y="204">Jun</text>
-                    </g>
-                  </svg>
-                </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Kartu kecil melayang -->
-            <div
-              data-float-card
-              class="absolute -top-4 right-1 z-10 flex items-center gap-2.5 rounded-[14px] border border-white/60 bg-white px-3 py-2 text-brand-ink shadow-float sm:-top-7 sm:-right-5 sm:gap-3 sm:px-4 sm:py-3"
-            >
-              <span class="flex h-8 w-8 items-center justify-center rounded-[10px] bg-brand-green text-brand-ink sm:h-9 sm:w-9">
-                <Icon name="trending-up" class="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={2.25} />
-              </span>
-              <span>
-                <span class="block text-xs leading-tight font-extrabold sm:text-sm">Peringkat naik</span>
-                <span class="mt-0.5 block text-[10px] leading-tight font-semibold text-redup sm:text-xs">
-                  +6 posisi · contoh
-                </span>
-              </span>
-            </div>
-
-            <div
-              data-float-card
-              class="absolute -bottom-9 left-1 z-10 flex items-center gap-2.5 rounded-[14px] border border-white/60 bg-white px-3 py-2 text-brand-ink shadow-float sm:-bottom-7 sm:-left-5 sm:gap-3 sm:px-4 sm:py-3"
-            >
-              <span class="flex h-8 w-8 items-center justify-center rounded-[10px] bg-brand-forest text-brand-green sm:h-9 sm:w-9">
-                <Icon name="file-check" class="h-4.5 w-4.5 sm:h-5 sm:w-5" />
-              </span>
-              <span>
-                <span class="block text-xs leading-tight font-extrabold sm:text-sm">Laporan mingguan siap</span>
-                <span class="mt-0.5 block text-[10px] leading-tight font-semibold text-redup sm:text-xs">
-                  Bahasa sederhana
-                </span>
-              </span>
-            </div>
-        </div>
-      </div>
-
-      <!-- MASALAH -->
-      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div class="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-brand-green/10 blur-3xl"></div>
-      </div>
-      <div class="relative mx-auto max-w-[1180px] px-4 pt-16 sm:px-6 md:pt-24">
-        <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
-          <div data-reveal class="lg:sticky lg:top-28 lg:self-start">
-            <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">
-              Masalah yang sering dialami
-            </p>
-            <h2 class="mt-3 max-w-[16ch] text-brand-ink">
-              Kenapa calon pembeli tidak menemukan Anda?
-            </h2>
-            <p class="mt-4 max-w-[42ch] text-base leading-relaxed text-redup sm:text-lg">
-              Bukan karena usaha Anda kurang bagus. Sering kali hanya karena informasi di internet belum
-              rapi dan sulit dibaca calon pembeli.
-            </p>
-            <div class="mt-7">
-              <Button href="/cek-google-maps/" variant="secondary">
-                Cek Google Maps Mandiri
-                <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
-              </Button>
-            </div>
-          </div>
-
-          <div data-problems class="flex flex-col gap-4">
-            {problems.map((item, i) => (
-              <article
-                data-problem
-                class:list={[
-                  'flex gap-4 rounded-[16px] border border-brand-line/70 bg-white p-6 shadow-card transition-shadow duration-300 hover:shadow-lift sm:gap-5 sm:p-7',
-                  i === 1 && 'lg:ml-8',
-                ]}
+          <!-- Satu objek visual: lingkaran hijau lembut + mockup hasil pencarian -->
+          <div data-hero-visual class="relative mx-auto w-full max-w-[520px]">
+            <div class="relative mx-auto aspect-square w-full max-w-[360px] sm:max-w-[440px] lg:max-w-[500px]">
+              <div aria-hidden="true" class="absolute inset-[4%] rounded-full bg-hero-orb"></div>
+              <div
+                aria-hidden="true"
+                class="absolute inset-[12%] rounded-full border border-white/50"
               >
-                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-brand-leaf text-brand-forest">
-                  <Icon name={item.icon} class="h-6 w-6" />
-                </span>
-                <div>
-                  <div class="flex items-center gap-3">
-                    <span class="text-xs font-extrabold tracking-[0.18em] text-brand-forest/55">{item.num}</span>
-                    <h3 class="text-xl font-extrabold text-brand-ink sm:text-[1.35rem]">{item.title}</h3>
+              </div>
+              <div
+                aria-hidden="true"
+                class="absolute inset-[22%] rounded-full border border-brand-forest/10"
+              >
+              </div>
+
+              <div
+                data-visual-card
+                aria-hidden="true"
+                class="absolute top-1/2 left-1/2 w-[94%] max-w-[430px] -translate-x-1/2 -translate-y-1/2 sm:w-[88%]"
+              >
+                <div
+                  class="rotate-[-2deg] rounded-[26px] border border-white/70 bg-white p-3.5 shadow-[0_35px_70px_-30px_rgba(7,19,11,0.55)] sm:p-4"
+                >
+                  <div
+                    class="flex items-center gap-2.5 rounded-full border border-brand-line bg-brand-cream/70 px-4 py-2.5"
+                  >
+                    <Icon name="search" class="h-4 w-4 text-brand-forest" />
+                    <span class="truncate text-xs font-semibold text-brand-ink sm:text-sm">
+                      jasa servis ac panggilan
+                    </span>
+                    <span
+                      class="ml-auto hidden rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-redup sm:inline"
+                    >
+                      contoh
+                    </span>
                   </div>
-                  <p class="mt-2 text-[0.98rem] leading-relaxed text-redup">{item.body}</p>
+
+                  <div class="mt-3 flex items-center justify-between gap-2 px-1">
+                    <span class="text-[10px] font-extrabold tracking-[0.16em] text-brand-forest uppercase">
+                      Contoh hasil pencarian
+                    </span>
+                    <span class="text-[10px] font-semibold text-redup">bukan data nyata</span>
+                  </div>
+
+                  <div class="mt-2 space-y-2">
+                    <div class="rounded-[16px] border-2 border-brand-green/50 bg-brand-leaf/60 p-3">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <p class="text-sm font-extrabold text-brand-ink">Usaha Anda</p>
+                          <p
+                            class="mt-1 flex items-center gap-1.5 text-[11px] font-semibold text-brand-forest"
+                          >
+                            <Icon name="map-pin" class="h-3.5 w-3.5" />
+                            Buka sekarang · area layanan sekitar
+                          </p>
+                        </div>
+                        <span
+                          class="shrink-0 rounded-full bg-brand-green px-2.5 py-1 text-[10px] font-extrabold text-brand-ink"
+                        >
+                          Muncul (contoh)
+                        </span>
+                      </div>
+                      <div class="mt-2 flex items-center gap-1">
+                        {[0, 1, 2, 3, 4].map(() => (
+                          <span class="h-1.5 w-1.5 rounded-full bg-brand-green/70"></span>
+                        ))}
+                        <span class="ml-1 text-[10px] font-semibold text-redup">
+                          Ulasan asli pelanggan
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="rounded-[16px] border border-brand-line/70 bg-white p-3">
+                      <p class="text-xs font-bold text-brand-ink/70">Daftar usaha sejenis</p>
+                      <div class="mt-2 space-y-1.5">
+                        <span class="block h-2 w-3/4 rounded-full bg-brand-line"></span>
+                        <span class="block h-2 w-1/2 rounded-full bg-brand-line"></span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 rounded-[16px] bg-brand-cream p-3">
+                      <span
+                        class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-forest text-brand-green"
+                      >
+                        <Icon name="map-pin" class="h-4 w-4" />
+                      </span>
+                      <div class="min-w-0 flex-1">
+                        <span class="block h-2 w-2/3 rounded-full bg-brand-forest/40"></span>
+                        <span class="mt-1.5 block h-2 w-1/2 rounded-full bg-brand-line"></span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </article>
-            ))}
+              </div>
+
+              <div
+                data-float-card
+                class="absolute right-0 bottom-0 z-10 flex items-center gap-2.5 rounded-[20px] border border-white/70 bg-white px-3.5 py-2.5 shadow-float sm:-right-2 sm:bottom-4 sm:px-4 sm:py-3"
+              >
+                <span
+                  class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-green text-brand-ink"
+                >
+                  <Icon name="trending-up" class="h-4.5 w-4.5" strokeWidth={2.25} />
+                </span>
+                <span>
+                  <span class="block text-xs font-extrabold text-brand-ink sm:text-sm">
+                    Ditemukan di Google &amp; Maps
+                  </span>
+                  <span class="block text-[10px] font-semibold text-redup sm:text-[11px]">
+                    contoh tampilan
+                  </span>
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ LAYANAN ============ -->
-    <section id="layanan" class="on-dark relative overflow-hidden bg-deep py-16 text-white md:py-24">
-      <div class="relative mx-auto max-w-[1180px] px-4 sm:px-6">
-        <div data-reveal class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+    <!-- ============ STATISTIK ============ -->
+    <section class="relative bg-brand-cream pb-16 md:pb-24">
+      <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
+        <div data-reveal class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <p class="eyebrow text-brand-forest">NaikCari dalam angka</p>
+          <p class="text-sm text-redup">Angka bertanda [ISI] menunggu data resmi.</p>
+        </div>
+        <div data-stats class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {stats.map((stat) => (
+            <div
+              data-stat-card
+              class:list={[
+                'flex min-h-[196px] flex-col justify-between rounded-[32px] p-6 shadow-[0_24px_50px_-34px_rgba(7,19,11,0.45)] sm:p-7',
+                statTone[stat.tone],
+              ]}
+            >
+              <span
+                class:list={[
+                  'h-2.5 w-2.5 rounded-full',
+                  stat.tone === 'ink' ? 'bg-brand-green' : 'bg-brand-forest/40',
+                ]}
+                aria-hidden="true"
+              ></span>
+              <div>
+                <p
+                  class:list={[
+                    'text-[clamp(2.5rem,4.4vw,3.6rem)] leading-none font-extrabold tracking-[-0.04em]',
+                    stat.tone === 'ink' ? 'text-brand-green' : 'text-brand-ink',
+                  ]}
+                >
+                  {stat.value}
+                </p>
+                <p class="mt-3 text-base font-extrabold tracking-tight">{stat.label}</p>
+                <p class="mt-1 text-sm leading-snug opacity-70">{stat.note}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LAYANAN (AKORDEON) ============ -->
+    <section id="layanan" class="relative bg-white py-16 md:py-28">
+      <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
+        <div
+          data-reveal
+          class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"
+        >
           <div>
-            <p class="text-xs font-extrabold tracking-[0.18em] text-brand-green uppercase">Layanan utama</p>
-            <h2 class="mt-3 max-w-[18ch] text-white">Tiga cara membantu usaha Anda naik.</h2>
+            <p class="eyebrow text-brand-forest">Layanan</p>
+            <h2 class="section-title mt-3 max-w-[16ch] text-brand-ink">
+              Empat layanan inti, dijelaskan dengan jelas.
+            </h2>
           </div>
-          <p class="max-w-[44ch] text-base leading-relaxed text-white/65">
-            Pilih satu yang paling mendesak, atau gabungkan ketiganya. Semua dijelaskan dengan bahasa
-            sehari-hari dan batas pekerjaan yang jelas.
+          <p class="max-w-[42ch] text-base leading-relaxed text-redup">
+            Pilih satu yang paling mendesak atau gabungkan. Semua dikerjakan bertahap dengan rincian
+            yang bisa diperiksa.
           </p>
         </div>
 
-        <div data-service-grid class="mt-12 grid gap-4 lg:grid-cols-12 lg:gap-5">
-          <!-- SEO AI: kartu tinggi berwarna hijau terang -->
-          <article
-            data-service-card
-            class="relative flex flex-col overflow-hidden rounded-[16px] bg-brand-green p-7 text-brand-ink shadow-lift transition-shadow duration-300 hover:shadow-[0_32px_80px_-24px_rgba(67,181,81,0.5)] lg:col-span-5 lg:row-span-2 lg:p-8"
-          >
-            <div
-              aria-hidden="true"
-              class="pointer-events-none absolute -top-16 -right-16 h-52 w-52 rounded-full border-[22px] border-brand-ink/[0.07]"
+        <div class="mt-10 border-y border-brand-line/80">
+          {mainServices.map((service, i) => (
+            <details
+              data-reveal
+              open={i === 0}
+              class="group border-b border-brand-line/80 last:border-b-0"
             >
-            </div>
-            <div class="relative flex items-center justify-between">
-              <span class="flex h-12 w-12 items-center justify-center rounded-[12px] bg-brand-ink text-brand-green">
-                <Icon name="scan-search" class="h-6 w-6" />
-              </span>
-              <span class="text-xs font-extrabold tracking-[0.2em] text-brand-ink/55">01</span>
-            </div>
-
-            <h3 class="relative mt-7 text-2xl font-extrabold tracking-tight sm:text-[1.8rem]">SEO AI</h3>
-            <p class="relative mt-3 text-[0.98rem] leading-relaxed text-brand-ink/80">{services[0].body}</p>
-
-            <ul class="relative mt-6 space-y-2.5">
-              {services[0].points?.map((point) => (
-                <li class="flex items-start gap-2.5 text-sm font-semibold text-brand-ink/85">
-                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-ink/10">
-                    <Icon name="check" class="h-3.5 w-3.5" strokeWidth={2.5} />
-                  </span>
-                  {point}
-                </li>
-              ))}
-            </ul>
-
-            <div class="relative mt-7 rounded-[12px] border border-brand-ink/10 bg-white/65 p-4">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-extrabold tracking-wide text-brand-ink/60 uppercase">
-                  Contoh papan peringkat
-                </span>
-                <span class="text-[10px] font-bold text-brand-ink/55">[contoh]</span>
-              </div>
-              <div class="mt-3 space-y-2.5">
-                <div class="flex items-center justify-between gap-3 rounded-[8px] bg-white px-3 py-2">
-                  <span class="text-xs font-bold text-brand-ink">Kata kunci contoh A</span>
-                  <span class="inline-flex items-center gap-1 text-xs font-extrabold text-brand-forest">
-                    12 <Icon name="arrow-right" class="h-3 w-3" /> 3
-                  </span>
-                </div>
-                <div class="flex items-center justify-between gap-3 rounded-[8px] bg-white px-3 py-2">
-                  <span class="text-xs font-bold text-brand-ink">Kata kunci contoh B</span>
-                  <span class="inline-flex items-center gap-1 text-xs font-extrabold text-brand-forest">
-                    20 <Icon name="arrow-right" class="h-3 w-3" /> 7
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div class="relative mt-8 flex flex-1 items-end">
-              <a
-                href={services[0].href}
-                class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-ink px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-forest"
+              <summary
+                class="flex cursor-pointer list-none items-center justify-between gap-4 py-6 [&::-webkit-details-marker]:hidden sm:py-8"
               >
-                Pelajari SEO AI
-                <Icon name="arrow-up-right" class="h-4 w-4" strokeWidth={2.25} />
-              </a>
-            </div>
-          </article>
-
-          <!-- Pembuatan Website: kartu lebar horizontal -->
-          <article
-            data-service-card
-            class="flex flex-col gap-6 rounded-[16px] bg-white p-7 text-brand-ink shadow-card transition-shadow duration-300 hover:shadow-lift sm:flex-row sm:items-center lg:col-span-7 lg:p-8"
-          >
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-3">
-                <span class="flex h-12 w-12 items-center justify-center rounded-[12px] bg-brand-leaf text-brand-forest">
-                  <Icon name="panels-top-left" class="h-6 w-6" />
+                <span class="flex min-w-0 items-baseline gap-4 sm:gap-8">
+                  <span
+                    class="text-xs font-extrabold tracking-[0.2em] text-brand-forest/55 sm:text-sm"
+                  >
+                    {service.num}
+                  </span>
+                  <span
+                    class="text-[clamp(1.75rem,4vw,3.4rem)] leading-[1.02] font-extrabold tracking-[-0.035em] text-brand-ink transition-colors duration-300 group-hover:text-brand-forest group-open:text-brand-forest"
+                  >
+                    {service.title}
+                  </span>
                 </span>
-                <span class="text-xs font-extrabold tracking-[0.2em] text-redup/50">02</span>
-              </div>
-              <h3 class="mt-5 text-2xl font-extrabold tracking-tight">Pembuatan Website</h3>
-              <p class="mt-2 text-[0.98rem] leading-relaxed text-redup">{services[1].body}</p>
-              <a
-                href={services[1].href}
-                class="mt-5 inline-flex min-h-12 items-center gap-2 text-sm font-bold text-brand-forest underline-offset-4 hover:underline"
-              >
-                Pelajari Pembuatan Website
-                <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
-              </a>
-            </div>
-
-            <div aria-hidden="true" class="w-full max-w-[210px] shrink-0 self-center sm:w-[180px]">
-              <div class="rounded-[12px] border border-brand-line bg-brand-cream p-2.5 shadow-card">
-                <div class="flex gap-1.5 pb-2.5 pl-1">
-                  <span class="h-2 w-2 rounded-full bg-brand-forest/30"></span>
-                  <span class="h-2 w-2 rounded-full bg-brand-forest/20"></span>
-                  <span class="h-2 w-2 rounded-full bg-brand-forest/20"></span>
-                </div>
-                <div class="rounded-[8px] bg-white p-3">
-                  <div class="h-2.5 w-16 rounded-full bg-brand-forest"></div>
-                  <div class="mt-1.5 h-2 w-24 rounded-full bg-brand-line"></div>
-                  <div class="mt-3 grid grid-cols-2 gap-2">
-                    <div class="h-12 rounded-[6px] bg-brand-leaf"></div>
-                    <div class="h-12 rounded-[6px] bg-brand-green/35"></div>
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brand-line bg-white text-brand-ink transition duration-500 ease-out group-open:rotate-180 group-open:border-brand-green group-open:bg-brand-green sm:h-14 sm:w-14"
+                >
+                  <Icon
+                    name="chevron-down"
+                    class="h-5 w-5 sm:h-6 sm:w-6"
+                    strokeWidth={2.25}
+                  />
+                </span>
+              </summary>
+              <div class="acc-body">
+                <div
+                  class="grid gap-5 pb-8 sm:pl-10 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-10 lg:pl-16"
+                >
+                  <div class="max-w-[62ch]">
+                    <p class="text-base leading-relaxed text-redup sm:text-lg">{service.desc}</p>
+                    <ul class="mt-4 flex flex-wrap gap-2">
+                      {service.tags.map((tag) => (
+                        <li class="chip bg-brand-cream text-brand-forest">{tag}</li>
+                      ))}
+                    </ul>
                   </div>
-                  <div class="mt-3 h-6 w-20 rounded-full bg-brand-green"></div>
+                  <Button href={service.href} variant="primary" class="w-full sm:w-auto">
+                    Pelajari {service.title}
+                    <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
+                  </Button>
                 </div>
               </div>
-            </div>
-          </article>
-
-          <!-- Pembuatan Aplikasi: kartu lebar horizontal dengan ilustrasi ponsel -->
-          <article
-            data-service-card
-            class="flex flex-col gap-6 rounded-[16px] bg-white p-7 text-brand-ink shadow-card transition-shadow duration-300 hover:shadow-lift sm:flex-row sm:items-center lg:col-span-7 lg:p-8"
-          >
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-3">
-                <span class="flex h-12 w-12 items-center justify-center rounded-[12px] bg-brand-leaf text-brand-forest">
-                  <Icon name="smartphone" class="h-6 w-6" />
-                </span>
-                <span class="text-xs font-extrabold tracking-[0.2em] text-redup/50">03</span>
-              </div>
-              <h3 class="mt-5 text-2xl font-extrabold tracking-tight">Pembuatan Aplikasi</h3>
-              <p class="mt-2 text-[0.98rem] leading-relaxed text-redup">{services[2].body}</p>
-              <a
-                href={services[2].href}
-                class="mt-5 inline-flex min-h-12 items-center gap-2 text-sm font-bold text-brand-forest underline-offset-4 hover:underline"
-              >
-                Pelajari Pembuatan Aplikasi
-                <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
-              </a>
-            </div>
-
-            <div aria-hidden="true" class="flex w-full max-w-[210px] shrink-0 justify-center self-center sm:w-[180px]">
-              <div class="w-[120px] rounded-[20px] border-[5px] border-brand-ink bg-white p-2 shadow-card">
-                <div class="mx-auto h-1 w-8 rounded-full bg-brand-line"></div>
-                <div class="mt-3 rounded-[8px] bg-brand-cream p-2.5">
-                  <div class="h-2 w-12 rounded-full bg-brand-forest"></div>
-                  <div class="mt-2 h-9 rounded-[6px] bg-brand-green/35"></div>
-                  <div class="mt-2 grid grid-cols-2 gap-1.5">
-                    <div class="h-6 rounded-[5px] bg-brand-leaf"></div>
-                    <div class="h-6 rounded-[5px] bg-brand-leaf"></div>
-                  </div>
-                </div>
-                <div class="mt-2.5 h-7 rounded-full bg-brand-green"></div>
-              </div>
-            </div>
-          </article>
+            </details>
+          ))}
         </div>
 
+        <div data-reveal class="mt-8 flex flex-wrap items-center gap-2.5">
+          {otherServices.map((item) => (
+            <a
+              href={item.href}
+              class="chip border border-brand-line bg-white text-redup transition-colors hover:border-brand-forest/40 hover:text-brand-forest"
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href="/layanan/"
+            class="inline-flex min-h-11 items-center gap-2 px-1 text-sm font-extrabold text-brand-forest underline-offset-4 hover:underline"
+          >
+            Lihat semua layanan
+            <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PORTOFOLIO ============ -->
+    <section class="relative bg-brand-cream py-16 md:py-28">
+      <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
         <div
           data-reveal
-          class="mt-10 flex flex-col gap-5 border-t border-white/10 pt-8 lg:flex-row lg:items-center lg:justify-between"
+          class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"
         >
-          <ul class="flex flex-wrap gap-2">
-            {otherServices.map((item) => (
-              <li>
-                <a
-                  href={item.href}
-                  class="inline-flex min-h-10 items-center rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-white/70 transition-colors hover:border-brand-green/50 hover:text-white sm:text-sm"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <Button href="/layanan/" variant="outline-light" class="shrink-0">
-            Lihat semua layanan
+          <div>
+            <p class="eyebrow text-brand-forest">Portofolio</p>
+            <h2 class="section-title mt-3 max-w-[18ch] text-brand-ink">
+              Contoh konsep, dilabeli jujur.
+            </h2>
+          </div>
+          <p class="max-w-[44ch] text-base leading-relaxed text-redup">
+            Kami tidak mengarang proyek klien. Setiap konsep di bawah ini diberi label jelas sebagai
+            contoh, bukan pekerjaan klien.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {showcaseConcepts.map((concept, i) => (
+            <ConceptCard {...concept} delay={i * 0.08} />
+          ))}
+        </div>
+
+        <div data-reveal class="mt-10">
+          <Button href="/portofolio/" variant="secondary">
+            Lihat halaman portofolio
             <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
           </Button>
         </div>
       </div>
     </section>
 
-    <WaveDivider from="ink" to="white" />
-
     <!-- ============ CARA KERJA ============ -->
-    <section class="relative bg-white py-16 md:py-24">
-      <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
-        <div data-reveal class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+    <section class="on-dark relative isolate overflow-hidden bg-deep py-16 text-white md:py-28">
+      <div class="relative mx-auto max-w-[1180px] px-4 sm:px-6">
+        <div
+          data-reveal
+          class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"
+        >
           <div>
-            <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">Cara kerja</p>
-            <h2 class="mt-3 max-w-[20ch] text-brand-ink">Dari pengecekan sampai laporan, empat langkah jelas.</h2>
+            <p class="eyebrow text-brand-green">Cara kerja</p>
+            <h2 class="section-title mt-3 max-w-[16ch] text-white">
+              Empat langkah, tanpa drama.
+            </h2>
           </div>
-          <p class="max-w-[42ch] text-base leading-relaxed text-redup">
-            Tidak ada langkah rumit. Anda cukup ceritakan kondisi usaha, sisanya kita kerjakan bersama
-            secara bertahap.
+          <p class="max-w-[42ch] text-base leading-relaxed text-white/65">
+            Tidak ada langkah rumit. Anda cukup ceritakan kondisi usaha, sisanya kita kerjakan
+            bersama secara bertahap.
           </p>
         </div>
 
         <ol data-steps class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step) => (
-            <li data-step class="relative flex flex-col border-t-2 border-brand-line/90 pt-6">
-              <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-ink text-xs font-extrabold tracking-wide text-brand-green">
+            <li data-step class="border-t border-white/15 pt-6">
+              <span
+                class="block text-[clamp(3.4rem,6vw,5.2rem)] leading-none font-extrabold tracking-[-0.04em] text-brand-green"
+              >
                 {step.num}
               </span>
-              <h3 class="mt-5 text-xl font-extrabold tracking-tight text-brand-ink">{step.title}</h3>
-              <p class="mt-2 text-[0.95rem] leading-relaxed text-redup">{step.body}</p>
+              <h3 class="mt-5 text-xl font-extrabold tracking-[-0.02em] text-white sm:text-2xl">
+                {step.title}
+              </h3>
+              <p class="mt-3 text-[0.97rem] leading-relaxed text-white/65">{step.body}</p>
             </li>
           ))}
         </ol>
+
+        <div
+          data-reveal
+          class="mt-12 flex flex-col gap-6 rounded-[32px] border border-white/10 bg-white/[0.05] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between"
+        >
+          <div>
+            <p class="eyebrow text-brand-green">Cocok untuk</p>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {audiences.map((audience) => (
+                <li class="chip border border-white/10 bg-white/[0.06] text-white/80">
+                  {audience}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Button href="/kontak/" variant="primary" class="shrink-0">
+            <Icon name="message-circle" class="h-5 w-5" strokeWidth={2.1} />
+            Chat WhatsApp
+          </Button>
+        </div>
       </div>
     </section>
 
     <!-- ============ HARGA ============ -->
-    <section class="on-dark relative overflow-hidden bg-forest-soft py-16 text-white md:py-24">
-      <div class="relative mx-auto max-w-[1180px] px-4 sm:px-6">
-        <div data-reveal class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+    <section class="relative bg-white py-16 md:py-28">
+      <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
+        <div
+          data-reveal
+          class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"
+        >
           <div>
-            <p class="text-xs font-extrabold tracking-[0.18em] text-brand-green uppercase">Paket &amp; harga</p>
-            <h2 class="mt-3 max-w-[20ch] text-white">Pilih paket sesuai tahap usaha Anda.</h2>
+            <p class="eyebrow text-brand-forest">Paket &amp; harga</p>
+            <h2 class="section-title mt-3 max-w-[18ch] text-brand-ink">
+              Pilih paket sesuai tahap usaha Anda.
+            </h2>
           </div>
-          <p class="max-w-[44ch] text-base leading-relaxed text-white/70">
-            Tersedia paket bulanan SEO (tanpa potongan otomatis), layanan satuan sekali bayar, dan proyek
-            custom seperti pembuatan aplikasi.
+          <p class="max-w-[44ch] text-base leading-relaxed text-redup">
+            Tersedia paket bulanan SEO (tanpa potongan otomatis), layanan satuan sekali bayar, dan
+            proyek custom seperti pembuatan aplikasi.
           </p>
         </div>
 
@@ -659,19 +583,68 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
             <article
               data-plan
               class:list={[
-                'flex flex-col rounded-[16px] bg-white p-6 text-brand-ink shadow-lift sm:p-7',
-                i === 1 && 'ring-2 ring-brand-green',
+                'flex flex-col rounded-[34px] p-6 shadow-[0_30px_60px_-38px_rgba(7,19,11,0.45)] sm:p-8',
+                i === 0 && 'bg-brand-cream text-brand-ink',
+                i === 1 && 'bg-brand-forest text-white',
+                i === 2 && 'bg-brand-sage text-brand-ink',
               ]}
             >
-              <h3 class="text-xl font-extrabold tracking-tight text-brand-ink">{plan.name}</h3>
-              <p class="mt-2 min-h-[3rem] text-sm font-semibold text-redup">{plan.audience}</p>
-              <div class="mt-4 rounded-[12px] bg-brand-cream px-4 py-3">
-                <p class="text-lg font-extrabold tracking-tight text-brand-ink">[ISI: harga {plan.name}]</p>
-                <p class="mt-0.5 text-xs font-semibold text-redup">per bulan (tanpa auto-debit)</p>
+              <div class="flex items-center justify-between gap-3">
+                <h3
+                  class:list={[
+                    'text-2xl font-extrabold tracking-tight',
+                    i === 1 ? 'text-white' : 'text-brand-ink',
+                  ]}
+                >
+                  {plan.name}
+                </h3>
+                <span
+                  class:list={[
+                    'flex h-10 w-10 items-center justify-center rounded-full',
+                    i === 1 ? 'bg-white/10 text-brand-green' : 'bg-white text-brand-forest',
+                  ]}
+                >
+                  <Icon name={i === 0 ? 'target' : i === 1 ? 'trending-up' : 'layers'} class="h-5 w-5" />
+                </span>
               </div>
-              <p class="mt-4 flex-1 text-[0.95rem] leading-relaxed text-redup">{plan.focus}</p>
+              <p
+                class:list={[
+                  'mt-2 min-h-[3rem] text-sm font-semibold',
+                  i === 1 ? 'text-white/70' : 'text-redup',
+                ]}
+              >
+                {plan.audience}
+              </p>
+              <div
+                class:list={[
+                  'mt-4 rounded-[22px] px-4 py-3.5',
+                  i === 1 ? 'bg-white/10' : 'bg-white/80',
+                ]}
+              >
+                <p class="text-lg font-extrabold tracking-tight">[ISI: harga {plan.name}]</p>
+                <p
+                  class:list={[
+                    'mt-0.5 text-xs font-semibold',
+                    i === 1 ? 'text-white/60' : 'text-redup',
+                  ]}
+                >
+                  per bulan (tanpa auto-debit)
+                </p>
+              </div>
+              <p
+                class:list={[
+                  'mt-4 flex-1 text-[0.95rem] leading-relaxed',
+                  i === 1 ? 'text-white/75' : 'text-redup',
+                ]}
+              >
+                {plan.focus}
+              </p>
               <div class="mt-6">
-                <Button href={plan.href} variant="secondary" class="w-full">
+                <Button
+                  href={plan.href}
+                  variant={i === 1 ? 'primary' : 'secondary'}
+                  class="w-full"
+                >
                   Lihat detail paket
                 </Button>
               </div>
@@ -679,21 +652,22 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
           ))}
         </div>
 
-        <p data-reveal class="mt-6 text-sm text-white/60">
-          Catatan: seluruh nominal, kuota, dan rincian paket masih menunggu data resmi dan ditandai [ISI].
+        <p data-reveal class="mt-6 text-sm text-redup">
+          Catatan: seluruh nominal, kuota, dan rincian paket masih menunggu data resmi dan ditandai
+          [ISI].
         </p>
       </div>
     </section>
 
-    <WaveDivider from="forest" to="cream" />
-
     <!-- ============ TESTIMONI & LOGO KLIEN ============ -->
-    <section class="relative overflow-hidden bg-brand-cream py-16 md:py-24">
+    <section class="relative bg-brand-cream py-16 md:py-28">
       <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
         <div data-reveal>
-          <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">Bukti nyata</p>
-          <h2 class="mt-3 max-w-[22ch] text-brand-ink">Testimoni dan logo klien.</h2>
-          <p class="mt-4 max-w-[56ch] text-base leading-relaxed text-redup">
+          <p class="eyebrow text-brand-forest">Bukti nyata</p>
+          <h2 class="section-title mt-3 max-w-[18ch] text-brand-ink">
+            Testimoni dan logo klien.
+          </h2>
+          <p class="mt-4 max-w-[58ch] text-base leading-relaxed text-redup">
             Kami tidak mengarang cerita atau memajang nama tanpa izin. Bagian ini akan diisi setelah
             testimoni dan persetujuan pemakaian logo klien sudah final.
           </p>
@@ -702,21 +676,29 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
         <div class="mt-10 grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
           <figure
             data-reveal
-            class="relative flex flex-col rounded-[16px] border border-brand-line/70 bg-white p-7 shadow-card sm:p-9"
+            class="relative flex flex-col rounded-[34px] border border-brand-line/70 bg-white p-7 shadow-card sm:p-10"
           >
-            <span class="flex h-11 w-11 items-center justify-center rounded-[12px] bg-brand-green text-brand-ink">
+            <span
+              class="flex h-12 w-12 items-center justify-center rounded-[16px] bg-brand-green text-brand-ink"
+            >
               <Icon name="quote" class="h-5 w-5" strokeWidth={2} />
             </span>
-            <blockquote class="mt-6 text-xl leading-snug font-bold tracking-tight text-brand-ink sm:text-2xl">
+            <blockquote
+              class="mt-6 text-xl leading-snug font-extrabold tracking-[-0.02em] text-brand-ink sm:text-3xl"
+            >
               "[ISI: testimoni klien — ceritakan perubahan nyata yang dirasakan pemilik usaha setelah
               dibantu NaikCari.]"
             </blockquote>
             <figcaption class="mt-8 flex items-center gap-3 border-t border-brand-line/70 pt-6">
-              <span class="flex h-11 w-11 items-center justify-center rounded-full border border-dashed border-brand-forest/40 bg-brand-cream text-[10px] font-extrabold text-brand-forest">
+              <span
+                class="flex h-12 w-12 items-center justify-center rounded-full border border-dashed border-brand-forest/40 bg-brand-cream text-[10px] font-extrabold text-brand-forest"
+              >
                 [ISI]
               </span>
               <span>
-                <span class="block text-sm font-extrabold text-brand-ink">[ISI: nama pemilik usaha]</span>
+                <span class="block text-sm font-extrabold text-brand-ink">
+                  [ISI: nama pemilik usaha]
+                </span>
                 <span class="block text-sm text-redup">[ISI: nama usaha, kota]</span>
               </span>
             </figcaption>
@@ -725,39 +707,62 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
           <div
             data-reveal
             data-reveal-delay="0.08"
-            class="flex flex-col rounded-[16px] bg-brand-forest p-7 text-white shadow-card sm:p-8"
+            class="flex flex-col rounded-[34px] bg-brand-forest p-7 text-white shadow-card sm:p-8"
           >
-            <div class="flex items-center gap-2.5">
-              <Icon name="layers" class="h-5 w-5 text-brand-green" />
-              <h3 class="text-lg font-extrabold text-white">Logo klien</h3>
-            </div>
+            <span class="flex h-12 w-12 items-center justify-center rounded-[16px] bg-white/10 text-brand-green">
+              <Icon name="layers" class="h-6 w-6" />
+            </span>
+            <h3 class="mt-5 text-2xl font-extrabold tracking-tight text-white">Logo klien</h3>
             <p class="mt-2 text-sm leading-relaxed text-white/65">
-              Ruang untuk logo usaha yang sudah memberi izin. Belum ada logo final yang dipasang.
+              Ruang untuk logo usaha yang sudah memberi izin tertulis. Belum ada logo final yang
+              dipasang.
             </p>
-            <ul class="mt-6 grid flex-1 grid-cols-2 gap-3">
-              {clientLogos.map((label) => (
-                <li class="flex min-h-20 items-center justify-center rounded-[12px] border border-dashed border-white/25 bg-white/[0.04] px-2 text-center text-[11px] font-semibold text-white/55">
-                  {label}
-                </li>
-              ))}
-            </ul>
+            <div class="mt-auto pt-6">
+              <span class="chip border border-white/15 bg-white/[0.06] text-white/75">
+                Menunggu izin tertulis
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          data-reveal
+          class="marquee mt-6 overflow-hidden rounded-[28px] border border-brand-line/70 bg-white py-4"
+          role="region"
+          aria-label="Logo klien, sementara masih ditandai [ISI]"
+        >
+          <div class="marquee-track">
+            {[0, 1].map((group) => (
+              <div
+                class="flex shrink-0 items-center gap-3 pr-3"
+                aria-hidden={group === 1 ? 'true' : undefined}
+              >
+                {clientLogos.map((label) => (
+                  <span class="chip border border-dashed border-brand-line bg-brand-cream/60 px-6 py-3 text-xs font-bold whitespace-nowrap text-redup">
+                    {label}
+                  </span>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============ FAQ ============ -->
-    <section class="bg-white py-16 md:py-24">
+    <section class="bg-white py-16 md:py-28">
       <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
         <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <div data-reveal>
-            <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">Pertanyaan umum</p>
-            <h2 class="mt-3 max-w-[16ch] text-brand-ink">Hal yang sering ditanyakan pemilik usaha.</h2>
+            <p class="eyebrow text-brand-forest">Pertanyaan umum</p>
+            <h2 class="section-title mt-3 max-w-[16ch] text-brand-ink">
+              Hal yang sering ditanyakan pemilik usaha.
+            </h2>
             <p class="mt-4 max-w-[40ch] text-base leading-relaxed text-redup">
               Jawaban singkat dan jujur. Kalau masih ada yang ingin ditanyakan, silakan hubungi kami.
             </p>
             <div class="mt-6">
-              <Button href="/kontak/" variant="text" class="-ml-2">
+              <Button href="/kontak/" variant="text">
                 Tanya lewat halaman Kontak
                 <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
               </Button>
@@ -768,18 +773,23 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
             {faqs.map((item) => (
               <details
                 data-faq-item
-                class="group rounded-[16px] border border-brand-line/80 bg-brand-cream/60 px-5 py-2 transition-colors open:bg-brand-cream"
+                data-reveal
+                class="group rounded-[24px] border border-brand-line/80 bg-brand-cream/60 px-5 py-2 transition-colors open:bg-brand-cream sm:px-6"
               >
-                <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-base font-bold text-brand-ink [&::-webkit-details-marker]:hidden">
+                <summary
+                  class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-base font-extrabold tracking-tight text-brand-ink [&::-webkit-details-marker]:hidden sm:text-lg"
+                >
                   <span>{item.q}</span>
                   <span
                     aria-hidden="true"
-                    class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-brand-forest transition-transform duration-200 group-open:rotate-45"
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-brand-forest transition-transform duration-300 group-open:rotate-45"
                   >
                     <Icon name="plus" class="h-4 w-4" strokeWidth={2.5} />
                   </span>
                 </summary>
-                <p class="pb-4 text-[0.95rem] leading-relaxed text-redup">{item.a}</p>
+                <p class="pb-4 text-[0.96rem] leading-relaxed text-redup sm:text-base">
+                  {item.a}
+                </p>
               </details>
             ))}
           </div>
@@ -787,58 +797,8 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
       </div>
     </section>
 
-    <!-- ============ CTA ============ -->
-    <section class="on-dark relative overflow-hidden bg-deep py-16 text-white md:py-24">
-      <div class="relative mx-auto max-w-[1180px] px-4 sm:px-6">
-        <div
-          data-reveal
-          class="relative overflow-hidden rounded-[16px] border border-white/10 bg-brand-forest px-6 py-10 shadow-lift sm:px-10 md:px-14 md:py-14"
-        >
-          <div
-            aria-hidden="true"
-            class="pointer-events-none absolute -top-24 -right-16 h-72 w-72 rounded-full bg-brand-green/25 blur-3xl"
-          >
-          </div>
-          <div class="relative grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
-            <div>
-              <p class="text-xs font-extrabold tracking-[0.18em] text-brand-green uppercase">
-                Mulai dari langkah kecil
-              </p>
-              <h2 class="mt-3 max-w-[22ch] text-white">Mulai dari cek website Anda secara gratis.</h2>
-              <p class="mt-4 max-w-[56ch] text-base leading-relaxed text-white/75">
-                Dapatkan gambaran awal masalah pada website Anda dalam bahasa sederhana. Belum punya
-                website? Coba pengecekan Google Maps mandiri.
-              </p>
-              <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <Button href="/audit-seo-gratis/" variant="primary">
-                  Audit SEO Gratis
-                  <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
-                </Button>
-                <Button href="/cek-google-maps/" variant="outline-light">Cek Google Maps Mandiri</Button>
-              </div>
-            </div>
-
-            <div class="rounded-[16px] border border-white/10 bg-brand-ink/50 p-6">
-              <div class="flex items-center gap-2.5">
-                <Icon name="message-circle" class="h-5 w-5 text-brand-green" />
-                <p class="text-sm font-extrabold text-white">Butuh tanya dulu?</p>
-              </div>
-              <p class="mt-2 text-sm leading-relaxed text-white/65">
-                Nomor WhatsApp resmi NaikCari:
-              </p>
-              <p class="mt-1 text-base font-bold text-brand-green">[ISI: nomor WhatsApp usaha]</p>
-              <a
-                href="/kontak/"
-                class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-white underline underline-offset-4 hover:text-brand-green"
-              >
-                Buka halaman Kontak
-                <Icon name="arrow-up-right" class="h-4 w-4" strokeWidth={2.25} />
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- ============ CTA PENUTUP ============ -->
+    <CtaPanel />
   </div>
 </BaseLayout>
 
@@ -851,69 +811,67 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
   if (!prefersReduced) {
     gsap.registerPlugin(ScrollTrigger);
 
-    // 1. Hero: judul muncul bertahap, lalu dashboard dan kartu melayang masuk halus
     if (document.querySelector('[data-hero]')) {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.from('[data-hero-eyebrow]', { y: 14, opacity: 0, duration: 0.45 })
+      tl.from('[data-hero-badge]', { y: 16, opacity: 0, duration: 0.5 })
+        .from('[data-hero-line]', { y: 34, opacity: 0, duration: 0.85, stagger: 0.09 }, '-=0.3')
+        .from('[data-hero-lead]', { y: 18, opacity: 0, duration: 0.6 }, '-=0.42')
         .from(
-          '[data-hero-word]',
-          { yPercent: 115, opacity: 0, duration: 0.72, stagger: 0.065 },
-          '-=0.22',
-        )
-        .from('[data-hero-lead]', { y: 16, opacity: 0, duration: 0.5 }, '-=0.36')
-        .from('[data-hero-actions]', { y: 16, opacity: 0, duration: 0.5 }, '-=0.32')
-        .from(
-          '[data-hero-trust] li',
-          { y: 10, opacity: 0, duration: 0.35, stagger: 0.06 },
-          '-=0.28',
+          '[data-hero-actions] > *',
+          { y: 16, opacity: 0, duration: 0.5, stagger: 0.08 },
+          '-=0.36',
         )
         .from(
-          '[data-dashboard]',
-          { y: 38, opacity: 0, scale: 0.97, duration: 0.85 },
-          0.2,
+          '[data-hero-chips] li',
+          { y: 10, opacity: 0, duration: 0.4, stagger: 0.06 },
+          '-=0.3',
         )
-        .from(
-          '[data-float-card]',
-          { y: 18, opacity: 0, scale: 0.92, duration: 0.5, stagger: 0.12 },
-          0.76,
-        );
+        .from('[data-hero-visual]', { y: 42, opacity: 0, scale: 0.96, duration: 1.05 }, 0.15)
+        .from('[data-float-card]', { y: 18, opacity: 0, duration: 0.55 }, '-=0.5');
 
-      // Garis grafik digambar bertahap
-      const line = document.querySelector<SVGPathElement>('[data-chart-line]');
-      if (line) {
-        const length = line.getTotalLength();
-        gsap.set(line, { strokeDasharray: length, strokeDashoffset: length });
-        gsap.to(line, {
-          strokeDashoffset: 0,
-          duration: 1.35,
-          ease: 'power2.inOut',
-          delay: 0.8,
-        });
-        gsap.from('[data-chart-area]', { opacity: 0, duration: 0.8, delay: 1.1 });
-        gsap.from('[data-chart-dot]', {
-          scale: 0,
-          opacity: 0,
-          transformOrigin: 'center center',
-          duration: 0.3,
-          stagger: 0.09,
-          delay: 1.2,
-        });
+      // Kata jenis usaha berganti pelan dengan aksen hijau terang
+      const wordEl = document.querySelector<HTMLElement>('[data-rotate-word]');
+      const words = ['warung', 'klinik', 'bengkel', 'salon', 'toko online'];
+      if (wordEl) {
+        let idx = 0;
+        window.setInterval(() => {
+          idx = (idx + 1) % words.length;
+          gsap.to(wordEl, {
+            yPercent: -25,
+            opacity: 0,
+            duration: 0.28,
+            ease: 'power2.in',
+            onComplete: () => {
+              wordEl.textContent = words[idx];
+              gsap.fromTo(
+                wordEl,
+                { yPercent: 30, opacity: 0 },
+                { yPercent: 0, opacity: 1, duration: 0.5, ease: 'power3.out' },
+              );
+            },
+          });
+        }, 2800);
       }
 
-      // Kartu kecil mengambang pelan
-      gsap.utils.toArray<HTMLElement>('[data-float-card]').forEach((card, i) => {
-        gsap.to(card, {
-          y: i === 0 ? -7 : 6,
-          duration: 2.9 + i * 0.5,
-          ease: 'sine.inOut',
-          yoyo: true,
-          repeat: -1,
-          delay: 1.8 + i * 0.25,
-        });
+      // Objek visual mengambang pelan
+      gsap.to('[data-visual-card]', {
+        y: -9,
+        duration: 4.4,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+        delay: 0.9,
+      });
+      gsap.to('[data-float-card]', {
+        y: -7,
+        duration: 3.6,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+        delay: 1.1,
       });
     }
 
-    // 2. Scroll reveal untuk elemen bertanda data-reveal
     const reveal = (
       targets: gsap.TweenTarget,
       trigger: Element | null,
@@ -921,9 +879,9 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
     ) => {
       if (!trigger) return;
       gsap.from(targets, {
-        y: options.y ?? 26,
+        y: options.y ?? 28,
         opacity: 0,
-        duration: options.duration ?? 0.62,
+        duration: options.duration ?? 0.7,
         delay: options.delay ?? 0,
         ease: 'power3.out',
         stagger: options.stagger ?? 0,
@@ -938,38 +896,25 @@ const clientLogos = ['[ISI: logo klien 1]', '[ISI: logo klien 2]', '[ISI: logo k
     gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
       reveal(el, el, {
         start: 'top 90%',
-        duration: 0.6,
+        duration: 0.65,
         delay: Number(el.dataset.revealDelay ?? 0),
       });
     });
 
-    // 3. Kartu layanan dan kelompok kartu muncul saat di-scroll
-    reveal('[data-problem]', document.querySelector('[data-problems]'), {
-      y: 24,
-      stagger: 0.1,
-      start: 'top 84%',
-    });
-    reveal('[data-service-card]', document.querySelector('[data-service-grid]'), {
-      y: 34,
-      stagger: 0.12,
-      start: 'top 82%',
-      duration: 0.68,
-    });
-    reveal('[data-step]', document.querySelector('[data-steps]'), {
-      y: 22,
+    reveal('[data-stat-card]', document.querySelector('[data-stats]'), {
+      y: 30,
       stagger: 0.09,
       start: 'top 86%',
     });
-    reveal('[data-plan]', document.querySelector('[data-plans]'), {
-      y: 28,
+    reveal('[data-step]', document.querySelector('[data-steps]'), {
+      y: 26,
       stagger: 0.1,
       start: 'top 84%',
     });
-    reveal('[data-faq-item]', document.querySelector('[data-faqs]'), {
-      y: 16,
-      stagger: 0.06,
-      start: 'top 88%',
-      duration: 0.5,
+    reveal('[data-plan]', document.querySelector('[data-plans]'), {
+      y: 30,
+      stagger: 0.1,
+      start: 'top 84%',
     });
 
     window.addEventListener('load', () => ScrollTrigger.refresh());

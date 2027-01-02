@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Button from '../../components/Button.astro';
+import CtaPanel from '../../components/CtaPanel.astro';
 import { breadcrumbJsonLd } from '../../lib/seo';
 
 const site = Astro.site ?? new URL('https://naikcari.id');
@@ -16,35 +17,41 @@ const jsonLd = breadcrumbJsonLd([
   description="Draf kebijakan pembatalan dan pengembalian dana untuk layanan NaikCari."
   jsonLd={jsonLd}
 >
-  <section class="bg-kabut">
-    <div class="mx-auto max-w-[1180px] px-4 py-12 sm:px-6">
+  <section class="relative overflow-hidden bg-hero-cream">
+    <div class="relative mx-auto max-w-[1180px] px-4 pt-10 pb-12 sm:px-6 md:pt-14 md:pb-16">
       <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Kebijakan Refund' }]} />
-      <h1 class="mt-4 text-tinta">Kebijakan Refund</h1>
-      <p class="mt-3 max-w-[65ch] rounded-[8px] border border-kuning bg-white px-4 py-2 text-sm font-semibold text-tinta">
+      <h1 class="page-title mt-8 max-w-[16ch] text-tinta">Kebijakan Refund</h1>
+      <p class="mt-5 max-w-[65ch] rounded-[22px] border border-brand-line bg-brand-sand px-5 py-4 text-sm font-semibold text-tinta">
         Draf — perlu ditinjau dan dilengkapi pemilik sebelum mengaktifkan pembayaran production.
       </p>
     </div>
   </section>
 
-  <article class="mx-auto max-w-[1180px] space-y-8 px-4 py-12 sm:px-6">
-    <div class="max-w-[70ch] space-y-3">
-      <h2>1. Pembatalan sebelum pengerjaan dimulai</h2>
-      <p class="text-redup">[ISI: ketentuan pembatalan dan pengembalian dana sebelum pengerjaan dimulai].</p>
-    </div>
+  <section class="relative bg-white">
+    <div class="mx-auto max-w-[1180px] px-4 py-14 sm:px-6 md:py-20">
+      <article class="max-w-[860px] space-y-9 rounded-[34px] border border-brand-line/70 bg-brand-cream/50 p-6 sm:p-10">
+        <div class="max-w-[70ch] space-y-3">
+          <h2 class="text-2xl font-extrabold tracking-tight text-tinta">1. Pembatalan sebelum pengerjaan dimulai</h2>
+          <p class="leading-relaxed text-redup">[ISI: ketentuan pembatalan dan pengembalian dana sebelum pengerjaan dimulai].</p>
+        </div>
 
-    <div class="max-w-[70ch] space-y-3">
-      <h2>2. Pembatalan saat pengerjaan berjalan</h2>
-      <p class="text-redup">[ISI: ketentuan potongan biaya atau pengembalian dana saat layanan bulanan atau pembuatan website sudah berjalan].</p>
-    </div>
+        <div class="max-w-[70ch] space-y-3">
+          <h2 class="text-2xl font-extrabold tracking-tight text-tinta">2. Pembatalan saat pengerjaan berjalan</h2>
+          <p class="leading-relaxed text-redup">[ISI: ketentuan potongan biaya atau pengembalian dana saat layanan bulanan atau pembuatan website sudah berjalan].</p>
+        </div>
 
-    <div class="max-w-[70ch] space-y-3">
-      <h2>3. Cara mengajukan</h2>
-      <p class="text-redup">
-        Sertakan kode order dan alasan pengajuan melalui halaman kontak atau email resmi ([ISI: email resmi]). Estimasi waktu proses: [ISI: hari kerja].
-      </p>
-      <div class="pt-3">
-        <Button href="/kontak/" variant="secondary">Hubungi NaikCari</Button>
-      </div>
+        <div class="max-w-[70ch] space-y-3">
+          <h2 class="text-2xl font-extrabold tracking-tight text-tinta">3. Cara mengajukan</h2>
+          <p class="leading-relaxed text-redup">
+            Sertakan kode order dan alasan pengajuan melalui halaman kontak atau email resmi ([ISI: email resmi]). Estimasi waktu proses: [ISI: hari kerja].
+          </p>
+          <div class="pt-3">
+            <Button href="/kontak/" variant="secondary">Hubungi NaikCari</Button>
+          </div>
+        </div>
+      </article>
     </div>
-  </article>
+  </section>
+
+  <CtaPanel />
 </BaseLayout>

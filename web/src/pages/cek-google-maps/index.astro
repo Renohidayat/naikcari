@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
+import CtaPanel from '../../components/CtaPanel.astro';
 import { breadcrumbJsonLd } from '../../lib/seo';
 
 const site = Astro.site ?? new URL('https://naikcari.id');
@@ -126,7 +127,7 @@ const reasons = [
             <span class="h-1.5 w-1.5 rounded-full bg-brand-green" aria-hidden="true"></span>
             Cek Google Maps
           </p>
-          <h1 class="mt-5 max-w-[18ch] text-[clamp(2rem,3.4vw+0.9rem,3.4rem)] leading-[1.06] font-extrabold tracking-[-0.025em] text-brand-ink">
+          <h1 class="page-title mt-6 max-w-[16ch] text-brand-ink">
             Cek kelengkapan profil Google Maps Anda
           </h1>
           <p class="mt-5 max-w-[56ch] text-base leading-relaxed text-redup sm:text-lg">
@@ -138,13 +139,13 @@ const reasons = [
         <aside
           data-reveal
           data-reveal-delay="0.08"
-          class="rounded-[16px] border border-brand-line/70 bg-white p-5 shadow-lift sm:p-6"
+          class="rounded-[34px] border border-brand-line/70 bg-white p-6 shadow-lift sm:p-7"
         >
-          <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">Cara pakai</p>
-          <ul class="mt-3 divide-y divide-brand-line/60">
+          <p class="eyebrow text-brand-forest">Cara pakai</p>
+          <ul class="mt-4 divide-y divide-brand-line/60">
             {heroPoints.map((point) => (
-              <li class="flex items-start gap-3.5 py-3.5 first:pt-0 last:pb-0">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-brand-leaf text-brand-forest">
+              <li class="flex items-start gap-3.5 py-4 first:pt-0 last:pb-0">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[16px] bg-brand-leaf text-brand-forest">
                   <Icon name={point.icon} class="h-5 w-5" />
                 </span>
                 <span>
@@ -160,21 +161,21 @@ const reasons = [
   </section>
 
   <section class="relative bg-white">
-    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-24">
-      <div data-reveal class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-28">
+      <div data-reveal class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
-          <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">01 · Pengecekan</p>
-          <h2 class="mt-3 text-brand-ink">Mulai pengecekan</h2>
+          <p class="eyebrow text-brand-forest">01 · Pengecekan</p>
+          <h2 class="section-title mt-3 text-brand-ink">Mulai pengecekan</h2>
         </div>
         <p class="max-w-[44ch] text-base leading-relaxed text-redup">
           Pilih jawaban yang paling sesuai dengan kondisi profil usaha Anda saat ini.
         </p>
       </div>
 
-      <form id="maps-check-form" data-reveal data-reveal-delay="0.06" class="mt-9 grid gap-x-10 gap-y-6 lg:grid-cols-2">
+      <form id="maps-check-form" data-reveal data-reveal-delay="0.06" class="mt-10 grid gap-4 lg:grid-cols-2">
         {questions.map((q, idx) => (
           <fieldset
-            class="min-w-0 border-t border-brand-line/80 pt-5 transition-colors focus-within:border-brand-green/60"
+            class="min-w-0 rounded-[28px] border border-brand-line/80 bg-brand-cream/50 p-5 transition-colors focus-within:border-brand-green/60 sm:p-6"
             data-question-id={q.id}
             data-tip={q.tip}
           >
@@ -182,11 +183,11 @@ const reasons = [
               <span class="text-brand-forest">{String(idx + 1).padStart(2, '0')}.</span> {q.label}
             </legend>
             <div class="clear-both mt-3.5 flex flex-wrap gap-2.5">
-              <label class="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full border border-garis-input bg-white px-4 text-base font-semibold text-tinta transition-colors hover:border-brand-forest/50 hover:bg-white has-[:checked]:border-brand-green has-[:checked]:bg-brand-leaf">
+              <label class="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full border border-garis-input bg-white px-4 text-base font-semibold text-tinta transition-colors hover:border-brand-forest/50 has-[:checked]:border-brand-green has-[:checked]:bg-brand-leaf">
                 <input type="radio" name={q.id} value="yes" class="h-5 w-5 accent-biru" />
                 Ya
               </label>
-              <label class="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full border border-garis-input bg-white px-4 text-base font-semibold text-tinta transition-colors hover:border-brand-forest/50 hover:bg-white has-[:checked]:border-brand-green has-[:checked]:bg-brand-leaf">
+              <label class="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full border border-garis-input bg-white px-4 text-base font-semibold text-tinta transition-colors hover:border-brand-forest/50 has-[:checked]:border-brand-green has-[:checked]:bg-brand-leaf">
                 <input type="radio" name={q.id} value="no" class="h-5 w-5 accent-biru" />
                 Belum
               </label>
@@ -206,18 +207,18 @@ const reasons = [
           id="maps-result"
           role="status"
           aria-live="polite"
-          class="mt-2 hidden rounded-[16px] border border-brand-green/40 bg-brand-cream p-6 shadow-card lg:col-span-2"
+          class="mt-2 hidden rounded-[34px] border border-brand-green/40 bg-brand-cream p-6 shadow-card lg:col-span-2 sm:p-8"
         ></div>
       </form>
     </div>
   </section>
 
   <section class="relative bg-brand-cream">
-    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-24">
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-28">
       <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
         <div data-reveal>
-          <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">02 · Kenapa penting</p>
-          <h2 class="mt-3 max-w-[18ch] text-brand-ink">Kenapa tiap poin penting</h2>
+          <p class="eyebrow text-brand-forest">02 · Kenapa penting</p>
+          <h2 class="section-title mt-3 max-w-[18ch] text-brand-ink">Kenapa tiap poin penting</h2>
           <p class="mt-4 max-w-[48ch] text-base leading-relaxed text-redup">
             Google mempertimbangkan relevansi, jarak, dan kejelasan informasi profil. Melengkapi informasi dasar
             dengan jujur membantu calon pembeli memutuskan untuk menghubungi atau mengunjungi usaha Anda.
@@ -227,12 +228,12 @@ const reasons = [
         <div
           data-reveal
           data-reveal-delay="0.06"
-          class="rounded-[16px] border border-brand-line/70 bg-white p-6 shadow-card sm:p-8"
+          class="rounded-[34px] border border-brand-line/70 bg-white p-6 shadow-card sm:p-8"
         >
           <div class="divide-y divide-brand-line/70">
             {reasons.map((reason) => (
               <div class="flex items-start gap-4 py-5 first:pt-0 last:pb-0">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-brand-leaf text-brand-forest">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[16px] bg-brand-leaf text-brand-forest">
                   <Icon name={reason.icon} class="h-5 w-5" />
                 </span>
                 <div>
@@ -248,18 +249,18 @@ const reasons = [
   </section>
 
   <section class="relative bg-white">
-    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-24">
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-28">
       <div
         data-reveal
-        class="flex flex-col gap-6 rounded-[16px] border border-brand-line/70 bg-brand-cream/60 p-6 shadow-card sm:p-8 md:flex-row md:items-center md:justify-between"
+        class="flex flex-col gap-7 rounded-[34px] bg-brand-forest p-7 text-white shadow-lift sm:p-9 md:flex-row md:items-center md:justify-between"
       >
         <div class="flex items-start gap-4">
-          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-white text-brand-forest shadow-card">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] bg-white/10 text-brand-green">
             <Icon name="store" class="h-6 w-6" />
           </span>
           <div>
-            <h2 class="text-2xl font-extrabold tracking-tight text-brand-ink">Belum terdaftar di Maps</h2>
-            <p class="mt-2 max-w-[58ch] text-base leading-relaxed text-redup">
+            <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Belum terdaftar di Maps</h2>
+            <p class="mt-2 max-w-[58ch] text-base leading-relaxed text-white/75">
               Google hanya menerima usaha dengan lokasi fisik yang bisa dikunjungi pelanggan atau usaha jasa yang
               mendatangi lokasi pelanggan. Jika Anda hanya berjualan online tanpa tatap muka, fokuskan kehadiran
               lewat website atau media sosial.
@@ -267,11 +268,11 @@ const reasons = [
           </div>
         </div>
         <div class="flex shrink-0 flex-col gap-3 sm:flex-row md:flex-col xl:flex-row">
-          <Button href="/layanan/google-maps/" variant="secondary">
+          <Button href="/layanan/google-maps/" variant="primary">
             <Icon name="map-pin" class="h-4.5 w-4.5" />
             Pelajari Optimasi Google Maps
           </Button>
-          <Button href="/audit-seo-gratis/" variant="text">
+          <Button href="/audit-seo-gratis/" variant="outline-light">
             Sudah punya website? Audit SEO Gratis
             <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
           </Button>
@@ -280,28 +281,15 @@ const reasons = [
     </div>
   </section>
 
-  <section class="on-dark relative overflow-hidden bg-deep py-16 text-white md:py-24">
-    <div class="relative mx-auto max-w-[1180px] px-4 sm:px-6">
-      <div
-        data-reveal
-        class="flex flex-col gap-6 rounded-[16px] border border-white/10 bg-brand-forest p-7 sm:p-10 md:flex-row md:items-center md:justify-between"
-      >
-        <div>
-          <h2 class="max-w-[24ch] text-white">Ingin profil Google Maps dirapikan?</h2>
-          <p class="mt-3 max-w-[52ch] text-base leading-relaxed text-white/70">
-            Rapikan Profil Bisnis Google, kategori, jam buka, foto asli, dan aturan ulasan bersama NaikCari.
-          </p>
-        </div>
-        <div class="flex shrink-0 flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <Button href="/layanan/google-maps/" variant="primary">
-            Lihat Layanan Google Maps
-            <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
-          </Button>
-          <Button href="/kontak/" variant="outline-light">Tanya via Kontak</Button>
-        </div>
-      </div>
-    </div>
-  </section>
+  <CtaPanel
+    eyebrow="Rapikan profil usaha"
+    title="Ingin profil Google Maps dirapikan?"
+    body="Rapikan Profil Bisnis Google, kategori, jam buka, foto asli, dan aturan ulasan bersama NaikCari."
+    actions={[
+      { label: 'Lihat Layanan Google Maps', href: '/layanan/google-maps/', variant: 'primary', icon: 'arrow-right' },
+      { label: 'Tanya via Kontak', href: '/kontak/', variant: 'outline-light', icon: 'message-circle' },
+    ]}
+  />
 
   <script>
     const form = document.getElementById('maps-check-form') as HTMLFormElement | null;

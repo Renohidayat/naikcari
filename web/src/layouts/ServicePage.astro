@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import Button from '../components/Button.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
-import WaveDivider from '../components/WaveDivider.astro';
+import CtaPanel from '../components/CtaPanel.astro';
 import { breadcrumbJsonLd, serviceJsonLd } from '../lib/seo';
 
 export interface Section {
@@ -92,13 +92,13 @@ const faqBg = sections.length % 2 === 0 ? 'bg-brand-cream' : 'bg-white';
 
       <div class="mt-8 grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
         <div>
-          <p class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white/80 sm:text-sm">
+          <p class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white/85 sm:text-sm">
             <span class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-green text-brand-ink">
               <Icon name={serviceIcon} class="h-3.5 w-3.5" strokeWidth={2.25} />
             </span>
             Layanan NaikCari
           </p>
-          <h1 class="mt-5 max-w-[22ch] text-[clamp(2.05rem,4vw+0.9rem,3.5rem)] leading-[1.08] font-extrabold tracking-[-0.025em] text-white">
+          <h1 class="page-title mt-6 max-w-[20ch] text-white">
             {h1}
           </h1>
           <p class="mt-5 max-w-[58ch] text-base leading-relaxed text-white/70 sm:text-lg">{lead}</p>
@@ -111,14 +111,14 @@ const faqBg = sections.length % 2 === 0 ? 'bg-brand-cream' : 'bg-white';
           </div>
         </div>
 
-        <div class="rounded-[16px] border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm sm:p-6">
-          <p class="text-xs font-extrabold tracking-[0.18em] text-brand-green uppercase">Isi halaman</p>
+        <div class="rounded-[32px] border border-white/10 bg-white/[0.06] p-5 backdrop-blur-sm sm:p-6">
+          <p class="eyebrow text-brand-green">Isi halaman</p>
           <ol class="mt-4 space-y-1.5">
             {sections.map((section, idx) => (
               <li>
                 <a
                   href={`#bagian-${idx + 1}`}
-                  class="flex min-h-11 items-center gap-3 rounded-[10px] px-3 text-sm font-semibold text-white/75 transition-colors hover:bg-white/5 hover:text-white"
+                  class="flex min-h-11 items-center gap-3 rounded-[16px] px-3 text-sm font-semibold text-white/75 transition-colors hover:bg-white/5 hover:text-white"
                 >
                   <span class="text-xs font-extrabold text-brand-green">{String(idx + 1).padStart(2, '0')}</span>
                   {section.heading}
@@ -128,7 +128,7 @@ const faqBg = sections.length % 2 === 0 ? 'bg-brand-cream' : 'bg-white';
             <li>
               <a
                 href="#faq"
-                class="flex min-h-11 items-center gap-3 rounded-[10px] px-3 text-sm font-semibold text-white/75 transition-colors hover:bg-white/5 hover:text-white"
+                class="flex min-h-11 items-center gap-3 rounded-[16px] px-3 text-sm font-semibold text-white/75 transition-colors hover:bg-white/5 hover:text-white"
               >
                 <span class="text-xs font-extrabold text-brand-green">?</span>
                 Pertanyaan umum
@@ -140,20 +140,18 @@ const faqBg = sections.length % 2 === 0 ? 'bg-brand-cream' : 'bg-white';
     </div>
   </section>
 
-  <WaveDivider from="ink" to="cream" />
-
   {sections.map((section, idx) => (
     <section
       id={`bagian-${idx + 1}`}
       class:list={['relative', idx % 2 === 0 ? 'bg-brand-cream' : 'bg-white']}
     >
-      <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-24">
+      <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-28">
         <div class="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
           <div data-reveal class="lg:sticky lg:top-28 lg:self-start">
-            <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">
+            <p class="eyebrow text-brand-forest">
               Bagian {String(idx + 1).padStart(2, '0')}
             </p>
-            <h2 class:list={['mt-3 text-brand-ink', idx % 2 === 0 ? 'max-w-[20ch]' : 'max-w-[24ch]']}>
+            <h2 class:list={['section-title mt-3 text-brand-ink', idx % 2 === 0 ? 'max-w-[18ch]' : 'max-w-[20ch]']}>
               {section.heading}
             </h2>
             {section.intro && <p class="mt-4 max-w-[40ch] text-base leading-relaxed text-redup">{section.intro}</p>}
@@ -163,9 +161,10 @@ const faqBg = sections.length % 2 === 0 ? 'bg-brand-cream' : 'bg-white';
             data-reveal
             data-reveal-delay="0.06"
             class:list={[
+              'rounded-[34px] p-6 sm:p-8',
               idx % 2 === 0
-                ? 'rounded-[16px] border border-brand-line/70 bg-white p-6 shadow-card sm:p-8'
-                : 'border-l-2 border-brand-forest/25 pl-5 sm:pl-7',
+                ? 'border border-brand-line/70 bg-white shadow-card'
+                : 'border border-brand-line/60 bg-brand-cream/70',
             ]}
           >
             {section.body?.map((p) => (
@@ -175,7 +174,7 @@ const faqBg = sections.length % 2 === 0 ? 'bg-brand-cream' : 'bg-white';
               <ul class:list={['space-y-3.5', section.body?.length && 'mt-5']}>
                 {section.items.map((item) => (
                   <li class="flex items-start gap-3 text-[0.98rem] leading-relaxed text-brand-ink">
-                    <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-green/20 text-brand-forest">
+                    <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-leaf text-brand-forest">
                       <Icon name="check" class="h-3.5 w-3.5" strokeWidth={2.5} />
                     </span>
                     <span class="max-w-[62ch]">{item}</span>
@@ -189,25 +188,25 @@ const faqBg = sections.length % 2 === 0 ? 'bg-brand-cream' : 'bg-white';
     </section>
   ))}
 
-  <section id="faq" class:list={['relative', faqBg]}>
-    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-24">
+  <section id="faq" class:list={['relative scroll-mt-24', faqBg]}>
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-28">
       <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
         <div data-reveal>
-          <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">Pertanyaan umum</p>
-          <h2 class="mt-3 max-w-[16ch] text-brand-ink">Pertanyaan yang sering diajukan.</h2>
+          <p class="eyebrow text-brand-forest">Pertanyaan umum</p>
+          <h2 class="section-title mt-3 max-w-[16ch] text-brand-ink">Pertanyaan yang sering diajukan.</h2>
           <p class="mt-4 max-w-[38ch] text-base leading-relaxed text-redup">
             Belum menemukan jawaban? Sampaikan pertanyaan Anda lewat halaman Kontak.
           </p>
         </div>
 
-        <div data-reveal data-reveal-delay="0.06" class="flex flex-col">
+        <div data-reveal data-reveal-delay="0.06" class="flex flex-col gap-3">
           {faqs.map((item) => (
-            <details class="group border-b border-brand-line/80 py-1 last:border-b-0">
-              <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-base font-bold text-brand-ink [&::-webkit-details-marker]:hidden">
+            <details class="group rounded-[24px] border border-brand-line/80 bg-white px-5 py-1 sm:px-6">
+              <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-base font-extrabold tracking-tight text-brand-ink [&::-webkit-details-marker]:hidden sm:text-lg">
                 <span>{item.q}</span>
                 <span
                   aria-hidden="true"
-                  class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-leaf text-brand-forest transition-transform duration-200 group-open:rotate-45"
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-cream text-brand-forest transition-transform duration-300 group-open:rotate-45"
                 >
                   <Icon name="plus" class="h-4 w-4" strokeWidth={2.5} />
                 </span>
@@ -220,32 +219,17 @@ const faqBg = sections.length % 2 === 0 ? 'bg-brand-cream' : 'bg-white';
     </div>
   </section>
 
-  <section class="on-dark relative overflow-hidden bg-deep py-16 text-white md:py-24">
-    <div class="relative mx-auto max-w-[1180px] px-4 sm:px-6">
-      <div
-        data-reveal
-        class="flex flex-col gap-6 rounded-[16px] border border-white/10 bg-brand-forest p-7 sm:p-10 md:flex-row md:items-center md:justify-between"
-      >
-        <div>
-          <h2 class="max-w-[24ch] text-white">Siap merapikan kehadiran online usaha Anda?</h2>
-          <p class="mt-3 max-w-[52ch] text-base leading-relaxed text-white/70">
-            Mulai dari pengecekan gratis atau lihat paket yang sesuai kebutuhan usaha Anda.
-          </p>
-          <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <Button href={primaryCta.href} variant="primary">
-              {primaryCta.label}
-              <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
-            </Button>
-            {relatedLinks.map((link) => (
-              <Button href={link.href} variant="outline-light">{link.label}</Button>
-            ))}
-          </div>
-        </div>
-        <div class="hidden shrink-0 rounded-[16px] border border-white/10 bg-brand-ink/50 p-5 sm:block">
-          <Icon name={serviceIcon} class="h-8 w-8 text-brand-green" />
-          <p class="mt-3 max-w-[18ch] text-sm font-bold text-white">Dikerjakan online untuk UMKM Indonesia.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <CtaPanel
+    eyebrow="Mulai dari langkah kecil"
+    title="Siap merapikan kehadiran online usaha Anda?"
+    body="Mulai dari pengecekan gratis atau lihat paket yang sesuai kebutuhan usaha Anda."
+    actions={[
+      { label: primaryCta.label, href: primaryCta.href, variant: 'primary', icon: 'arrow-right' },
+      ...relatedLinks.map((link) => ({
+        label: link.label,
+        href: link.href,
+        variant: 'outline-light' as const,
+      })),
+    ]}
+  />
 </BaseLayout>

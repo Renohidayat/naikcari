@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
+import CtaPanel from '../../components/CtaPanel.astro';
 import { breadcrumbJsonLd } from '../../lib/seo';
 
 const site = Astro.site ?? new URL('https://naikcari.id');
@@ -72,17 +73,15 @@ const aiCards = [
             <span class="h-1.5 w-1.5 rounded-full bg-brand-green" aria-hidden="true"></span>
             Tentang NaikCari
           </p>
-          <h1 class="mt-5 max-w-[20ch] text-brand-ink">Tentang NaikCari</h1>
+          <h1 class="page-title mt-6 max-w-[16ch] text-brand-ink">Tentang NaikCari</h1>
           <p class="mt-5 max-w-[56ch] text-base leading-relaxed text-redup sm:text-lg">
             NaikCari adalah layanan SEO berbasis AI dan pembuatan website untuk UMKM Indonesia. Seluruh pekerjaan
             dilakukan secara online dengan rincian kerja yang bisa diperiksa.
           </p>
-          <ul class="mt-7 flex flex-col gap-2.5 text-sm font-semibold text-brand-ink sm:flex-row sm:flex-wrap sm:gap-x-5 sm:gap-y-2">
+          <ul class="mt-7 flex flex-wrap gap-2.5">
             {heroPoints.map((point) => (
-              <li class="flex items-center gap-2">
-                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-leaf text-brand-forest">
-                  <Icon name="check" class="h-3 w-3" strokeWidth={2.75} />
-                </span>
+              <li class="chip border border-brand-line bg-white/80 text-brand-forest">
+                <Icon name="circle-check" class="h-4 w-4 text-brand-green" />
                 {point}
               </li>
             ))}
@@ -92,13 +91,13 @@ const aiCards = [
         <aside
           data-reveal
           data-reveal-delay="0.08"
-          class="rounded-[16px] border border-brand-line/70 bg-white p-5 shadow-lift sm:p-6"
+          class="rounded-[34px] border border-brand-line/70 bg-white p-6 shadow-lift sm:p-7"
         >
-          <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">Ringkasan singkat</p>
-          <ul class="mt-3 divide-y divide-brand-line/60">
+          <p class="eyebrow text-brand-forest">Ringkasan singkat</p>
+          <ul class="mt-4 divide-y divide-brand-line/60">
             {summaryItems.map((item) => (
-              <li class="flex items-start gap-3.5 py-3.5 first:pt-0 last:pb-0">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-brand-leaf text-brand-forest">
+              <li class="flex items-start gap-3.5 py-4 first:pt-0 last:pb-0">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[16px] bg-brand-leaf text-brand-forest">
                   <Icon name={item.icon} class="h-5 w-5" />
                 </span>
                 <span>
@@ -114,18 +113,18 @@ const aiCards = [
   </section>
 
   <section class="relative bg-white">
-    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-24">
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-28">
       <div data-reveal>
-        <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">01 · Pengelola</p>
-        <h2 class="mt-3 max-w-[20ch] text-brand-ink">Orang di balik NaikCari</h2>
+        <p class="eyebrow text-brand-forest">01 · Pengelola</p>
+        <h2 class="section-title mt-3 max-w-[20ch] text-brand-ink">Orang di balik NaikCari</h2>
       </div>
 
       <article
         data-reveal
-        class="mt-8 grid gap-6 rounded-[16px] border border-brand-line/70 bg-white p-6 shadow-card sm:p-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10"
+        class="mt-10 grid gap-7 rounded-[34px] border border-brand-line/70 bg-brand-cream/50 p-6 shadow-card sm:p-9 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12"
       >
         <div class="flex flex-col">
-          <span class="flex h-12 w-12 items-center justify-center rounded-[12px] bg-brand-leaf text-brand-forest">
+          <span class="flex h-12 w-12 items-center justify-center rounded-[16px] bg-brand-leaf text-brand-forest">
             <Icon name="user" class="h-6 w-6" />
           </span>
           <h3 class="mt-5 text-xl font-extrabold tracking-tight text-brand-ink sm:text-2xl">
@@ -138,7 +137,7 @@ const aiCards = [
 
         <div class="border-t border-brand-line/70 pt-6 lg:border-t-0 lg:border-l lg:border-brand-line/70 lg:pt-0 lg:pl-10">
           <div class="flex items-center gap-3">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-brand-cream text-brand-forest">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-white text-brand-forest shadow-card">
               <Icon name="file-check" class="h-5 w-5" />
             </span>
             <h3 class="text-xl font-extrabold tracking-tight text-brand-ink">Status badan usaha</h3>
@@ -162,74 +161,80 @@ const aiCards = [
   </section>
 
   <section class="relative bg-brand-cream">
-    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-24">
-      <div data-reveal class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-28">
+      <div data-reveal class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
-          <p class="text-xs font-extrabold tracking-[0.18em] text-brand-forest uppercase">02 · Cara kerja</p>
-          <h2 class="mt-3 max-w-[22ch] text-brand-ink">Cara kerja dan penggunaan AI</h2>
+          <p class="eyebrow text-brand-forest">02 · Cara kerja</p>
+          <h2 class="section-title mt-3 max-w-[20ch] text-brand-ink">Cara kerja dan penggunaan AI</h2>
         </div>
         <p class="max-w-[42ch] text-base leading-relaxed text-redup">
           AI dipakai untuk mempercepat pekerjaan, bukan untuk mengarang hasil atau janji.
         </p>
       </div>
 
-      <div class="mt-9 grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+      <div class="mt-12 grid gap-5 lg:grid-cols-2">
         {aiCards.map((card, i) => (
           <article
             data-reveal
             data-reveal-delay={String(i * 0.08)}
             class:list={[
-              'flex flex-col',
-              i === 0
-                ? 'rounded-[16px] border border-brand-line/70 bg-white p-6 shadow-card sm:p-7'
-                : 'border-l-2 border-brand-forest/25 pl-5 sm:pl-7 lg:pt-2',
+              'flex flex-col rounded-[34px] p-7 shadow-[0_24px_50px_-34px_rgba(7,19,11,0.4)] sm:p-9',
+              i === 0 ? 'bg-white text-brand-ink' : 'bg-brand-forest text-white',
             ]}
           >
             <span
               class:list={[
-                'flex h-12 w-12 items-center justify-center rounded-[12px]',
-                i === 0 ? 'bg-brand-leaf text-brand-forest' : 'bg-white text-brand-forest shadow-card',
+                'flex h-12 w-12 items-center justify-center rounded-[16px]',
+                i === 0 ? 'bg-brand-leaf text-brand-forest' : 'bg-white/10 text-brand-green',
               ]}
             >
               <Icon name={card.icon} class="h-6 w-6" />
             </span>
-            <h3 class="mt-5 text-xl font-extrabold tracking-tight text-brand-ink">{card.title}</h3>
-            <p class="mt-2 max-w-[56ch] text-[0.98rem] leading-relaxed text-redup">{card.body}</p>
+            <h3 class:list={['mt-5 text-2xl font-extrabold tracking-tight', i === 0 ? 'text-brand-ink' : 'text-white']}>
+              {card.title}
+            </h3>
+            <p class:list={['mt-3 max-w-[56ch] text-[0.98rem] leading-relaxed', i === 0 ? 'text-redup' : 'text-white/75']}>
+              {card.body}
+            </p>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="on-dark relative overflow-hidden bg-deep text-white">
-    <div class="relative mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-24">
-      <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-        <div data-reveal>
-          <p class="text-xs font-extrabold tracking-[0.18em] text-brand-green uppercase">03 · Batas kerja</p>
-          <h2 class="mt-3 max-w-[18ch] text-white">Yang tidak kami lakukan</h2>
-          <p class="mt-4 max-w-[42ch] text-base leading-relaxed text-white/65">
-            Ada beberapa hal yang tidak akan kami lakukan meskipun terlihat mempermudah promosi.
-          </p>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Button href="/audit-seo-gratis/" variant="primary">
-              Audit SEO Gratis
-              <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
-            </Button>
-            <Button href="/kontak/" variant="outline-light">Hubungi NaikCari</Button>
+  <section class="relative bg-white">
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-28">
+      <div class="on-dark relative overflow-hidden rounded-[40px] bg-deep p-7 text-white sm:p-10 md:p-12">
+        <div class="relative grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+          <div data-reveal>
+            <p class="eyebrow text-brand-green">03 · Batas kerja</p>
+            <h2 class="section-title mt-3 max-w-[18ch] text-white">Yang tidak kami lakukan</h2>
+            <p class="mt-4 max-w-[42ch] text-base leading-relaxed text-white/65">
+              Ada beberapa hal yang tidak akan kami lakukan meskipun terlihat mempermudah promosi.
+            </p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button href="/audit-seo-gratis/" variant="primary">
+                Audit SEO Gratis
+                <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
+              </Button>
+              <Button href="/kontak/" variant="outline-light">Hubungi NaikCari</Button>
+            </div>
           </div>
-        </div>
 
-        <ul data-reveal data-reveal-delay="0.08" class="divide-y divide-white/10 border-y border-white/10">
-          {neverList.map((item) => (
-            <li class="flex items-start gap-3.5 py-4 sm:py-5">
-              <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-green/15 text-brand-green">
-                <Icon name="circle-x" class="h-4 w-4" />
-              </span>
-              <span class="max-w-[58ch] text-[0.98rem] leading-relaxed text-white/85">{item}</span>
-            </li>
-          ))}
-        </ul>
+          <ul data-reveal data-reveal-delay="0.08" class="divide-y divide-white/10 rounded-[28px] border border-white/10 bg-white/[0.04] px-5 sm:px-7">
+            {neverList.map((item) => (
+              <li class="flex items-start gap-3.5 py-4 sm:py-5">
+                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-green/15 text-brand-green">
+                  <Icon name="circle-x" class="h-4 w-4" />
+                </span>
+                <span class="max-w-[58ch] text-[0.98rem] leading-relaxed text-white/85">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   </section>
+
+  <CtaPanel />
 </BaseLayout>

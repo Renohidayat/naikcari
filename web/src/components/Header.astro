@@ -11,7 +11,7 @@ const navLinks = [
 ];
 ---
 
-<header class="on-dark sticky top-0 z-40 border-b border-white/10 bg-brand-ink/90 backdrop-blur-md">
+<header class="on-dark sticky top-0 z-40 border-b border-white/10 bg-brand-ink/95 backdrop-blur-md">
   <div class="mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
     <a href="/" class="inline-flex min-h-12 items-center gap-2.5" aria-label="Beranda NaikCari">
       <span class="flex h-9 w-9 items-center justify-center rounded-[10px] bg-brand-green text-brand-ink">
@@ -31,7 +31,15 @@ const navLinks = [
           {item.label}
         </a>
       ))}
-      <Button href="/audit-seo-gratis/" variant="primary" class="ml-2 px-5">Audit Gratis</Button>
+      <a
+        href="/kontak/"
+        aria-label="Chat WhatsApp NaikCari. Nomor WhatsApp: [ISI: nomor WhatsApp usaha]"
+        title="WhatsApp: [ISI: nomor WhatsApp usaha]"
+        class="ml-1 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-brand-green/60 hover:bg-white/5 hover:text-white"
+      >
+        <Icon name="message-circle" class="h-5 w-5" />
+      </a>
+      <Button href="/audit-seo-gratis/" variant="primary" class="ml-1 px-5">Audit Gratis</Button>
     </nav>
 
     <details class="relative lg:hidden" data-mobile-menu>
@@ -41,21 +49,25 @@ const navLinks = [
       </summary>
       <nav
         aria-label="Navigasi ponsel"
-        class="absolute top-full right-0 z-50 mt-2 w-64 rounded-[16px] border border-white/10 bg-[#0d1f14] p-3 shadow-float"
+        class="absolute top-full right-0 z-50 mt-2 w-[min(18rem,calc(100vw-2rem))] rounded-[24px] border border-white/10 bg-[#0d1f14] p-3 shadow-float"
       >
         <ul class="flex flex-col gap-1">
           {navLinks.map((item) => (
             <li>
               <a
                 href={item.href}
-                class="flex min-h-12 items-center rounded-xl px-3 text-base font-semibold text-white/85 transition-colors hover:bg-white/5 hover:text-white"
+                class="flex min-h-12 items-center rounded-[16px] px-3 text-base font-semibold text-white/85 transition-colors hover:bg-white/5 hover:text-white"
               >
                 {item.label}
               </a>
             </li>
           ))}
         </ul>
-        <div class="mt-2 border-t border-white/10 pt-3">
+        <div class="mt-2 grid gap-2 border-t border-white/10 pt-3">
+          <Button href="/kontak/" variant="outline-light" class="w-full">
+            <Icon name="message-circle" class="h-5 w-5" />
+            Chat WhatsApp
+          </Button>
           <Button href="/audit-seo-gratis/" variant="primary" class="w-full">Audit Gratis</Button>
         </div>
       </nav>

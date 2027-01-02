@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
 ---
 
 <BaseLayout
@@ -8,15 +9,33 @@ import Button from '../components/Button.astro';
   description="Halaman yang Anda cari tidak tersedia atau telah dipindahkan."
   noindex={true}
 >
-  <section class="mx-auto max-w-[1180px] px-4 py-20 sm:px-6">
-    <p class="text-sm font-bold text-biru">404</p>
-    <h1 class="mt-2 max-w-[18ch] text-tinta">Halaman tidak ditemukan</h1>
-    <p class="mt-4 max-w-[55ch] text-lg text-redup">
-      Alamat yang Anda buka mungkin salah ketik, sudah dihapus, atau dipindahkan.
-    </p>
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-      <Button href="/" variant="primary">Kembali ke Beranda</Button>
-      <Button href="/layanan/" variant="secondary">Lihat Layanan</Button>
+  <section class="relative overflow-hidden bg-hero-cream">
+    <div class="relative mx-auto max-w-[1180px] px-4 py-20 sm:px-6 md:py-28">
+      <div class="max-w-[640px]">
+        <p class="inline-flex items-center gap-2 rounded-full border border-brand-line bg-white px-3.5 py-1.5 text-xs font-extrabold tracking-wide text-brand-forest sm:text-sm">
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-green" aria-hidden="true"></span>
+          Tautan tidak tersedia
+        </p>
+        <p class="mt-8 text-[clamp(4rem,10vw+1rem,7.5rem)] leading-none font-extrabold tracking-[-0.05em] text-brand-green">
+          404
+        </p>
+        <h1 class="page-title mt-4 max-w-[14ch] text-tinta">Halaman tidak ditemukan</h1>
+        <p class="mt-5 max-w-[55ch] text-base leading-relaxed text-redup sm:text-lg">
+          Alamat yang Anda buka mungkin salah ketik, sudah dihapus, atau dipindahkan.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button href="/" variant="primary">
+            Kembali ke Beranda
+            <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
+          </Button>
+          <Button href="/layanan/" variant="secondary">Lihat Layanan</Button>
+        </div>
+      </div>
+
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-36 -bottom-40 hidden h-[420px] w-[420px] rounded-full bg-hero-orb opacity-70 lg:block"
+      ></div>
     </div>
   </section>
 </BaseLayout>
