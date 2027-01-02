@@ -1,0 +1,30 @@
+---
+export interface Props {
+  /** Warna section gelap sebelumnya. */
+  from?: 'ink' | 'forest';
+  /** Warna section terang berikutnya; isi lengkungan mengikuti warna ini. */
+  to?: 'cream' | 'white';
+  class?: string;
+}
+
+const { from = 'ink', to = 'cream', class: className = '' } = Astro.props;
+
+const fromClass = from === 'forest' ? 'bg-brand-forest' : 'bg-brand-ink';
+const fillClass = to === 'white' ? 'text-white' : 'text-brand-cream';
+---
+
+<div
+  aria-hidden="true"
+  data-wave
+  class:list={['pointer-events-none relative -mt-px w-full select-none overflow-hidden leading-[0]', fromClass, className]}
+>
+  <svg
+    class:list={['block h-7 w-full sm:h-10 md:h-12', fillClass]}
+    viewBox="0 0 1440 80"
+    preserveAspectRatio="none"
+    fill="currentColor"
+    focusable="false"
+  >
+    <path d="M0 46 C 240 70 420 22 720 40 C 1020 58 1200 22 1440 40 L 1440 80 L 0 80 Z"></path>
+  </svg>
+</div>

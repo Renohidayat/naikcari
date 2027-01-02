@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import CtaPanel from '../../components/CtaPanel.astro';
 import { breadcrumbJsonLd } from '../../lib/seo';
 
 const site = Astro.site ?? new URL('https://naikcari.id');
@@ -62,48 +64,56 @@ const oneTimeServices = [
     billing: 'Sekali bayar',
     price: '[ISI: harga pembuatan website]',
     href: '/layanan/pembuatan-website/',
+    icon: 'panels-top-left' as const,
   },
   {
     name: 'Landing Page',
     billing: 'Sekali bayar',
     price: '[ISI: harga landing page]',
     href: '/layanan/landing-page/',
+    icon: 'mouse-pointer-click' as const,
   },
   {
     name: 'Optimasi Google Maps',
     billing: 'Sekali bayar',
     price: '[ISI: harga Google Maps]',
     href: '/layanan/google-maps/',
+    icon: 'map-pin' as const,
   },
   {
     name: 'Optimasi Marketplace',
     billing: 'Sekali bayar',
     price: '[ISI: harga marketplace]',
     href: '/layanan/optimasi-marketplace/',
+    icon: 'store' as const,
   },
   {
     name: 'Batch Artikel SEO',
     billing: 'Per paket ([ISI: jumlah])',
     price: '[ISI: harga artikel SEO]',
     href: '/layanan/artikel-seo/',
+    icon: 'file-text' as const,
   },
   {
     name: 'Konten Media Sosial',
     billing: 'Per bulan',
     price: '[ISI: harga konten sosmed]',
     href: '/layanan/konten-sosmed/',
+    icon: 'megaphone' as const,
   },
   {
     name: 'Maintenance & Hosting',
     billing: 'Per bulan / tahun',
     price: '[ISI: harga maintenance]',
     href: '/layanan/maintenance-hosting/',
+    icon: 'server-cog' as const,
   },
   {
     name: 'Chatbot WhatsApp AI',
     billing: 'Setup + biaya pihak ketiga',
     price: '[ISI: harga setup chatbot]',
     href: '/layanan/chatbot-whatsapp/',
+    icon: 'bot' as const,
   },
 ];
 
@@ -113,13 +123,22 @@ const customProjects = [
     desc: 'Sistem kasir/order, booking, dashboard internal, atau aplikasi Android/iOS sesuai kebutuhan dan daftar fitur yang disepakati.',
     price: 'Mulai dari [ISI: harga aplikasi] / sesuai fitur',
     href: '/layanan/pembuatan-aplikasi/',
+    icon: 'smartphone' as const,
   },
   {
     name: 'Website Custom Kompleks',
     desc: 'Website dengan integrasi khusus, katalog besar, atau alur pemesanan khusus di luar paket UMKM standar.',
     price: 'Sesuai kebutuhan',
     href: '/layanan/pembuatan-website/',
+    icon: 'layers' as const,
   },
+];
+
+const otherCosts = [
+  'Domain, hosting, server aplikasi, dan database pihak ketiga atas nama Anda.',
+  'Biaya akun Google Play Store / Apple App Store bila merilis aplikasi mobile.',
+  'Biaya server/VPS, platform no-code (bila dipakai), atau pemakaian AI pihak ketiga untuk menjalankan chatbot.',
+  'Iklan berbayar (Google Ads, Meta Ads) tidak termasuk dalam layanan NaikCari.',
 ];
 
 const faqs = [
@@ -140,6 +159,66 @@ const faqs = [
     a: 'Ketentuan lengkap mengikuti Kebijakan Refund: [ISI: aturan refund].',
   },
 ];
+
+const heroPicks = [
+  {
+    icon: 'layers' as const,
+    title: 'Paket bulanan',
+    body: 'Perbaikan dan laporan rutin, tanpa potongan otomatis.',
+  },
+  {
+    icon: 'file-check' as const,
+    title: 'Layanan satuan',
+    body: 'Website, Maps, artikel, atau marketplace sekali bayar.',
+  },
+  {
+    icon: 'app-window' as const,
+    title: 'Proyek custom',
+    body: 'Aplikasi dan website dengan kebutuhan khusus.',
+  },
+];
+
+const cellClass = (value: string) =>
+  value === 'Ya'
+    ? 'font-bold text-brand-forest'
+    : value === 'Tidak'
+      ? 'text-redup/70'
+      : value.startsWith('[ISI')
+        ? 'font-semibold text-brand-forest'
+        : 'text-redup';
+
+const planTone = [
+  {
+    card: 'bg-white text-brand-ink',
+    audience: 'text-redup',
+    priceBox: 'bg-brand-cream',
+    price: 'text-brand-ink',
+    sub: 'text-redup',
+    item: 'text-brand-ink',
+    check: 'bg-brand-leaf text-brand-forest',
+    button: 'secondary' as 'primary' | 'secondary',
+  },
+  {
+    card: 'bg-brand-forest text-white',
+    audience: 'text-white/70',
+    priceBox: 'bg-white/10',
+    price: 'text-white',
+    sub: 'text-white/60',
+    item: 'text-white/90',
+    check: 'bg-brand-green text-brand-ink',
+    button: 'primary' as 'primary' | 'secondary',
+  },
+  {
+    card: 'bg-brand-sage text-brand-ink',
+    audience: 'text-redup',
+    priceBox: 'bg-white/70',
+    price: 'text-brand-ink',
+    sub: 'text-redup',
+    item: 'text-brand-ink',
+    check: 'bg-white text-brand-forest',
+    button: 'secondary' as 'primary' | 'secondary',
+  },
+];
 ---
 
 <BaseLayout
@@ -147,91 +226,301 @@ const faqs = [
   description="Lihat harga paket bulanan SEO, layanan satuan sekali bayar, dan proyek custom pembuatan aplikasi beserta perbandingan isi dan biaya lain."
   jsonLd={jsonLd}
 >
-  <section class="bg-kabut">
-    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-16">
-      <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Harga' }]} />
-      <h1 class="mt-4 max-w-[22ch] text-tinta">Harga layanan NaikCari</h1>
-      <p class="mt-4 max-w-[65ch] text-lg text-redup">
-        Dibagi tiga agar mudah dipilih: paket bulanan SEO, layanan satuan/sekali bayar, dan proyek custom seperti pembuatan aplikasi. Seluruh nominal di bawah masih menunggu pengisian resmi melalui database/panel admin sebelum transaksi dibuka.
-      </p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <Button href="/audit-seo-gratis/" variant="primary">Audit SEO Gratis</Button>
-        <Button href="/kontak/" variant="secondary">Minta Estimasi</Button>
+  <section class="on-dark relative isolate overflow-hidden bg-hero-beam text-white">
+    <div class="relative mx-auto flex w-full max-w-[1180px] flex-col justify-center px-4 pt-10 pb-16 sm:px-6 md:pt-14 md:pb-24 lg:min-h-[640px]">
+      <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Harga' }]} tone="dark" />
+
+      <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-12">
+        <div>
+          <p class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white/85 sm:text-sm">
+            <span class="h-1.5 w-1.5 rounded-full bg-brand-green" aria-hidden="true"></span>
+            Harga &amp; paket NaikCari
+          </p>
+          <h1 class="page-title mt-6 max-w-[15ch] text-white">
+            Harga layanan NaikCari.
+          </h1>
+        </div>
+
+        <div class="lg:pb-1">
+          <p class="max-w-[52ch] text-base leading-relaxed text-white/70 sm:text-lg">
+            Dibagi tiga agar mudah dipilih: paket bulanan SEO, layanan satuan sekali bayar, dan proyek
+            custom seperti pembuatan aplikasi. Nominal bertanda [ISI] belum final dan belum dipakai untuk
+            transaksi.
+          </p>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <Button href="/audit-seo-gratis/" variant="primary">
+              Audit SEO Gratis
+              <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
+            </Button>
+            <Button href="/kontak/" variant="outline-light">Minta Estimasi</Button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 border-t border-white/10 pt-7">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <p class="eyebrow text-brand-green">Tiga cara kerja sama</p>
+          <p class="inline-flex items-start gap-2 text-xs leading-relaxed text-white/55 sm:text-sm">
+            <Icon name="info" class="mt-0.5 h-4 w-4 shrink-0 text-brand-green" />
+            Nominal bertanda [ISI] belum final dan tidak dipakai untuk transaksi.
+          </p>
+        </div>
+        <ul class="mt-5 grid gap-3 md:grid-cols-3">
+          {heroPicks.map((pick) => (
+            <li class="flex items-start gap-3.5 rounded-[22px] border border-white/10 bg-white/[0.05] p-4 backdrop-blur-sm sm:p-5">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[16px] bg-brand-green/15 text-brand-green">
+                <Icon name={pick.icon} class="h-5 w-5" />
+              </span>
+              <span>
+                <span class="block text-sm font-extrabold text-white sm:text-base">{pick.title}</span>
+                <span class="mt-0.5 block text-xs leading-relaxed text-white/60 sm:text-sm">{pick.body}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-    <h2>1. Paket bulanan SEO</h2>
-    <p class="mt-2 max-w-[65ch] text-redup">
-      Bundel pekerjaan SEO rutin tanpa potongan otomatis. Cocok bila Anda ingin perbaikan dan laporan berkelanjutan.
-    </p>
-    <div class="mt-6 grid gap-6 md:grid-cols-3">
-      {monthlyPlans.map((plan) => (
-        <article class="flex flex-col rounded-[16px] border border-garis bg-white p-6">
-          <h3>{plan.name}</h3>
-          <p class="mt-2 text-base font-semibold text-redup">{plan.audience}</p>
-          <p class="mt-4 text-xl font-extrabold text-tinta">{plan.price}</p>
-          <p class="text-sm text-redup">per bulan (tanpa auto-debit)</p>
-          <ul class="mt-5 flex-1 list-disc space-y-2 pl-5 text-tinta">
-            {plan.highlights.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-          <div class="mt-6">
-            <Button href="/kontak/" variant="secondary" class="w-full">
-              Tanya paket {plan.name}
-            </Button>
-          </div>
-        </article>
-      ))}
-    </div>
+  <!-- 1. Paket bulanan -->
+  <section id="paket-bulanan" class="relative bg-brand-cream">
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-28">
+      <div data-reveal class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow text-brand-forest">01 · Paket bulanan</p>
+          <h2 class="section-title mt-3 max-w-[20ch] text-brand-ink">Paket bulanan SEO</h2>
+        </div>
+        <p class="max-w-[46ch] text-base leading-relaxed text-redup">
+          Bundel pekerjaan SEO rutin tanpa potongan otomatis. Cocok bila Anda ingin perbaikan dan laporan
+          berkelanjutan.
+        </p>
+      </div>
 
-    <h3 class="mt-10">Perbandingan paket bulanan</h3>
-    <div class="mt-4 overflow-x-auto rounded-[16px] border border-garis bg-white">
-      <table class="w-full min-w-[540px] border-collapse text-left text-base">
-        <thead>
-          <tr class="border-b border-garis bg-kabut">
-            <th class="px-4 py-3 font-bold text-tinta">Komponen</th>
-            <th class="px-4 py-3 font-bold text-tinta">Mulai</th>
-            <th class="px-4 py-3 font-bold text-tinta">Tumbuh</th>
-            <th class="px-4 py-3 font-bold text-tinta">Dominasi</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr class="border-b border-garis last:border-b-0">
-              <td class="px-4 py-3 font-semibold text-tinta">{row.feature}</td>
-              <td class="px-4 py-3 text-redup">{row.mulai}</td>
-              <td class="px-4 py-3 text-redup">{row.tumbuh}</td>
-              <td class="px-4 py-3 text-redup">{row.dominasi}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div class="mt-12 grid items-stretch gap-5 md:grid-cols-3">
+        {monthlyPlans.map((plan, i) => (
+          <article
+            data-reveal
+            data-reveal-delay={String(i * 0.07)}
+            class:list={[
+              'flex flex-col rounded-[34px] p-6 shadow-[0_30px_60px_-38px_rgba(7,19,11,0.45)] transition-shadow duration-300 hover:shadow-lift sm:p-8',
+              planTone[i].card,
+            ]}
+          >
+            <div class="flex items-center justify-between gap-3">
+              <h3 class:list={['text-2xl font-extrabold tracking-tight', i === 1 ? 'text-white' : 'text-brand-ink']}>
+                {plan.name}
+              </h3>
+              <span
+                class:list={[
+                  'flex h-11 w-11 items-center justify-center rounded-full',
+                  i === 1 ? 'bg-white/10 text-brand-green' : 'bg-white text-brand-forest',
+                ]}
+              >
+                <Icon name={i === 0 ? 'target' : i === 1 ? 'trending-up' : 'layers'} class="h-5 w-5" />
+              </span>
+            </div>
+            <p class:list={['mt-2 min-h-[3rem] text-sm font-semibold', planTone[i].audience]}>{plan.audience}</p>
+            <div class:list={['mt-4 rounded-[22px] px-4 py-3.5', planTone[i].priceBox]}>
+              <p class:list={['text-lg font-extrabold tracking-tight', planTone[i].price]}>{plan.price}</p>
+              <p class:list={['mt-0.5 text-xs font-semibold', planTone[i].sub]}>per bulan (tanpa auto-debit)</p>
+            </div>
+            <ul class="mt-5 flex-1 space-y-3">
+              {plan.highlights.map((item) => (
+                <li class:list={['flex items-start gap-2.5 text-[0.95rem] leading-relaxed', planTone[i].item]}>
+                  <span class:list={['mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full', planTone[i].check]}>
+                    <Icon name="check" class="h-3.5 w-3.5" strokeWidth={2.5} />
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-6">
+              <Button href="/kontak/" variant={planTone[i].button} class="w-full">
+                Tanya paket {plan.name}
+              </Button>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p data-reveal class="mt-6 text-sm text-redup">
+        Catatan: nominal, kuota, dan rincian paket bertanda [ISI] masih menunggu data resmi.
+      </p>
     </div>
   </section>
 
-  <section class="bg-kabut">
-    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-      <h2>2. Layanan satuan dan sekali bayar</h2>
-      <p class="mt-2 max-w-[65ch] text-redup">
-        Anda dapat memesan layanan tertentu secara terpisah sesuai kebutuhan tanpa harus mengambil paket bulanan SEO.
-      </p>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {oneTimeServices.map((item) => (
-          <article class="flex flex-col rounded-[16px] border border-garis bg-white p-5">
-            <h3 class="text-lg font-bold text-tinta">
-              <a href={item.href} class="hover:text-biru hover:underline">
-                {item.name}
-              </a>
+  <!-- Perbandingan paket -->
+  <section class="relative bg-white">
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-28">
+      <div data-reveal>
+        <p class="eyebrow text-brand-forest">Perbandingan</p>
+        <h2 class="section-title mt-3 max-w-[22ch] text-brand-ink">Perbandingan paket bulanan</h2>
+      </div>
+
+      <p class="mt-4 text-sm text-redup sm:hidden">Geser tabel ke samping untuk melihat semua kolom.</p>
+      <div
+        data-reveal
+        data-reveal-delay="0.06"
+        class="mt-6 overflow-x-auto rounded-[32px] border border-brand-line/80 bg-white shadow-card sm:mt-8"
+      >
+        <table class="w-full min-w-[580px] border-collapse text-left text-base">
+          <caption class="sr-only">Perbandingan fitur paket bulanan Mulai, Tumbuh, dan Dominasi</caption>
+          <thead>
+            <tr class="bg-brand-forest text-white">
+              <th scope="col" class="px-6 py-4 text-sm font-bold">Komponen</th>
+              <th scope="col" class="px-6 py-4 text-sm font-bold">Mulai</th>
+              <th scope="col" class="px-6 py-4 text-sm font-bold">Tumbuh</th>
+              <th scope="col" class="px-6 py-4 text-sm font-bold">Dominasi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr class="border-b border-brand-line/70 last:border-b-0">
+                <th scope="row" class="px-6 py-4 text-[0.95rem] font-semibold text-brand-ink">
+                  {row.feature}
+                </th>
+                <td class={`px-6 py-4 text-[0.95rem] ${cellClass(row.mulai)}`}>{row.mulai}</td>
+                <td class={`px-6 py-4 text-[0.95rem] ${cellClass(row.tumbuh)}`}>{row.tumbuh}</td>
+                <td class={`px-6 py-4 text-[0.95rem] ${cellClass(row.dominasi)}`}>{row.dominasi}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Layanan satuan -->
+  <section id="layanan-satuan" class="on-dark relative overflow-hidden bg-deep text-white">
+    <div class="relative mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-28">
+      <div data-reveal class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow text-brand-green">02 · Layanan satuan</p>
+          <h2 class="section-title mt-3 max-w-[22ch] text-white">Layanan satuan dan sekali bayar</h2>
+        </div>
+        <p class="max-w-[46ch] text-base leading-relaxed text-white/65">
+          Anda dapat memesan layanan tertentu secara terpisah sesuai kebutuhan tanpa harus mengambil paket
+          bulanan SEO.
+        </p>
+      </div>
+
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2">
+        {oneTimeServices.map((item, i) => (
+          <li
+            data-reveal
+            data-reveal-delay={String((i % 2) * 0.06)}
+            class="group flex items-start justify-between gap-5 rounded-[28px] border border-white/10 bg-white/[0.04] p-5 transition-colors duration-300 hover:border-brand-green/40 sm:p-6"
+          >
+            <div class="flex min-w-0 items-start gap-4">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] bg-brand-green/15 text-brand-green transition-colors duration-300 group-hover:bg-brand-green group-hover:text-brand-ink">
+                <Icon name={item.icon} class="h-5 w-5" />
+              </span>
+              <div class="min-w-0">
+                <h3 class="text-lg leading-snug font-extrabold tracking-tight text-white">
+                  <a href={item.href} class="underline-offset-4 hover:text-brand-green hover:underline">
+                    {item.name}
+                  </a>
+                </h3>
+                <p class="mt-1 text-xs font-semibold text-white/55">{item.billing}</p>
+                <p class="mt-2 text-[0.95rem] leading-snug font-extrabold text-white">{item.price}</p>
+              </div>
+            </div>
+            <a
+              href="/kontak/"
+              class="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-bold text-brand-green underline-offset-4 hover:text-white hover:underline"
+            >
+              Tanya
+              <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Proyek custom -->
+  <section id="proyek-custom" class="relative bg-brand-cream">
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-28">
+      <div data-reveal class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow text-brand-forest">03 · Proyek custom</p>
+          <h2 class="section-title mt-3 max-w-[22ch] text-brand-ink">Proyek custom</h2>
+        </div>
+        <p class="max-w-[46ch] text-base leading-relaxed text-redup">
+          Untuk aplikasi atau sistem dengan kebutuhan khusus, kami menyusun rincian ruang lingkup dan
+          estimasi tertulis terlebih dahulu.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-2">
+        {customProjects.map((proj, i) => (
+          <article
+            data-reveal
+            data-reveal-delay={String(i * 0.08)}
+            class:list={[
+              'flex flex-col rounded-[34px] p-7 shadow-[0_30px_60px_-38px_rgba(7,19,11,0.45)] transition-shadow duration-300 hover:shadow-lift sm:p-9',
+              i === 0 ? 'bg-brand-forest text-white' : 'bg-white text-brand-ink',
+            ]}
+          >
+            <span
+              class:list={[
+                'flex h-12 w-12 items-center justify-center rounded-[16px]',
+                i === 0 ? 'bg-brand-green/15 text-brand-green' : 'bg-brand-leaf text-brand-forest',
+              ]}
+            >
+              <Icon name={proj.icon} class="h-6 w-6" />
+            </span>
+            <h3
+              class:list={[
+                'mt-5 text-xl font-extrabold tracking-tight sm:text-2xl',
+                i === 0 ? 'text-white' : 'text-brand-ink',
+              ]}
+            >
+              {proj.name}
             </h3>
-            <p class="mt-1 text-sm text-redup">{item.billing}</p>
-            <p class="mt-4 flex-1 text-base font-extrabold text-tinta">{item.price}</p>
-            <div class="mt-4">
-              <Button href="/kontak/" variant="secondary" class="w-full">
-                Tanya / Pesan
-              </Button>
+            <p
+              class:list={[
+                'mt-3 flex-1 text-[0.98rem] leading-relaxed',
+                i === 0 ? 'text-white/75' : 'text-redup',
+              ]}
+            >
+              {proj.desc}
+            </p>
+            <div
+              class:list={[
+                'mt-5 rounded-[22px] px-4 py-3.5',
+                i === 0 ? 'bg-white/10' : 'bg-brand-cream',
+              ]}
+            >
+              <p
+                class:list={[
+                  'text-xs font-bold tracking-wide uppercase',
+                  i === 0 ? 'text-white/60' : 'text-redup',
+                ]}
+              >
+                Perkiraan biaya
+              </p>
+              <p
+                class:list={[
+                  'mt-1 text-[0.98rem] font-extrabold',
+                  i === 0 ? 'text-white' : 'text-brand-ink',
+                ]}
+              >
+                {proj.price}
+              </p>
+            </div>
+            <div class="mt-5 flex flex-wrap items-center gap-3">
+              <Button href="/kontak/" variant={i === 0 ? 'primary' : 'secondary'}>Minta Estimasi</Button>
+              {i === 0 ? (
+                <a
+                  href={proj.href}
+                  class="inline-flex min-h-12 items-center gap-2 px-2 text-base font-bold text-white underline-offset-4 hover:text-brand-green hover:underline"
+                >
+                  Pelajari detail
+                  <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+                </a>
+              ) : (
+                <Button href={proj.href} variant="text">Pelajari detail</Button>
+              )}
             </div>
           </article>
         ))}
@@ -239,57 +528,84 @@ const faqs = [
     </div>
   </section>
 
-  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-    <h2>3. Proyek custom</h2>
-    <p class="mt-2 max-w-[65ch] text-redup">
-      Untuk aplikasi atau sistem dengan kebutuhan khusus, kami menyusun rincian ruang lingkup dan estimasi tertulis terlebih dahulu.
-    </p>
-    <div class="mt-6 grid gap-6 md:grid-cols-2">
-      {customProjects.map((proj) => (
-        <article class="flex flex-col rounded-[16px] border border-garis bg-white p-6">
-          <h3>{proj.name}</h3>
-          <p class="mt-2 flex-1 text-redup">{proj.desc}</p>
-          <p class="mt-4 text-lg font-extrabold text-tinta">{proj.price}</p>
-          <div class="mt-5 flex flex-wrap gap-3">
-            <Button href="/kontak/" variant="secondary">Minta Estimasi</Button>
-            <Button href={proj.href} variant="text">Pelajari detail</Button>
+  <!-- Biaya lain -->
+  <section class="relative bg-white">
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-28">
+      <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+        <div data-reveal>
+          <p class="eyebrow text-brand-forest">Catatan biaya</p>
+          <h2 class="section-title mt-3 max-w-[18ch] text-brand-ink">Biaya lain yang mungkin ada</h2>
+          <p class="mt-4 max-w-[38ch] text-base leading-relaxed text-redup">
+            Biaya berikut dibayarkan terpisah dan tercatat atas nama Anda agar tetap transparan.
+          </p>
+        </div>
+        <ul data-reveal data-reveal-delay="0.06" class="space-y-3 rounded-[34px] bg-brand-sage p-6 sm:p-8">
+          {otherCosts.map((item) => (
+            <li class="flex items-start gap-3 text-[0.96rem] leading-relaxed text-brand-ink">
+              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-brand-forest">
+                <Icon name="info" class="h-3.5 w-3.5" strokeWidth={2.25} />
+              </span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ pembayaran -->
+  <section class="relative bg-brand-cream">
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-28">
+      <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+        <div data-reveal>
+          <p class="eyebrow text-brand-forest">Pembayaran</p>
+          <h2 class="section-title mt-3 max-w-[18ch] text-brand-ink">Pembayaran dan pembatalan</h2>
+          <p class="mt-4 max-w-[38ch] text-base leading-relaxed text-redup">
+            Ketentuan pembayaran, pembatalan, dan pengembalian dana dijelaskan terbuka sebelum Anda memesan.
+          </p>
+          <div class="mt-6 flex flex-col items-start gap-1">
+            <Button href="/kebijakan-refund/" variant="text" class="-ml-2">
+              Kebijakan Refund
+              <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+            </Button>
+            <Button href="/syarat-ketentuan/" variant="text" class="-ml-2">
+              Syarat &amp; Ketentuan
+              <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+            </Button>
           </div>
-        </article>
-      ))}
+        </div>
+
+        <div class="flex flex-col gap-3">
+          {faqs.map((item, i) => (
+            <details
+              data-reveal
+              data-reveal-delay={String(i * 0.05)}
+              class="group rounded-[24px] border border-brand-line/80 bg-white/70 px-5 py-1 open:bg-white sm:px-6"
+            >
+              <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-base font-extrabold tracking-tight text-brand-ink [&::-webkit-details-marker]:hidden sm:text-lg">
+                <span>{item.q}</span>
+                <span
+                  aria-hidden="true"
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-cream text-brand-forest transition-transform duration-300 group-open:rotate-45"
+                >
+                  <Icon name="plus" class="h-4 w-4" strokeWidth={2.5} />
+                </span>
+              </summary>
+              <p class="max-w-[62ch] pb-4 text-[0.95rem] leading-relaxed text-redup">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="bg-kabut">
-    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-      <h2>Biaya lain yang mungkin ada</h2>
-      <ul class="mt-5 max-w-[65ch] list-disc space-y-2 pl-5 text-tinta">
-        <li>Domain, hosting, server aplikasi, dan database pihak ketiga atas nama Anda.</li>
-        <li>Biaya akun Google Play Store / Apple App Store bila merilis aplikasi mobile.</li>
-        <li>Biaya server/VPS, platform no-code (bila dipakai), atau pemakaian AI pihak ketiga untuk menjalankan chatbot.</li>
-        <li>Iklan berbayar (Google Ads, Meta Ads) tidak termasuk dalam layanan NaikCari.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-    <h2>Pembayaran dan pembatalan</h2>
-    <div class="mt-6 flex max-w-[70ch] flex-col gap-3">
-      {faqs.map((item) => (
-        <details class="rounded-[16px] border border-garis bg-white px-5 py-4">
-          <summary class="min-h-12 cursor-pointer content-center text-base font-bold text-tinta">
-            {item.q}
-          </summary>
-          <p class="mt-2 text-redup">{item.a}</p>
-        </details>
-      ))}
-    </div>
-    <div class="mt-6 flex flex-wrap gap-4">
-      <Button href="/kebijakan-refund/" variant="text" class="-ml-2">
-        Kebijakan Refund
-      </Button>
-      <Button href="/syarat-ketentuan/" variant="text">
-        Syarat &amp; Ketentuan
-      </Button>
-    </div>
-  </section>
+  <CtaPanel
+    eyebrow="Butuh bantuan memilih"
+    title="Butuh bantuan memilih paket yang pas?"
+    body="Ceritakan kondisi usaha Anda. Kami bantu tentukan layanan atau paket yang paling mendesak untuk dikerjakan lebih dulu."
+    actions={[
+      { label: 'Minta Estimasi', href: '/kontak/', variant: 'primary', icon: 'message-circle' },
+      { label: 'Audit SEO Gratis', href: '/audit-seo-gratis/', variant: 'outline-light', icon: 'arrow-right' },
+    ]}
+  />
 </BaseLayout>

@@ -1,50 +1,81 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import ConceptCard from '../components/ConceptCard.astro';
+import CtaPanel from '../components/CtaPanel.astro';
 import { organizationJsonLd, websiteJsonLd } from '../lib/seo';
+import { showcaseConcepts } from '../lib/showcase';
 
 const siteUrl = (Astro.site ?? new URL('https://naikcari.id')).toString();
 
-const problems = [
+const trustPoints = ['Tanpa daftar akun', 'Tanpa janji peringkat 1', 'Laporan bahasa sederhana'];
+
+const stats = [
   {
-    title: 'Sulit ditemukan saat dicari',
-    body: 'Calon pembeli mengetik nama produk atau jasa Anda di Google dan Maps, tetapi usaha Anda belum muncul.',
+    value: '4',
+    label: 'Layanan inti',
+    note: 'SEO, website, aplikasi, dan Google Maps.',
+    tone: 'ink',
   },
   {
-    title: 'Bingung apa yang perlu dibenahi',
-    body: 'Tidak tahu apa yang salah pada website atau profil bisnis Anda, dan istilah SEO terasa terlalu rumit.',
+    value: '[ISI]',
+    label: 'Klien terbantu',
+    note: 'Angka final menunggu data resmi.',
+    tone: 'sage',
   },
   {
-    title: 'Tidak punya waktu merawat',
-    body: 'Membuat website dan mengisi konten secara rutin butuh waktu serta tenaga yang sedang dipakai mengurus usaha.',
+    value: '12',
+    label: 'Poin cek Google Maps',
+    note: 'Bisa diisi sendiri tanpa mengirim data.',
+    tone: 'cream',
+  },
+  {
+    value: '4',
+    label: 'Langkah kerja',
+    note: 'Dari pengecekan sampai laporan.',
+    tone: 'sand',
   },
 ];
 
-const coreServices = [
+const mainServices = [
   {
-    title: 'SEO AI',
+    num: '01',
+    title: 'SEO',
     href: '/layanan/seo-ai/',
-    icon: '<circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />',
-    body: 'Riset kata kunci, perbaikan halaman, dan rencana konten. AI membantu draf awal, manusia memeriksa sebelum terbit.',
+    desc: 'Riset kata kunci, perbaikan halaman, dan rencana konten. AI membantu mempercepat draf awal, manusia memeriksa sebelum terbit.',
+    tags: ['SEO AI', 'Google Search', 'Laporan bulanan'],
   },
   {
+    num: '02',
     title: 'Pembuatan Website',
     href: '/layanan/pembuatan-website/',
-    icon: '<rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18" />',
-    body: 'Website cepat, nyaman dibuka lewat ponsel, dasar SEO (optimasi agar mudah ditemukan di Google) terpasang, dan tombol WhatsApp.',
+    desc: 'Website cepat, nyaman dibuka di ponsel, dasar SEO terpasang, dan tombol WhatsApp agar calon pembeli mudah menghubungi Anda.',
+    tags: ['Company profile', 'Toko online', 'Landing page'],
   },
   {
+    num: '03',
     title: 'Pembuatan Aplikasi',
     href: '/layanan/pembuatan-aplikasi/',
-    icon: '<rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" />',
-    body: 'Aplikasi web (kasir/order, booking, dashboard internal) dan mobile (Android/iOS) sesuai kebutuhan usaha Anda.',
+    desc: 'Aplikasi web (kasir, pesanan, booking, dashboard internal) dan mobile yang mengikuti alur kerja usaha Anda.',
+    tags: ['Web app', 'Android & iOS', 'Custom'],
   },
   {
-    title: 'Optimasi Google Maps',
+    num: '04',
+    title: 'Google Maps',
     href: '/layanan/google-maps/',
-    icon: '<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" /><circle cx="12" cy="10" r="2.5" />',
-    body: 'Merapikan Profil Bisnis Google: kategori, jam buka, foto asli, dan cara meminta ulasan jujur sesuai aturan Google.',
+    desc: 'Rapikan Profil Bisnis Google: kategori, jam buka, foto asli, dan aturan ulasan agar usaha mudah ditemukan saat orang mencari di sekitar.',
+    tags: ['Profil Bisnis', 'Lokal', 'Ulasan'],
   },
+];
+
+const otherServices = [
+  { label: 'Landing Page', href: '/layanan/landing-page/' },
+  { label: 'Artikel SEO', href: '/layanan/artikel-seo/' },
+  { label: 'Maintenance & Hosting', href: '/layanan/maintenance-hosting/' },
+  { label: 'Optimasi Marketplace', href: '/layanan/optimasi-marketplace/' },
+  { label: 'Chatbot WhatsApp AI', href: '/layanan/chatbot-whatsapp/' },
+  { label: 'Konten Media Sosial', href: '/layanan/konten-sosmed/' },
 ];
 
 const steps = [
@@ -70,21 +101,26 @@ const steps = [
   },
 ];
 
+const audiences = ['Warung', 'Klinik', 'Bengkel', 'Salon', 'Toko online', 'Dan sejenisnya'];
+
 const plans = [
   {
     name: 'Mulai',
     audience: 'Usaha yang baru hadir online',
     focus: 'Audit, perbaikan dasar, Profil Bisnis Google, dan laporan bulanan.',
+    href: '/harga/',
   },
   {
     name: 'Tumbuh',
     audience: 'Sudah punya website dan ingin lebih banyak pertanyaan masuk',
     focus: 'Cakupan paket Mulai ditambah artikel rutin dan perbaikan berkelanjutan.',
+    href: '/harga/',
   },
   {
     name: 'Dominasi',
     audience: 'Usaha dengan beberapa layanan atau cabang',
     focus: 'Cakupan paket Tumbuh ditambah cakupan beberapa kota, landing page, dan chatbot WhatsApp.',
+    href: '/harga/',
   },
 ];
 
@@ -106,6 +142,20 @@ const faqs = [
     a: 'AI membantu riset awal, merangkum temuan audit, dan menyusun draf. Setiap konten tetap diperiksa manusia sebelum diterbitkan.',
   },
 ];
+
+const clientLogos = [
+  '[ISI: logo klien 1]',
+  '[ISI: logo klien 2]',
+  '[ISI: logo klien 3]',
+  '[ISI: logo klien 4]',
+];
+
+const statTone: Record<string, string> = {
+  ink: 'bg-brand-ink text-brand-cream',
+  sage: 'bg-brand-sage text-brand-ink',
+  cream: 'bg-brand-cream text-brand-ink',
+  sand: 'bg-brand-sand text-brand-ink',
+};
 ---
 
 <BaseLayout
@@ -113,137 +163,760 @@ const faqs = [
   description="Bantu usaha Anda ditemukan di Google dan Maps. Jasa SEO UMKM, website, dan audit gratis dengan laporan yang mudah dipahami."
   jsonLd={[organizationJsonLd(siteUrl), websiteJsonLd(siteUrl)]}
 >
-  <section class="bg-kabut">
-    <div class="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 md:py-20">
-      <h1 class="max-w-[20ch] text-tinta">
-        Jasa SEO UMKM agar usaha Anda ditemukan di Google
-      </h1>
-      <p class="mt-4 max-w-[65ch] text-lg text-redup">
-        Kami membantu usaha kecil merapikan website dan profil Google Maps agar lebih mudah ditemukan calon pembeli, dengan laporan yang jelas dan bahasa sederhana.
-      </p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <Button href="/audit-seo-gratis/" variant="primary">Audit SEO Gratis</Button>
-        <Button href="/cek-google-maps/" variant="secondary">Cek Google Maps</Button>
-      </div>
-    </div>
-  </section>
+  <div data-motion="home">
+    <!-- ============ HERO ============ -->
+    <section data-hero class="relative overflow-hidden bg-brand-cream text-brand-ink">
+      <div class="relative mx-auto max-w-[1180px] px-4 pt-10 pb-10 sm:px-6 sm:pt-14 lg:pt-16 lg:pb-14">
+        <div class="grid items-center gap-12 lg:grid-cols-[1.04fr_0.96fr] lg:gap-8">
+          <div class="max-w-[620px]">
+            <p
+              data-hero-badge
+              class="inline-flex items-center gap-2 rounded-full border border-brand-line bg-white px-3.5 py-1.5 text-xs font-extrabold tracking-wide text-brand-forest sm:text-sm"
+            >
+              <span class="h-1.5 w-1.5 rounded-full bg-brand-green" aria-hidden="true"></span>
+              Jasa SEO &amp; Website untuk UMKM Indonesia
+            </p>
 
-  <section class="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 md:py-16">
-    <h2>Kenapa calon pembeli tidak menemukan Anda</h2>
-    <div class="mt-8 grid gap-6 md:grid-cols-3">
-      {problems.map((item) => (
-        <article class="rounded-[16px] border border-garis bg-white p-6">
-          <h3>{item.title}</h3>
-          <p class="mt-2 text-redup">{item.body}</p>
-        </article>
-      ))}
-    </div>
-  </section>
+            <h1 class="home-title mt-6 text-brand-ink">
+              <span class="block" data-hero-line>Usaha</span>
+              <span class="block text-brand-green" data-hero-line>
+                <span data-rotate-word class="inline-block">warung</span>
+              </span>
+              <span class="block" data-hero-line>Anda, mudah</span>
+              <span class="block" data-hero-line>ditemukan.</span>
+            </h1>
 
-  <section class="bg-kabut">
-    <div class="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 md:py-16">
-      <h2>Yang kami kerjakan</h2>
-      <p class="mt-3 max-w-[65ch] text-redup">
-        Semua layanan dijelaskan dengan bahasa sehari-hari, lengkap dengan batas pekerjaan yang jelas.
-      </p>
-      <div class="mt-8 grid gap-6 sm:grid-cols-2">
-        {coreServices.map((service) => (
-          <article class="flex flex-col rounded-[16px] border border-garis bg-white p-6">
-            <svg
-              aria-hidden="true"
-              class="h-6 w-6 text-biru"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              set:html={service.icon}
-            />
-            <h3 class="mt-4">{service.title}</h3>
-            <p class="mt-2 flex-1 text-redup">{service.body}</p>
-            <div class="mt-4">
-              <Button href={service.href} variant="text" class="-ml-2">
-                Pelajari {service.title}
+            <p data-hero-lead class="mt-6 max-w-[48ch] text-base leading-relaxed text-redup sm:text-lg">
+              NaikCari merapikan website, Google Maps, dan konten agar usaha kecil lebih mudah
+              ditemukan calon pembeli—dengan bahasa sederhana dan laporan yang bisa diperiksa.
+            </p>
+
+            <div
+              data-hero-actions
+              class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+            >
+              <Button href="/audit-seo-gratis/" variant="primary" class="w-full sm:w-auto">
+                Audit SEO Gratis
+                <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
+              </Button>
+              <Button href="/kontak/" variant="secondary" class="w-full sm:w-auto">
+                <Icon name="message-circle" class="h-5 w-5" strokeWidth={2.1} />
+                Chat WhatsApp
               </Button>
             </div>
-          </article>
-        ))}
-      </div>
-      <div class="mt-8">
-        <Button href="/layanan/" variant="secondary">Lihat semua layanan</Button>
-      </div>
-    </div>
-  </section>
 
-  <section class="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 md:py-16">
-    <h2>Cara kerja</h2>
-    <ol class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {steps.map((step) => (
-        <li class="rounded-[16px] border border-garis bg-white p-6">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-[8px] bg-biru text-base font-bold text-white">
-            {step.num}
-          </span>
-          <h3 class="mt-4">{step.title}</h3>
-          <p class="mt-2 text-redup">{step.body}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
+            <ul data-hero-chips class="mt-7 flex flex-wrap gap-2.5 text-sm">
+              {trustPoints.map((point) => (
+                <li class="chip border border-brand-line bg-white/70 text-brand-forest">
+                  <Icon name="circle-check" class="h-4 w-4 text-brand-green" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-  <section class="bg-kabut">
-    <div class="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 md:py-16">
-      <h2>Paket dan harga</h2>
-      <p class="mt-3 max-w-[65ch] text-redup">
-        Tersedia paket bulanan SEO (tanpa potongan otomatis), layanan satuan sekali bayar (website, Maps, marketplace, dll.), serta proyek custom seperti pembuatan aplikasi.
-      </p>
-      <div class="mt-8 grid gap-6 md:grid-cols-3">
-        {plans.map((plan) => (
-          <article class="flex flex-col rounded-[16px] border border-garis bg-white p-6">
-            <h3>{plan.name}</h3>
-            <p class="mt-2 text-base font-semibold text-redup">{plan.audience}</p>
-            <p class="mt-4 text-lg font-bold text-tinta">[ISI: harga]</p>
-            <p class="mt-3 flex-1 text-redup">{plan.focus}</p>
-            <div class="mt-6">
-              <Button href="/harga/" variant="secondary" class="w-full">
-                Lihat detail paket
-              </Button>
+          <!-- Satu objek visual: lingkaran hijau lembut + mockup hasil pencarian -->
+          <div data-hero-visual class="relative mx-auto w-full max-w-[520px]">
+            <div class="relative mx-auto aspect-square w-full max-w-[360px] sm:max-w-[440px] lg:max-w-[500px]">
+              <div aria-hidden="true" class="absolute inset-[4%] rounded-full bg-hero-orb"></div>
+              <div
+                aria-hidden="true"
+                class="absolute inset-[12%] rounded-full border border-white/50"
+              >
+              </div>
+              <div
+                aria-hidden="true"
+                class="absolute inset-[22%] rounded-full border border-brand-forest/10"
+              >
+              </div>
+
+              <div
+                data-visual-card
+                aria-hidden="true"
+                class="absolute top-1/2 left-1/2 w-[94%] max-w-[430px] -translate-x-1/2 -translate-y-1/2 sm:w-[88%]"
+              >
+                <div
+                  class="rotate-[-2deg] rounded-[26px] border border-white/70 bg-white p-3.5 shadow-[0_35px_70px_-30px_rgba(7,19,11,0.55)] sm:p-4"
+                >
+                  <div
+                    class="flex items-center gap-2.5 rounded-full border border-brand-line bg-brand-cream/70 px-4 py-2.5"
+                  >
+                    <Icon name="search" class="h-4 w-4 text-brand-forest" />
+                    <span class="truncate text-xs font-semibold text-brand-ink sm:text-sm">
+                      jasa servis ac panggilan
+                    </span>
+                    <span
+                      class="ml-auto hidden rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-redup sm:inline"
+                    >
+                      contoh
+                    </span>
+                  </div>
+
+                  <div class="mt-3 flex items-center justify-between gap-2 px-1">
+                    <span class="text-[10px] font-extrabold tracking-[0.16em] text-brand-forest uppercase">
+                      Contoh hasil pencarian
+                    </span>
+                    <span class="text-[10px] font-semibold text-redup">bukan data nyata</span>
+                  </div>
+
+                  <div class="mt-2 space-y-2">
+                    <div class="rounded-[16px] border-2 border-brand-green/50 bg-brand-leaf/60 p-3">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <p class="text-sm font-extrabold text-brand-ink">Usaha Anda</p>
+                          <p
+                            class="mt-1 flex items-center gap-1.5 text-[11px] font-semibold text-brand-forest"
+                          >
+                            <Icon name="map-pin" class="h-3.5 w-3.5" />
+                            Buka sekarang · area layanan sekitar
+                          </p>
+                        </div>
+                        <span
+                          class="shrink-0 rounded-full bg-brand-green px-2.5 py-1 text-[10px] font-extrabold text-brand-ink"
+                        >
+                          Muncul (contoh)
+                        </span>
+                      </div>
+                      <div class="mt-2 flex items-center gap-1">
+                        {[0, 1, 2, 3, 4].map(() => (
+                          <span class="h-1.5 w-1.5 rounded-full bg-brand-green/70"></span>
+                        ))}
+                        <span class="ml-1 text-[10px] font-semibold text-redup">
+                          Ulasan asli pelanggan
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="rounded-[16px] border border-brand-line/70 bg-white p-3">
+                      <p class="text-xs font-bold text-brand-ink/70">Daftar usaha sejenis</p>
+                      <div class="mt-2 space-y-1.5">
+                        <span class="block h-2 w-3/4 rounded-full bg-brand-line"></span>
+                        <span class="block h-2 w-1/2 rounded-full bg-brand-line"></span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 rounded-[16px] bg-brand-cream p-3">
+                      <span
+                        class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-forest text-brand-green"
+                      >
+                        <Icon name="map-pin" class="h-4 w-4" />
+                      </span>
+                      <div class="min-w-0 flex-1">
+                        <span class="block h-2 w-2/3 rounded-full bg-brand-forest/40"></span>
+                        <span class="mt-1.5 block h-2 w-1/2 rounded-full bg-brand-line"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                data-float-card
+                class="absolute right-0 bottom-0 z-10 flex items-center gap-2.5 rounded-[20px] border border-white/70 bg-white px-3.5 py-2.5 shadow-float sm:-right-2 sm:bottom-4 sm:px-4 sm:py-3"
+              >
+                <span
+                  class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-green text-brand-ink"
+                >
+                  <Icon name="trending-up" class="h-4.5 w-4.5" strokeWidth={2.25} />
+                </span>
+                <span>
+                  <span class="block text-xs font-extrabold text-brand-ink sm:text-sm">
+                    Ditemukan di Google &amp; Maps
+                  </span>
+                  <span class="block text-[10px] font-semibold text-redup sm:text-[11px]">
+                    contoh tampilan
+                  </span>
+                </span>
+              </div>
             </div>
-          </article>
-        ))}
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 md:py-16">
-    <h2>Pertanyaan umum</h2>
-    <div class="mt-8 flex max-w-[70ch] flex-col gap-3">
-      {faqs.map((item) => (
-        <details class="rounded-[16px] border border-garis bg-white px-5 py-4">
-          <summary class="min-h-12 cursor-pointer content-center text-base font-bold text-tinta">
-            {item.q}
-          </summary>
-          <p class="mt-2 text-redup">{item.a}</p>
-        </details>
-      ))}
-    </div>
-  </section>
+    <!-- ============ STATISTIK ============ -->
+    <section class="relative bg-brand-cream pb-16 md:pb-24">
+      <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
+        <div data-reveal class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <p class="eyebrow text-brand-forest">NaikCari dalam angka</p>
+          <p class="text-sm text-redup">Angka bertanda [ISI] menunggu data resmi.</p>
+        </div>
+        <div data-stats class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {stats.map((stat) => (
+            <div
+              data-stat-card
+              class:list={[
+                'flex min-h-[196px] flex-col justify-between rounded-[32px] p-6 shadow-[0_24px_50px_-34px_rgba(7,19,11,0.45)] sm:p-7',
+                statTone[stat.tone],
+              ]}
+            >
+              <span
+                class:list={[
+                  'h-2.5 w-2.5 rounded-full',
+                  stat.tone === 'ink' ? 'bg-brand-green' : 'bg-brand-forest/40',
+                ]}
+                aria-hidden="true"
+              ></span>
+              <div>
+                <p
+                  class:list={[
+                    'text-[clamp(2.5rem,4.4vw,3.6rem)] leading-none font-extrabold tracking-[-0.04em]',
+                    stat.tone === 'ink' ? 'text-brand-green' : 'text-brand-ink',
+                  ]}
+                >
+                  {stat.value}
+                </p>
+                <p class="mt-3 text-base font-extrabold tracking-tight">{stat.label}</p>
+                <p class="mt-1 text-sm leading-snug opacity-70">{stat.note}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
 
-  <section class="bg-biru text-white">
-    <div class="mx-auto max-w-[1120px] px-4 py-14 sm:px-6 md:py-16">
-      <h2 class="max-w-[26ch] text-white">Mulai dari cek website Anda secara gratis</h2>
-      <p class="mt-3 max-w-[60ch] text-slate-100">
-        Dapatkan gambaran awal masalah pada website Anda dalam bahasa sederhana. Belum punya website? Coba pengecekan Google Maps mandiri.
-      </p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <Button href="/audit-seo-gratis/" variant="primary">Audit SEO Gratis</Button>
-        <a
-          href="/cek-google-maps/"
-          class="inline-flex min-h-12 items-center rounded-[8px] px-3 text-base font-semibold text-white underline underline-offset-4 hover:text-kuning focus-visible:outline-kuning"
+    <!-- ============ LAYANAN (AKORDEON) ============ -->
+    <section id="layanan" class="relative bg-white py-16 md:py-28">
+      <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
+        <div
+          data-reveal
+          class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"
         >
-          Cek Google Maps mandiri
-        </a>
+          <div>
+            <p class="eyebrow text-brand-forest">Layanan</p>
+            <h2 class="section-title mt-3 max-w-[16ch] text-brand-ink">
+              Empat layanan inti, dijelaskan dengan jelas.
+            </h2>
+          </div>
+          <p class="max-w-[42ch] text-base leading-relaxed text-redup">
+            Pilih satu yang paling mendesak atau gabungkan. Semua dikerjakan bertahap dengan rincian
+            yang bisa diperiksa.
+          </p>
+        </div>
+
+        <div class="mt-10 border-y border-brand-line/80">
+          {mainServices.map((service, i) => (
+            <details
+              data-reveal
+              open={i === 0}
+              class="group border-b border-brand-line/80 last:border-b-0"
+            >
+              <summary
+                class="flex cursor-pointer list-none items-center justify-between gap-4 py-6 [&::-webkit-details-marker]:hidden sm:py-8"
+              >
+                <span class="flex min-w-0 items-baseline gap-4 sm:gap-8">
+                  <span
+                    class="text-xs font-extrabold tracking-[0.2em] text-brand-forest/55 sm:text-sm"
+                  >
+                    {service.num}
+                  </span>
+                  <span
+                    class="text-[clamp(1.75rem,4vw,3.4rem)] leading-[1.02] font-extrabold tracking-[-0.035em] text-brand-ink transition-colors duration-300 group-hover:text-brand-forest group-open:text-brand-forest"
+                  >
+                    {service.title}
+                  </span>
+                </span>
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brand-line bg-white text-brand-ink transition duration-500 ease-out group-open:rotate-180 group-open:border-brand-green group-open:bg-brand-green sm:h-14 sm:w-14"
+                >
+                  <Icon
+                    name="chevron-down"
+                    class="h-5 w-5 sm:h-6 sm:w-6"
+                    strokeWidth={2.25}
+                  />
+                </span>
+              </summary>
+              <div class="acc-body">
+                <div
+                  class="grid gap-5 pb-8 sm:pl-10 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-10 lg:pl-16"
+                >
+                  <div class="max-w-[62ch]">
+                    <p class="text-base leading-relaxed text-redup sm:text-lg">{service.desc}</p>
+                    <ul class="mt-4 flex flex-wrap gap-2">
+                      {service.tags.map((tag) => (
+                        <li class="chip bg-brand-cream text-brand-forest">{tag}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <Button href={service.href} variant="primary" class="w-full sm:w-auto">
+                    Pelajari {service.title}
+                    <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
+                  </Button>
+                </div>
+              </div>
+            </details>
+          ))}
+        </div>
+
+        <div data-reveal class="mt-8 flex flex-wrap items-center gap-2.5">
+          {otherServices.map((item) => (
+            <a
+              href={item.href}
+              class="chip border border-brand-line bg-white text-redup transition-colors hover:border-brand-forest/40 hover:text-brand-forest"
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href="/layanan/"
+            class="inline-flex min-h-11 items-center gap-2 px-1 text-sm font-extrabold text-brand-forest underline-offset-4 hover:underline"
+          >
+            Lihat semua layanan
+            <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+          </a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- ============ PORTOFOLIO ============ -->
+    <section class="relative bg-brand-cream py-16 md:py-28">
+      <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
+        <div
+          data-reveal
+          class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"
+        >
+          <div>
+            <p class="eyebrow text-brand-forest">Portofolio</p>
+            <h2 class="section-title mt-3 max-w-[18ch] text-brand-ink">
+              Contoh konsep, dilabeli jujur.
+            </h2>
+          </div>
+          <p class="max-w-[44ch] text-base leading-relaxed text-redup">
+            Kami tidak mengarang proyek klien. Setiap konsep di bawah ini diberi label jelas sebagai
+            contoh, bukan pekerjaan klien.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {showcaseConcepts.map((concept, i) => (
+            <ConceptCard {...concept} delay={i * 0.08} />
+          ))}
+        </div>
+
+        <div data-reveal class="mt-10">
+          <Button href="/portofolio/" variant="secondary">
+            Lihat halaman portofolio
+            <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
+          </Button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CARA KERJA ============ -->
+    <section class="on-dark relative isolate overflow-hidden bg-deep py-16 text-white md:py-28">
+      <div class="relative mx-auto max-w-[1180px] px-4 sm:px-6">
+        <div
+          data-reveal
+          class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"
+        >
+          <div>
+            <p class="eyebrow text-brand-green">Cara kerja</p>
+            <h2 class="section-title mt-3 max-w-[16ch] text-white">
+              Empat langkah, tanpa drama.
+            </h2>
+          </div>
+          <p class="max-w-[42ch] text-base leading-relaxed text-white/65">
+            Tidak ada langkah rumit. Anda cukup ceritakan kondisi usaha, sisanya kita kerjakan
+            bersama secara bertahap.
+          </p>
+        </div>
+
+        <ol data-steps class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step) => (
+            <li data-step class="border-t border-white/15 pt-6">
+              <span
+                class="block text-[clamp(3.4rem,6vw,5.2rem)] leading-none font-extrabold tracking-[-0.04em] text-brand-green"
+              >
+                {step.num}
+              </span>
+              <h3 class="mt-5 text-xl font-extrabold tracking-[-0.02em] text-white sm:text-2xl">
+                {step.title}
+              </h3>
+              <p class="mt-3 text-[0.97rem] leading-relaxed text-white/65">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div
+          data-reveal
+          class="mt-12 flex flex-col gap-6 rounded-[32px] border border-white/10 bg-white/[0.05] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between"
+        >
+          <div>
+            <p class="eyebrow text-brand-green">Cocok untuk</p>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {audiences.map((audience) => (
+                <li class="chip border border-white/10 bg-white/[0.06] text-white/80">
+                  {audience}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Button href="/kontak/" variant="primary" class="shrink-0">
+            <Icon name="message-circle" class="h-5 w-5" strokeWidth={2.1} />
+            Chat WhatsApp
+          </Button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HARGA ============ -->
+    <section class="relative bg-white py-16 md:py-28">
+      <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
+        <div
+          data-reveal
+          class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"
+        >
+          <div>
+            <p class="eyebrow text-brand-forest">Paket &amp; harga</p>
+            <h2 class="section-title mt-3 max-w-[18ch] text-brand-ink">
+              Pilih paket sesuai tahap usaha Anda.
+            </h2>
+          </div>
+          <p class="max-w-[44ch] text-base leading-relaxed text-redup">
+            Tersedia paket bulanan SEO (tanpa potongan otomatis), layanan satuan sekali bayar, dan
+            proyek custom seperti pembuatan aplikasi.
+          </p>
+        </div>
+
+        <div data-plans class="mt-12 grid items-stretch gap-5 md:grid-cols-3">
+          {plans.map((plan, i) => (
+            <article
+              data-plan
+              class:list={[
+                'flex flex-col rounded-[34px] p-6 shadow-[0_30px_60px_-38px_rgba(7,19,11,0.45)] sm:p-8',
+                i === 0 && 'bg-brand-cream text-brand-ink',
+                i === 1 && 'bg-brand-forest text-white',
+                i === 2 && 'bg-brand-sage text-brand-ink',
+              ]}
+            >
+              <div class="flex items-center justify-between gap-3">
+                <h3
+                  class:list={[
+                    'text-2xl font-extrabold tracking-tight',
+                    i === 1 ? 'text-white' : 'text-brand-ink',
+                  ]}
+                >
+                  {plan.name}
+                </h3>
+                <span
+                  class:list={[
+                    'flex h-10 w-10 items-center justify-center rounded-full',
+                    i === 1 ? 'bg-white/10 text-brand-green' : 'bg-white text-brand-forest',
+                  ]}
+                >
+                  <Icon name={i === 0 ? 'target' : i === 1 ? 'trending-up' : 'layers'} class="h-5 w-5" />
+                </span>
+              </div>
+              <p
+                class:list={[
+                  'mt-2 min-h-[3rem] text-sm font-semibold',
+                  i === 1 ? 'text-white/70' : 'text-redup',
+                ]}
+              >
+                {plan.audience}
+              </p>
+              <div
+                class:list={[
+                  'mt-4 rounded-[22px] px-4 py-3.5',
+                  i === 1 ? 'bg-white/10' : 'bg-white/80',
+                ]}
+              >
+                <p class="text-lg font-extrabold tracking-tight">[ISI: harga {plan.name}]</p>
+                <p
+                  class:list={[
+                    'mt-0.5 text-xs font-semibold',
+                    i === 1 ? 'text-white/60' : 'text-redup',
+                  ]}
+                >
+                  per bulan (tanpa auto-debit)
+                </p>
+              </div>
+              <p
+                class:list={[
+                  'mt-4 flex-1 text-[0.95rem] leading-relaxed',
+                  i === 1 ? 'text-white/75' : 'text-redup',
+                ]}
+              >
+                {plan.focus}
+              </p>
+              <div class="mt-6">
+                <Button
+                  href={plan.href}
+                  variant={i === 1 ? 'primary' : 'secondary'}
+                  class="w-full"
+                >
+                  Lihat detail paket
+                </Button>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p data-reveal class="mt-6 text-sm text-redup">
+          Catatan: seluruh nominal, kuota, dan rincian paket masih menunggu data resmi dan ditandai
+          [ISI].
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONI & LOGO KLIEN ============ -->
+    <section class="relative bg-brand-cream py-16 md:py-28">
+      <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
+        <div data-reveal>
+          <p class="eyebrow text-brand-forest">Bukti nyata</p>
+          <h2 class="section-title mt-3 max-w-[18ch] text-brand-ink">
+            Testimoni dan logo klien.
+          </h2>
+          <p class="mt-4 max-w-[58ch] text-base leading-relaxed text-redup">
+            Kami tidak mengarang cerita atau memajang nama tanpa izin. Bagian ini akan diisi setelah
+            testimoni dan persetujuan pemakaian logo klien sudah final.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
+          <figure
+            data-reveal
+            class="relative flex flex-col rounded-[34px] border border-brand-line/70 bg-white p-7 shadow-card sm:p-10"
+          >
+            <span
+              class="flex h-12 w-12 items-center justify-center rounded-[16px] bg-brand-green text-brand-ink"
+            >
+              <Icon name="quote" class="h-5 w-5" strokeWidth={2} />
+            </span>
+            <blockquote
+              class="mt-6 text-xl leading-snug font-extrabold tracking-[-0.02em] text-brand-ink sm:text-3xl"
+            >
+              "[ISI: testimoni klien — ceritakan perubahan nyata yang dirasakan pemilik usaha setelah
+              dibantu NaikCari.]"
+            </blockquote>
+            <figcaption class="mt-8 flex items-center gap-3 border-t border-brand-line/70 pt-6">
+              <span
+                class="flex h-12 w-12 items-center justify-center rounded-full border border-dashed border-brand-forest/40 bg-brand-cream text-[10px] font-extrabold text-brand-forest"
+              >
+                [ISI]
+              </span>
+              <span>
+                <span class="block text-sm font-extrabold text-brand-ink">
+                  [ISI: nama pemilik usaha]
+                </span>
+                <span class="block text-sm text-redup">[ISI: nama usaha, kota]</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <div
+            data-reveal
+            data-reveal-delay="0.08"
+            class="flex flex-col rounded-[34px] bg-brand-forest p-7 text-white shadow-card sm:p-8"
+          >
+            <span class="flex h-12 w-12 items-center justify-center rounded-[16px] bg-white/10 text-brand-green">
+              <Icon name="layers" class="h-6 w-6" />
+            </span>
+            <h3 class="mt-5 text-2xl font-extrabold tracking-tight text-white">Logo klien</h3>
+            <p class="mt-2 text-sm leading-relaxed text-white/65">
+              Ruang untuk logo usaha yang sudah memberi izin tertulis. Belum ada logo final yang
+              dipasang.
+            </p>
+            <div class="mt-auto pt-6">
+              <span class="chip border border-white/15 bg-white/[0.06] text-white/75">
+                Menunggu izin tertulis
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          data-reveal
+          class="marquee mt-6 overflow-hidden rounded-[28px] border border-brand-line/70 bg-white py-4"
+          role="region"
+          aria-label="Logo klien, sementara masih ditandai [ISI]"
+        >
+          <div class="marquee-track">
+            {[0, 1].map((group) => (
+              <div
+                class="flex shrink-0 items-center gap-3 pr-3"
+                aria-hidden={group === 1 ? 'true' : undefined}
+              >
+                {clientLogos.map((label) => (
+                  <span class="chip border border-dashed border-brand-line bg-brand-cream/60 px-6 py-3 text-xs font-bold whitespace-nowrap text-redup">
+                    {label}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="bg-white py-16 md:py-28">
+      <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
+        <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+          <div data-reveal>
+            <p class="eyebrow text-brand-forest">Pertanyaan umum</p>
+            <h2 class="section-title mt-3 max-w-[16ch] text-brand-ink">
+              Hal yang sering ditanyakan pemilik usaha.
+            </h2>
+            <p class="mt-4 max-w-[40ch] text-base leading-relaxed text-redup">
+              Jawaban singkat dan jujur. Kalau masih ada yang ingin ditanyakan, silakan hubungi kami.
+            </p>
+            <div class="mt-6">
+              <Button href="/kontak/" variant="text">
+                Tanya lewat halaman Kontak
+                <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+              </Button>
+            </div>
+          </div>
+
+          <div data-faqs class="flex flex-col gap-3">
+            {faqs.map((item) => (
+              <details
+                data-faq-item
+                data-reveal
+                class="group rounded-[24px] border border-brand-line/80 bg-brand-cream/60 px-5 py-2 transition-colors open:bg-brand-cream sm:px-6"
+              >
+                <summary
+                  class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-base font-extrabold tracking-tight text-brand-ink [&::-webkit-details-marker]:hidden sm:text-lg"
+                >
+                  <span>{item.q}</span>
+                  <span
+                    aria-hidden="true"
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-brand-forest transition-transform duration-300 group-open:rotate-45"
+                  >
+                    <Icon name="plus" class="h-4 w-4" strokeWidth={2.5} />
+                  </span>
+                </summary>
+                <p class="pb-4 text-[0.96rem] leading-relaxed text-redup sm:text-base">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA PENUTUP ============ -->
+    <CtaPanel />
+  </div>
 </BaseLayout>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReduced) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    if (document.querySelector('[data-hero]')) {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.from('[data-hero-badge]', { y: 16, opacity: 0, duration: 0.5 })
+        .from('[data-hero-line]', { y: 34, opacity: 0, duration: 0.85, stagger: 0.09 }, '-=0.3')
+        .from('[data-hero-lead]', { y: 18, opacity: 0, duration: 0.6 }, '-=0.42')
+        .from(
+          '[data-hero-actions] > *',
+          { y: 16, opacity: 0, duration: 0.5, stagger: 0.08 },
+          '-=0.36',
+        )
+        .from(
+          '[data-hero-chips] li',
+          { y: 10, opacity: 0, duration: 0.4, stagger: 0.06 },
+          '-=0.3',
+        )
+        .from('[data-hero-visual]', { y: 42, opacity: 0, scale: 0.96, duration: 1.05 }, 0.15)
+        .from('[data-float-card]', { y: 18, opacity: 0, duration: 0.55 }, '-=0.5');
+
+      // Kata jenis usaha berganti pelan dengan aksen hijau terang
+      const wordEl = document.querySelector<HTMLElement>('[data-rotate-word]');
+      const words = ['warung', 'klinik', 'bengkel', 'salon', 'toko online'];
+      if (wordEl) {
+        let idx = 0;
+        window.setInterval(() => {
+          idx = (idx + 1) % words.length;
+          gsap.to(wordEl, {
+            yPercent: -25,
+            opacity: 0,
+            duration: 0.28,
+            ease: 'power2.in',
+            onComplete: () => {
+              wordEl.textContent = words[idx];
+              gsap.fromTo(
+                wordEl,
+                { yPercent: 30, opacity: 0 },
+                { yPercent: 0, opacity: 1, duration: 0.5, ease: 'power3.out' },
+              );
+            },
+          });
+        }, 2800);
+      }
+
+      // Objek visual mengambang pelan
+      gsap.to('[data-visual-card]', {
+        y: -9,
+        duration: 4.4,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+        delay: 0.9,
+      });
+      gsap.to('[data-float-card]', {
+        y: -7,
+        duration: 3.6,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+        delay: 1.1,
+      });
+    }
+
+    const reveal = (
+      targets: gsap.TweenTarget,
+      trigger: Element | null,
+      options: { y?: number; stagger?: number; start?: string; duration?: number; delay?: number } = {},
+    ) => {
+      if (!trigger) return;
+      gsap.from(targets, {
+        y: options.y ?? 28,
+        opacity: 0,
+        duration: options.duration ?? 0.7,
+        delay: options.delay ?? 0,
+        ease: 'power3.out',
+        stagger: options.stagger ?? 0,
+        scrollTrigger: {
+          trigger,
+          start: options.start ?? 'top 88%',
+          once: true,
+        },
+      });
+    };
+
+    gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+      reveal(el, el, {
+        start: 'top 90%',
+        duration: 0.65,
+        delay: Number(el.dataset.revealDelay ?? 0),
+      });
+    });
+
+    reveal('[data-stat-card]', document.querySelector('[data-stats]'), {
+      y: 30,
+      stagger: 0.09,
+      start: 'top 86%',
+    });
+    reveal('[data-step]', document.querySelector('[data-steps]'), {
+      y: 26,
+      stagger: 0.1,
+      start: 'top 84%',
+    });
+    reveal('[data-plan]', document.querySelector('[data-plans]'), {
+      y: 30,
+      stagger: 0.1,
+      start: 'top 84%',
+    });
+
+    window.addEventListener('load', () => ScrollTrigger.refresh());
+  }
+</script>

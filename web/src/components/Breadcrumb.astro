@@ -6,22 +6,30 @@ export interface Item {
 
 export interface Props {
   items: Item[];
+  tone?: 'light' | 'dark';
 }
 
-const { items } = Astro.props;
+const { items, tone = 'light' } = Astro.props;
+const isDark = tone === 'dark';
 ---
 
-<nav aria-label="Jejak navigasi" class="text-sm text-redup">
+<nav aria-label="Jejak navigasi" class:list={['text-sm', isDark ? 'text-white/65' : 'text-redup']}>
   <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
     {items.map((item, i) => (
       <li class="inline-flex items-center gap-2">
-        {i > 0 && <span aria-hidden="true">/</span>}
+        {i > 0 && <span aria-hidden="true" class={isDark ? 'text-white/35' : 'text-redup/50'}>/</span>}
         {item.href && i < items.length - 1 ? (
-          <a href={item.href} class="text-biru underline-offset-4 hover:underline">
+          <a
+            href={item.href}
+            class:list={[
+              'underline-offset-4 hover:underline',
+              isDark ? 'text-white/80 hover:text-white' : 'text-biru',
+            ]}
+          >
             {item.label}
           </a>
         ) : (
-          <span aria-current="page" class="font-semibold text-tinta">
+          <span class:list={['font-semibold', isDark ? 'text-white' : 'text-tinta']} aria-current="page">
             {item.label}
           </span>
         )}

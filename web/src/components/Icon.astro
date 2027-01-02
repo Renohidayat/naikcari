@@ -1,0 +1,121 @@
+---
+import search from 'lucide-static/icons/search.svg?raw';
+import scanSearch from 'lucide-static/icons/scan-search.svg?raw';
+import chartLine from 'lucide-static/icons/chart-line.svg?raw';
+import panelsTopLeft from 'lucide-static/icons/panels-top-left.svg?raw';
+import monitorSmartphone from 'lucide-static/icons/monitor-smartphone.svg?raw';
+import smartphone from 'lucide-static/icons/smartphone.svg?raw';
+import appWindow from 'lucide-static/icons/app-window.svg?raw';
+import mapPin from 'lucide-static/icons/map-pin.svg?raw';
+import mousePointerClick from 'lucide-static/icons/mouse-pointer-click.svg?raw';
+import fileText from 'lucide-static/icons/file-text.svg?raw';
+import serverCog from 'lucide-static/icons/server-cog.svg?raw';
+import shieldCheck from 'lucide-static/icons/shield-check.svg?raw';
+import store from 'lucide-static/icons/store.svg?raw';
+import bot from 'lucide-static/icons/bot.svg?raw';
+import megaphone from 'lucide-static/icons/megaphone.svg?raw';
+import trendingUp from 'lucide-static/icons/trending-up.svg?raw';
+import arrowRight from 'lucide-static/icons/arrow-right.svg?raw';
+import arrowUpRight from 'lucide-static/icons/arrow-up-right.svg?raw';
+import check from 'lucide-static/icons/check.svg?raw';
+import circleCheck from 'lucide-static/icons/circle-check.svg?raw';
+import clock from 'lucide-static/icons/clock.svg?raw';
+import users from 'lucide-static/icons/users.svg?raw';
+import sparkles from 'lucide-static/icons/sparkles.svg?raw';
+import globe from 'lucide-static/icons/globe.svg?raw';
+import messageCircle from 'lucide-static/icons/message-circle.svg?raw';
+import fileCheck from 'lucide-static/icons/file-check.svg?raw';
+import menu from 'lucide-static/icons/menu.svg?raw';
+import target from 'lucide-static/icons/target.svg?raw';
+import gauge from 'lucide-static/icons/gauge.svg?raw';
+import send from 'lucide-static/icons/send.svg?raw';
+import layers from 'lucide-static/icons/layers.svg?raw';
+import quote from 'lucide-static/icons/quote.svg?raw';
+import circleX from 'lucide-static/icons/circle-x.svg?raw';
+import calendarDays from 'lucide-static/icons/calendar-days.svg?raw';
+import bookOpen from 'lucide-static/icons/book-open.svg?raw';
+import wallet from 'lucide-static/icons/wallet.svg?raw';
+import user from 'lucide-static/icons/user.svg?raw';
+import mail from 'lucide-static/icons/mail.svg?raw';
+import lock from 'lucide-static/icons/lock.svg?raw';
+import info from 'lucide-static/icons/info.svg?raw';
+import folderOpen from 'lucide-static/icons/folder-open.svg?raw';
+import listChecks from 'lucide-static/icons/list-checks.svg?raw';
+import plus from 'lucide-static/icons/plus.svg?raw';
+import chevronDown from 'lucide-static/icons/chevron-down.svg?raw';
+
+const icons: Record<string, string> = {
+  search,
+  'scan-search': scanSearch,
+  'chart-line': chartLine,
+  'panels-top-left': panelsTopLeft,
+  'monitor-smartphone': monitorSmartphone,
+  smartphone,
+  'app-window': appWindow,
+  'map-pin': mapPin,
+  'mouse-pointer-click': mousePointerClick,
+  'file-text': fileText,
+  'server-cog': serverCog,
+  'shield-check': shieldCheck,
+  store,
+  bot,
+  megaphone,
+  'trending-up': trendingUp,
+  'arrow-right': arrowRight,
+  'arrow-up-right': arrowUpRight,
+  check,
+  'circle-check': circleCheck,
+  clock,
+  users,
+  sparkles,
+  globe,
+  'message-circle': messageCircle,
+  'file-check': fileCheck,
+  menu,
+  target,
+  gauge,
+  send,
+  layers,
+  quote,
+  'circle-x': circleX,
+  'calendar-days': calendarDays,
+  'book-open': bookOpen,
+  wallet,
+  user,
+  mail,
+  lock,
+  info,
+  'folder-open': folderOpen,
+  'list-checks': listChecks,
+  plus,
+  'chevron-down': chevronDown,
+};
+
+export type IconName = keyof typeof icons;
+
+export interface Props {
+  name: IconName;
+  class?: string;
+  strokeWidth?: number;
+  label?: string;
+}
+
+const { name, class: className = 'h-5 w-5', strokeWidth = 1.75, label } = Astro.props;
+const raw = icons[name];
+---
+
+<span
+  class:list={['inline-flex shrink-0 items-center justify-center [&>svg]:h-full [&>svg]:w-full', className]}
+  style={`--icon-stroke:${strokeWidth}`}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  <Fragment set:html={raw} />
+</span>
+
+<style>
+  span :global(svg) {
+    stroke-width: var(--icon-stroke);
+  }
+</style>

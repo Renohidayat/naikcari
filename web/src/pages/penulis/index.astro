@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import CtaPanel from '../../components/CtaPanel.astro';
 import { breadcrumbJsonLd, profilePageJsonLd } from '../../lib/seo';
 
 const site = Astro.site ?? new URL('https://naikcari.id');
@@ -30,46 +32,64 @@ const editorialRules = [
 ---
 
 <BaseLayout title="Penulis dan Editor NaikCari" description={description} ogType="profile" jsonLd={jsonLd}>
-  <section class="bg-kabut">
-    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-16">
+  <section class="relative overflow-hidden bg-hero-cream">
+    <div class="relative mx-auto max-w-[1180px] px-4 pt-10 pb-14 sm:px-6 md:pt-14 md:pb-20">
       <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Penulis & Editor' }]} />
-      <h1 class="mt-4 max-w-[20ch] text-tinta">Penulis dan editor</h1>
-      <p class="mt-4 max-w-[65ch] text-lg text-redup">
+      <p class="mt-8 inline-flex items-center gap-2 rounded-full border border-brand-line bg-white px-3.5 py-1.5 text-xs font-extrabold tracking-wide text-brand-forest sm:text-sm">
+        <span class="h-1.5 w-1.5 rounded-full bg-brand-green" aria-hidden="true"></span>
+        Penulis &amp; Editor
+      </p>
+      <h1 class="page-title mt-6 max-w-[18ch] text-tinta">Penulis dan editor</h1>
+      <p class="mt-5 max-w-[65ch] text-base leading-relaxed text-redup sm:text-lg">
         Setiap tulisan dan panduan yang terbit di NaikCari memiliki orang yang bertanggung jawab atas isi dan pemeriksaannya.
       </p>
     </div>
   </section>
 
-  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-    <h2>Profil</h2>
-    <div class="mt-6 max-w-xl rounded-[16px] border border-garis bg-white p-6">
-      <h3>[ISI: nama penulis / editor]</h3>
-      <p class="mt-1 text-sm font-semibold text-redup">[ISI: peran]</p>
-      <p class="mt-3 text-redup">
-        [ISI: ringkasan pengalaman nyata dalam SEO, website, atau pendampingan UMKM]. Foto asli ditambahkan saat tersedia.
-      </p>
+  <section class="relative bg-white">
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-24">
+      <h2 class="section-title text-tinta">Profil</h2>
+      <div class="mt-8 max-w-2xl rounded-[34px] border border-brand-line/70 bg-brand-cream/60 p-7 shadow-card sm:p-9">
+        <span class="flex h-12 w-12 items-center justify-center rounded-[16px] bg-brand-leaf text-brand-forest">
+          <Icon name="user" class="h-6 w-6" />
+        </span>
+        <h3 class="mt-5 text-2xl font-extrabold tracking-tight text-tinta">[ISI: nama penulis / editor]</h3>
+        <p class="mt-1 text-sm font-semibold text-redup">[ISI: peran]</p>
+        <p class="mt-3 leading-relaxed text-redup">
+          [ISI: ringkasan pengalaman nyata dalam SEO, website, atau pendampingan UMKM]. Foto asli ditambahkan saat tersedia.
+        </p>
+      </div>
     </div>
   </section>
 
-  <section class="bg-kabut">
-    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-      <h2>Kebijakan editorial</h2>
-      <ul class="mt-5 max-w-[65ch] list-disc space-y-2 pl-5 text-tinta">
+  <section class="relative bg-brand-cream">
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-24">
+      <h2 class="section-title text-tinta">Kebijakan editorial</h2>
+      <ul class="mt-8 max-w-[65ch] space-y-4 rounded-[34px] bg-white p-7 shadow-card sm:p-9">
         {editorialRules.map((item) => (
-          <li>{item}</li>
+          <li class="flex items-start gap-3 text-[0.98rem] leading-relaxed text-tinta">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-leaf text-brand-forest">
+              <Icon name="check" class="h-3.5 w-3.5" strokeWidth={2.5} />
+            </span>
+            <span>{item}</span>
+          </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-    <h2>Koreksi</h2>
-    <p class="mt-3 max-w-[65ch] text-redup">
-      Jika Anda menemukan kekeliruan fakta, tautan rusak, atau informasi yang sudah berubah, silakan laporkan lewat halaman kontak. Setiap perbaikan penting akan mencatat tanggal pembaruan.
-    </p>
-    <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-      <Button href="/kontak/" variant="secondary">Laporkan Koreksi</Button>
-      <Button href="/tentang/" variant="text">Tentang NaikCari</Button>
+  <section class="relative bg-white">
+    <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-24">
+      <h2 class="section-title text-tinta">Koreksi</h2>
+      <p class="mt-4 max-w-[65ch] text-base leading-relaxed text-redup">
+        Jika Anda menemukan kekeliruan fakta, tautan rusak, atau informasi yang sudah berubah, silakan laporkan lewat halaman kontak. Setiap perbaikan penting akan mencatat tanggal pembaruan.
+      </p>
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Button href="/kontak/" variant="secondary">Laporkan Koreksi</Button>
+        <Button href="/tentang/" variant="text">Tentang NaikCari</Button>
+      </div>
     </div>
   </section>
+
+  <CtaPanel />
 </BaseLayout>

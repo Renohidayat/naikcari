@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import CtaPanel from '../../components/CtaPanel.astro';
 import { breadcrumbJsonLd } from '../../lib/seo';
 
 const site = Astro.site ?? new URL('https://naikcari.id');
@@ -18,16 +20,19 @@ const groups = [
       {
         title: 'SEO AI',
         href: '/layanan/seo-ai/',
+        icon: 'scan-search' as const,
         desc: 'Riset kata kunci, perbaikan halaman, dan rencana konten yang diperiksa manusia.',
       },
       {
         title: 'Pembuatan Website',
         href: '/layanan/pembuatan-website/',
+        icon: 'panels-top-left' as const,
         desc: 'Website cepat, nyaman di ponsel, dasar SEO terpasang, dan tombol WhatsApp.',
       },
       {
         title: 'Pembuatan Aplikasi',
         href: '/layanan/pembuatan-aplikasi/',
+        icon: 'smartphone' as const,
         desc: 'Aplikasi web (kasir/order, booking, dashboard) dan mobile (Android/iOS) sesuai kebutuhan.',
       },
     ],
@@ -39,16 +44,19 @@ const groups = [
       {
         title: 'Optimasi Google Maps',
         href: '/layanan/google-maps/',
+        icon: 'map-pin' as const,
         desc: 'Rapikan Profil Bisnis Google, kategori, jam buka, foto asli, dan aturan ulasan.',
       },
       {
         title: 'Landing Page',
         href: '/layanan/landing-page/',
+        icon: 'mouse-pointer-click' as const,
         desc: 'Satu halaman khusus untuk satu penawaran atau promosi.',
       },
       {
         title: 'Artikel SEO',
         href: '/layanan/artikel-seo/',
+        icon: 'file-text' as const,
         desc: 'Artikel yang menjawab pertanyaan pembeli, draf dibantu AI dan disunting manusia.',
       },
     ],
@@ -60,26 +68,50 @@ const groups = [
       {
         title: 'Maintenance & Hosting',
         href: '/layanan/maintenance-hosting/',
+        icon: 'server-cog' as const,
         desc: 'Pembaruan, pencadangan, dan pemantauan rutin agar website tetap aman.',
       },
       {
         title: 'Optimasi Marketplace',
         href: '/layanan/optimasi-marketplace/',
+        icon: 'store' as const,
         desc: 'Perbaikan judul, deskripsi, kategori, dan foto produk toko marketplace.',
       },
       {
         title: 'Chatbot WhatsApp AI',
         href: '/layanan/chatbot-whatsapp/',
+        icon: 'bot' as const,
         desc: 'Bantu menjawab pertanyaan produk, pesanan, dan jadwal usaha Anda.',
       },
       {
         title: 'Konten Media Sosial',
         href: '/layanan/konten-sosmed/',
+        icon: 'megaphone' as const,
         desc: 'Kalender konten dan materi dari foto asli usaha Anda.',
       },
     ],
   },
 ];
+
+const quickPicks = [
+  {
+    icon: 'search' as const,
+    title: 'Belum muncul di Google',
+    body: 'Mulai dari Audit SEO Gratis atau Optimasi Google Maps.',
+  },
+  {
+    icon: 'panels-top-left' as const,
+    title: 'Belum punya website',
+    body: 'Mulai dari Pembuatan Website yang ringan dan ramah ponsel.',
+  },
+  {
+    icon: 'smartphone' as const,
+    title: 'Alur kerja masih manual',
+    body: 'Diskusikan Pembuatan Aplikasi sesuai kebutuhan usaha.',
+  },
+];
+
+const toneCards = ['bg-brand-sage', 'bg-brand-sand', 'bg-brand-leaf'];
 ---
 
 <BaseLayout
@@ -87,45 +119,191 @@ const groups = [
   description="Pilih sesuai kebutuhan: SEO, website, Google Maps, artikel, landing page, chatbot WhatsApp, konten sosial, perawatan, marketplace."
   jsonLd={jsonLd}
 >
-  <section class="bg-kabut">
-    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 md:py-16">
-      <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Layanan' }]} />
-      <h1 class="mt-4 max-w-[20ch] text-tinta">Layanan digital untuk UMKM</h1>
-      <p class="mt-4 max-w-[65ch] text-lg text-redup">
-        Pilih layanan sesuai kondisi usaha Anda saat ini. Semua dikerjakan secara online dengan rincian pekerjaan yang jelas.
-      </p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <Button href="/audit-seo-gratis/" variant="primary">Audit SEO Gratis</Button>
-        <Button href="/harga/" variant="secondary">Lihat Paket &amp; Harga</Button>
+  <section class="on-dark relative isolate overflow-hidden bg-hero-beam text-white">
+    <div class="relative mx-auto flex w-full max-w-[1180px] flex-col justify-center px-4 pt-10 pb-16 sm:px-6 md:pt-14 md:pb-24 lg:min-h-[640px]">
+      <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Layanan' }]} tone="dark" />
+
+      <div class="mt-8 grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+        <div>
+          <p class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white/85 sm:text-sm">
+            <span class="h-1.5 w-1.5 rounded-full bg-brand-green" aria-hidden="true"></span>
+            Layanan NaikCari
+          </p>
+          <h1 class="page-title mt-6 max-w-[16ch] text-white">
+            Layanan digital untuk UMKM.
+          </h1>
+          <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-white/70 sm:text-lg">
+            Pilih layanan sesuai kondisi usaha Anda saat ini. Semua dikerjakan secara online dengan rincian
+            pekerjaan yang jelas dan bahasa yang mudah dipahami.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <Button href="/audit-seo-gratis/" variant="primary">
+              Audit SEO Gratis
+              <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.25} />
+            </Button>
+            <Button href="/harga/" variant="outline-light">Lihat Paket &amp; Harga</Button>
+          </div>
+        </div>
+
+        <div class="rounded-[32px] border border-white/10 bg-white/[0.06] p-6 shadow-lift backdrop-blur-sm sm:p-7">
+          <p class="eyebrow text-brand-green">Bingung mulai dari mana?</p>
+          <ul class="mt-5 space-y-3">
+            {quickPicks.map((pick) => (
+              <li class="flex items-start gap-3.5 rounded-[20px] border border-white/5 bg-brand-ink/50 p-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[16px] bg-brand-green/15 text-brand-green">
+                  <Icon name={pick.icon} class="h-5 w-5" />
+                </span>
+                <span>
+                  <span class="block text-sm font-extrabold text-white sm:text-base">{pick.title}</span>
+                  <span class="mt-1 block text-xs leading-relaxed text-white/60 sm:text-sm">{pick.body}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
   {groups.map((group, idx) => (
-    <section class={idx % 2 === 1 ? 'bg-kabut' : 'bg-white'}>
-      <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-        <h2>{group.heading}</h2>
-        <p class="mt-2 max-w-[65ch] text-redup">{group.intro}</p>
-        <div class="mt-6 grid gap-6 md:grid-cols-3">
-          {group.services.map((service) => (
-            <article class="flex flex-col rounded-[16px] border border-garis bg-white p-6">
-              <h3>{service.title}</h3>
-              <p class="mt-2 flex-1 text-redup">{service.desc}</p>
-              <div class="mt-4">
-                {service.href ? (
-                  <Button href={service.href} variant="text" class="-ml-2">
-                    Pelajari {service.title}
-                  </Button>
-                ) : (
-                  <span class="inline-block rounded-[8px] bg-kuning px-3 py-1 text-sm font-semibold text-tinta">
-                    Segera hadir
-                  </span>
-                )}
-              </div>
-            </article>
-          ))}
+    <section class:list={['relative overflow-hidden', idx % 2 === 0 ? 'bg-brand-cream' : 'bg-white']}>
+      <div class="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-28">
+        <div data-reveal class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="eyebrow text-brand-forest">
+              {String(idx + 1).padStart(2, '0')} · Kelompok layanan
+            </p>
+            <h2 class="section-title mt-3 max-w-[22ch] text-brand-ink">{group.heading}</h2>
+          </div>
+          <p class="max-w-[42ch] text-base leading-relaxed text-redup">{group.intro}</p>
         </div>
+
+        {idx === 0 && (
+          <div class="mt-12 grid gap-5 lg:grid-cols-2">
+            {group.services.map((service, i) => (
+              <article
+                data-reveal
+                data-reveal-delay={String(i * 0.06)}
+                class:list={[
+                  'group relative flex flex-col overflow-hidden rounded-[34px] p-6 transition-shadow duration-300 sm:p-8',
+                  i === 0
+                    ? 'bg-brand-forest text-white shadow-card hover:shadow-lift lg:col-span-2 lg:flex-row lg:items-center lg:justify-between lg:gap-10'
+                    : 'border border-brand-line/70 bg-white text-brand-ink shadow-card hover:shadow-lift',
+                ]}
+              >
+                {i === 0 ? (
+                  <>
+                    <div class="max-w-[46ch]">
+                      <span class="flex h-12 w-12 items-center justify-center rounded-[16px] bg-white/10 text-brand-green">
+                        <Icon name={service.icon} class="h-6 w-6" />
+                      </span>
+                      <h3 class="mt-5 text-2xl font-extrabold tracking-tight text-white sm:text-[1.85rem]">
+                        {service.title}
+                      </h3>
+                      <p class="mt-3 text-[0.98rem] leading-relaxed text-white/75">{service.desc}</p>
+                    </div>
+                    <div class="mt-6 shrink-0 lg:mt-0">
+                      <Button href={service.href} variant="primary" class="w-full sm:w-auto">
+                        Pelajari {service.title}
+                        <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+                      </Button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div class="flex items-center justify-between">
+                      <span class="flex h-12 w-12 items-center justify-center rounded-[16px] bg-brand-leaf text-brand-forest transition-colors duration-300 group-hover:bg-brand-green group-hover:text-brand-ink">
+                        <Icon name={service.icon} class="h-6 w-6" />
+                      </span>
+                      <Icon
+                        name="arrow-up-right"
+                        class="h-5 w-5 text-brand-forest/35 transition-colors duration-300 group-hover:text-brand-forest"
+                      />
+                    </div>
+                    <h3 class="mt-5 text-xl font-extrabold tracking-tight text-brand-ink sm:text-2xl">
+                      {service.title}
+                    </h3>
+                    <p class="mt-2 flex-1 text-[0.95rem] leading-relaxed text-redup">{service.desc}</p>
+                    <div class="mt-5">
+                      <Button href={service.href} variant="text" class="-ml-2">
+                        Pelajari {service.title}
+                        <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+                      </Button>
+                    </div>
+                  </>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
+
+        {idx === 1 && (
+          <div class="mt-12 grid gap-5 sm:grid-cols-3">
+            {group.services.map((service, i) => (
+              <article
+                data-reveal
+                data-reveal-delay={String(i * 0.06)}
+                class:list={[
+                  'flex flex-col rounded-[34px] p-6 text-brand-ink shadow-[0_24px_50px_-34px_rgba(7,19,11,0.4)] sm:p-7',
+                  toneCards[i % toneCards.length],
+                ]}
+              >
+                <span class="flex h-12 w-12 items-center justify-center rounded-[16px] bg-white/80 text-brand-forest">
+                  <Icon name={service.icon} class="h-6 w-6" />
+                </span>
+                <h3 class="mt-5 text-xl font-extrabold tracking-tight text-brand-ink sm:text-2xl">
+                  {service.title}
+                </h3>
+                <p class="mt-2 flex-1 text-[0.95rem] leading-relaxed text-redup">{service.desc}</p>
+                <a
+                  href={service.href}
+                  class="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-extrabold text-brand-forest underline-offset-4 hover:underline"
+                >
+                  Pelajari {service.title}
+                  <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+                </a>
+              </article>
+            ))}
+          </div>
+        )}
+
+        {idx === 2 && (
+          <div class="mt-12 grid gap-4 sm:grid-cols-2">
+            {group.services.map((service, i) => (
+              <article
+                data-reveal
+                data-reveal-delay={String((i % 2) * 0.06)}
+                class="group flex items-start gap-4 rounded-[30px] border border-brand-line/70 bg-brand-cream/50 p-5 shadow-card transition-shadow duration-300 hover:shadow-lift sm:p-7"
+              >
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] bg-white text-brand-forest transition-colors duration-300 group-hover:bg-brand-green group-hover:text-brand-ink">
+                  <Icon name={service.icon} class="h-6 w-6" />
+                </span>
+                <div class="min-w-0">
+                  <h3 class="text-lg font-extrabold tracking-tight text-brand-ink sm:text-xl">{service.title}</h3>
+                  <p class="mt-1.5 text-[0.95rem] leading-relaxed text-redup">{service.desc}</p>
+                  <a
+                    href={service.href}
+                    class="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-extrabold text-brand-forest underline-offset-4 hover:underline"
+                  >
+                    Pelajari {service.title}
+                    <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   ))}
+
+  <CtaPanel
+    eyebrow="Bingung pilih layanan?"
+    title="Belum yakin layanan mana yang paling mendesak?"
+    body="Mulai dari pengecekan gratis. Hasilnya ditulis dengan bahasa sederhana agar mudah dipahami."
+    actions={[
+      { label: 'Audit SEO Gratis', href: '/audit-seo-gratis/', variant: 'primary', icon: 'arrow-right' },
+      { label: 'Tanya via Kontak', href: '/kontak/', variant: 'outline-light', icon: 'message-circle' },
+    ]}
+  />
 </BaseLayout>

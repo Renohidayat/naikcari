@@ -1,0 +1,77 @@
+---
+import Button from './Button.astro';
+import Icon, { type IconName } from './Icon.astro';
+
+export interface CtaAction {
+  label: string;
+  href: string;
+  variant?: 'primary' | 'outline-light';
+  icon?: IconName;
+}
+
+export interface Props {
+  eyebrow?: string;
+  title?: string;
+  body?: string;
+  chips?: string[];
+  actions?: CtaAction[];
+}
+
+const {
+  eyebrow = 'Mulai dari langkah kecil',
+  title = 'Siap membuat usaha Anda lebih mudah ditemukan?',
+  body = 'Mulai dari pengecekan gratis atau ceritakan kondisi usaha Anda. Kami bantu pilih langkah paling mendesak lebih dulu, dengan bahasa yang sederhana.',
+  chips = ['Tanpa janji peringkat 1', 'Bahasa sederhana', 'Dikerjakan online'],
+  actions = [
+    { label: 'Chat WhatsApp', href: '/kontak/', variant: 'primary', icon: 'message-circle' },
+    { label: 'Audit SEO Gratis', href: '/audit-seo-gratis/', variant: 'outline-light', icon: 'arrow-right' },
+  ],
+} = Astro.props;
+---
+
+<section class="on-dark relative isolate overflow-hidden bg-hero-beam text-white">
+  <div class="relative mx-auto max-w-[1180px] px-4 py-16 sm:px-6 md:py-24">
+    <div class="grid gap-10 lg:grid-cols-[1.18fr_0.82fr] lg:items-center lg:gap-14">
+      <div data-reveal>
+        <p class="eyebrow text-brand-green">{eyebrow}</p>
+        <h2 class="mt-4 max-w-[20ch] text-[clamp(2.2rem,4.4vw+0.6rem,3.9rem)] leading-[1.01] font-extrabold tracking-[-0.035em] text-white">
+          {title}
+        </h2>
+        <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-white/70 sm:text-lg">{body}</p>
+        {chips.length > 0 && (
+          <ul class="mt-6 flex flex-wrap gap-2.5">
+            {chips.map((chip) => (
+              <li class="chip border border-white/10 bg-white/[0.06] text-white/80">
+                <Icon name="circle-check" class="h-4 w-4 text-brand-green" />
+                {chip}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div
+        data-reveal
+        data-reveal-delay="0.08"
+        class="rounded-[32px] border border-white/10 bg-white/[0.06] p-6 shadow-lift backdrop-blur-sm sm:p-7"
+      >
+        <span class="flex h-12 w-12 items-center justify-center rounded-[16px] bg-brand-green text-brand-ink">
+          <Icon name="message-circle" class="h-6 w-6" strokeWidth={2.1} />
+        </span>
+        <p class="mt-5 text-lg font-extrabold tracking-tight text-white">Konsultasi langsung</p>
+        <p class="mt-2 text-sm leading-relaxed text-white/65">
+          Ceritakan jenis usaha dan kendala Anda. Nomor WhatsApp resmi NaikCari:
+        </p>
+        <p class="mt-2 text-base font-extrabold text-brand-green">[ISI: nomor WhatsApp usaha]</p>
+        <div class="mt-6 flex flex-col gap-3">
+          {actions.map((action) => (
+            <Button href={action.href} variant={action.variant ?? 'primary'} class="w-full">
+              {action.label}
+              {action.icon && <Icon name={action.icon} class="h-5 w-5" strokeWidth={2.25} />}
+            </Button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

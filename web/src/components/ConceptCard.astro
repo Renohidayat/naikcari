@@ -1,0 +1,67 @@
+---
+import Icon from './Icon.astro';
+import MockSite from './MockSite.astro';
+
+export interface Props {
+  title: string;
+  desc: string;
+  tags: string[];
+  tone?: 'sage' | 'sand' | 'leaf';
+  variant?: 'local' | 'landing' | 'shop';
+  href: string;
+  cta: string;
+  delay?: number;
+}
+
+const {
+  title,
+  desc,
+  tags,
+  tone = 'sage',
+  variant = 'local',
+  href,
+  cta,
+  delay = 0,
+} = Astro.props;
+
+const toneClass =
+  tone === 'sand' ? 'bg-brand-sand' : tone === 'leaf' ? 'bg-brand-leaf' : 'bg-brand-sage';
+---
+
+<article
+  data-reveal
+  data-reveal-delay={delay ? String(delay) : undefined}
+  class="group flex h-full flex-col"
+>
+  <div class:list={['relative rounded-[34px] p-3 sm:p-5', toneClass]}>
+    <div
+      class="overflow-hidden rounded-[24px] border border-white/70 bg-white shadow-[0_26px_55px_-32px_rgba(7,19,11,0.4)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5"
+    >
+      <div class="aspect-[4/3]">
+        <MockSite variant={variant} />
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4 flex flex-wrap items-center gap-2">
+    <span class="chip bg-brand-ink text-white">
+      <Icon name="info" class="h-3.5 w-3.5 text-brand-green" strokeWidth={2.25} />
+      Contoh, bukan klien
+    </span>
+    {tags.map((tag) => (
+      <span class="chip border border-brand-line bg-white text-brand-forest">{tag}</span>
+    ))}
+  </div>
+
+  <h3 class="mt-4 text-xl leading-snug font-extrabold tracking-[-0.025em] text-brand-ink sm:text-2xl">
+    {title}
+  </h3>
+  <p class="mt-2 flex-1 text-[0.96rem] leading-relaxed text-redup">{desc}</p>
+  <a
+    href={href}
+    class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-extrabold text-brand-forest underline-offset-4 hover:underline"
+  >
+    {cta}
+    <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+  </a>
+</article>

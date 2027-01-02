@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
+import CtaPanel from '../../components/CtaPanel.astro';
 import { breadcrumbJsonLd } from '../../lib/seo';
 
 const site = Astro.site ?? new URL('https://naikcari.id');
@@ -15,44 +16,50 @@ const jsonLd = breadcrumbJsonLd([
   description="Draf syarat dan ketentuan penggunaan layanan SEO, pembuatan website, dan pembayaran di NaikCari."
   jsonLd={jsonLd}
 >
-  <section class="bg-kabut">
-    <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+  <section class="relative overflow-hidden bg-hero-cream">
+    <div class="relative mx-auto max-w-[1180px] px-4 pt-10 pb-12 sm:px-6 md:pt-14 md:pb-16">
       <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Syarat & Ketentuan' }]} />
-      <h1 class="mt-4 text-tinta">Syarat &amp; Ketentuan</h1>
-      <p class="mt-3 max-w-[65ch] rounded-[8px] border border-kuning bg-white px-4 py-2 text-sm font-semibold text-tinta">
+      <h1 class="page-title mt-8 max-w-[16ch] text-tinta">Syarat &amp; Ketentuan</h1>
+      <p class="mt-5 max-w-[65ch] rounded-[22px] border border-brand-line bg-brand-sand px-5 py-4 text-sm font-semibold text-tinta">
         Draf — perlu ditinjau dan dilengkapi pemilik sebelum situs diluncurkan secara komersial.
       </p>
     </div>
   </section>
 
-  <article class="mx-auto max-w-[1120px] space-y-8 px-4 py-12 sm:px-6">
-    <div class="max-w-[70ch] space-y-3">
-      <h2>1. Ruang lingkup layanan</h2>
-      <p class="text-redup">
-        Layanan NaikCari mencakup pekerjaan yang tercantum pada paket atau kesepakatan tertulis. NaikCari tidak menjanjikan peringkat 1 di Google, jumlah pengunjung, atau penjualan tertentu.
-      </p>
-    </div>
+  <section class="relative bg-white">
+    <div class="mx-auto max-w-[1180px] px-4 py-14 sm:px-6 md:py-20">
+      <article class="max-w-[860px] space-y-9 rounded-[34px] border border-brand-line/70 bg-brand-cream/50 p-6 sm:p-10">
+        <div class="max-w-[70ch] space-y-3">
+          <h2 class="text-2xl font-extrabold tracking-tight text-tinta">1. Ruang lingkup layanan</h2>
+          <p class="leading-relaxed text-redup">
+            Layanan NaikCari mencakup pekerjaan yang tercantum pada paket atau kesepakatan tertulis. NaikCari tidak menjanjikan peringkat 1 di Google, jumlah pengunjung, atau penjualan tertentu.
+          </p>
+        </div>
 
-    <div class="max-w-[70ch] space-y-3">
-      <h2>2. Tanggung jawab klien</h2>
-      <ul class="list-disc space-y-1 pl-5 text-redup">
-        <li>Memberikan informasi usaha, foto, dan bahan yang akurat serta memiliki izin pemakaian.</li>
-        <li>Tidak meminta praktik terlarang seperti ulasan palsu, pesanan fiktif, atau backlink spam.</li>
-      </ul>
-    </div>
+        <div class="max-w-[70ch] space-y-3">
+          <h2 class="text-2xl font-extrabold tracking-tight text-tinta">2. Tanggung jawab klien</h2>
+          <ul class="list-disc space-y-1.5 pl-5 leading-relaxed text-redup">
+            <li>Memberikan informasi usaha, foto, dan bahan yang akurat serta memiliki izin pemakaian.</li>
+            <li>Tidak meminta praktik terlarang seperti ulasan palsu, pesanan fiktif, atau backlink spam.</li>
+          </ul>
+        </div>
 
-    <div class="max-w-[70ch] space-y-3">
-      <h2>3. Pembayaran</h2>
-      <p class="text-redup">
-        Harga dalam Rupiah mengacu pada data resmi saat order dibuat. Pembayaran diproses melalui Midtrans. Tagihan bulanan pada versi 1 tidak memakai auto-debit. Ketentuan uang muka website: [ISI: aturan uang muka].
-      </p>
-    </div>
+        <div class="max-w-[70ch] space-y-3">
+          <h2 class="text-2xl font-extrabold tracking-tight text-tinta">3. Pembayaran</h2>
+          <p class="leading-relaxed text-redup">
+            Harga dalam Rupiah mengacu pada data resmi saat order dibuat. Pembayaran diproses melalui Midtrans. Tagihan bulanan pada versi 1 tidak memakai auto-debit. Ketentuan uang muka website: [ISI: aturan uang muka].
+          </p>
+        </div>
 
-    <div class="max-w-[70ch] space-y-3">
-      <h2>4. Pengelola dan hukum yang berlaku</h2>
-      <p class="text-redup">
-        Dikelola oleh: [ISI: nama pengelola / badan usaha]. Ketentuan ini tunduk pada hukum Republik Indonesia.
-      </p>
+        <div class="max-w-[70ch] space-y-3">
+          <h2 class="text-2xl font-extrabold tracking-tight text-tinta">4. Pengelola dan hukum yang berlaku</h2>
+          <p class="leading-relaxed text-redup">
+            Dikelola oleh: [ISI: nama pengelola / badan usaha]. Ketentuan ini tunduk pada hukum Republik Indonesia.
+          </p>
+        </div>
+      </article>
     </div>
-  </article>
+  </section>
+
+  <CtaPanel />
 </BaseLayout>
